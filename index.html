@@ -6,41 +6,42 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="食堂库房助手" />
-  <meta name="theme-color" content="#F3F5F8" />
+  <meta name="theme-color" content="#F5F5F2" />
   <link rel="manifest" href="./manifest.json" />
   <title>食堂库房消耗监控与订货助手</title>
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F766E'/%3E%3Cpath d='M45 65h90v70a10 10 0 0 1-10 10H55a10 10 0 0 1-10-10V65z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M38 52a8 8 0 0 1 8-8h88a8 8 0 0 1 8 8v13H38V52z' fill='%2399F6E4'/%3E%3Crect x='74' y='82' width='32' height='10' rx='5' fill='%230F766E'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #F3F5F8;
+      --bg: #F5F5F2;
       --surface: #FFFFFF;
-      --surface-soft: #F8FAFC;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --text: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
+      --surface-soft: #F8F8F6;
+      --surface-hover: #F2F2EE;
+      --border: rgba(15, 23, 42, 0.07);
+      --border-strong: rgba(15, 23, 42, 0.13);
+      --text: #18181B;
+      --text-secondary: #52525B;
+      --text-muted: #8E8E93;
       --primary: #0F766E;
-      --primary-hover: #0D5E58;
-      --primary-soft: #CCFBF1;
-      --primary-tint: #F0FDFA;
-      --danger: #DC2626;
-      --danger-soft: #FEE2E2;
-      --danger-border: #FECACA;
+      --primary-hover: #0C5F59;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --primary-tint: rgba(15, 118, 110, 0.06);
+      --danger: #E11D48;
+      --danger-soft: rgba(225, 29, 72, 0.09);
+      --danger-border: rgba(225, 29, 72, 0.2);
       --warn: #D97706;
-      --warn-soft: #FEF3C7;
-      --warn-border: #FDE68A;
+      --warn-soft: rgba(217, 119, 6, 0.11);
+      --warn-border: rgba(217, 119, 6, 0.24);
       --ok: #059669;
-      --ok-soft: #D1FAE5;
-      --ok-border: #A7F3D0;
+      --ok-soft: rgba(5, 150, 105, 0.1);
+      --ok-border: rgba(5, 150, 105, 0.22);
       --info: #2563EB;
-      --info-soft: #DBEAFE;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
-      --radius-sm: 10px;
-      --nav-h: 64px;
-      --sidebar-w: 220px;
+      --info-soft: rgba(37, 99, 235, 0.09);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.03), 0 2px 8px rgba(15, 23, 42, 0.025);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --nav-h: 62px;
+      --sidebar-w: 224px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
@@ -61,9 +62,10 @@
       overscroll-behavior: none;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Inter", sans-serif;
-      font-size: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      font-size: 14px;
       line-height: 1.45;
+      font-feature-settings: "tnum" 1;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -117,40 +119,17 @@
       overscroll-behavior-y: contain;
     }
 
-    .ver-reset-btn {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-soft);
-      color: var(--text-secondary);
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 10px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      line-height: 1.4;
-      flex-shrink: 0;
-    }
-    .ver-reset-btn:active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    /* Left Sidebar (Inner Unfolded Screen >= 600px) */
-    .sidebar {
-      display: none;
-    }
+    .sidebar { display: none; }
 
     /* Top Header */
     .topbar {
       flex-shrink: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(245, 245, 242, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -168,23 +147,21 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #0F766E, #14B8A6);
+      background: linear-gradient(145deg, #115E59, #0F766E);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.22);
     }
 
-    .brand-text {
-      min-width: 0;
-    }
+    .brand-text { min-width: 0; }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -196,19 +173,39 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      margin-top: 1px;
     }
 
     .screen-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
       padding: 1px 7px;
       border-radius: 999px;
       font-size: 10px;
       font-weight: 600;
       background: var(--primary-tint);
       color: var(--primary);
-      border: 1px solid var(--primary-soft);
+    }
+
+    .ver-reset-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1.4;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .ver-reset-btn:active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
     }
 
     .topbar-actions {
@@ -218,25 +215,25 @@
       flex-shrink: 0;
     }
 
-    /* Main Content Area (Internal Scroll Container) */
+    /* Main Content Area */
     .main-area {
       flex: 1;
       min-height: 0;
       width: 100%;
-      padding: 14px 12px 24px;
+      padding: 14px 14px 28px;
     }
 
     /* Bottom Navigation (Outer Screen < 600px) */
     .bottom-nav {
       flex-shrink: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 6px calc(6px + var(--safe-bottom)) 6px;
+      padding: 6px 8px calc(6px + var(--safe-bottom)) 8px;
     }
 
     .nav-btn {
@@ -249,13 +246,13 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 6px 4px;
-      border-radius: 10px;
+      padding: 5px 4px;
+      border-radius: 12px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       transition: color 0.15s, background 0.15s;
-      min-height: 50px;
+      min-height: 48px;
       position: relative;
     }
 
@@ -266,7 +263,7 @@
 
     .nav-badge {
       position: absolute;
-      top: 4px;
+      top: 3px;
       right: 18%;
       min-width: 16px;
       height: 16px;
@@ -284,19 +281,17 @@
     /* Views */
     .view-panel {
       display: none;
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
     }
-    .view-panel.active {
-      display: block;
-    }
+    .view-panel.active { display: block; }
 
-    /* Common UI Elements */
+    /* Surfaces & Controls */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 16px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -305,61 +300,52 @@
       border: 1px solid transparent;
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 10px 14px;
-      min-height: 42px;
+      padding: 9px 14px;
+      min-height: 40px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.08s, background 0.15s, border-color 0.15s;
+      transition: transform 0.08s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
       user-select: none;
       white-space: nowrap;
     }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
+      box-shadow: 0 1px 2px rgba(15, 118, 110, 0.2);
     }
     .btn-primary:hover { background: var(--primary-hover); }
 
     .btn-soft {
-      background: var(--surface-soft);
+      background: var(--surface);
       color: var(--text);
-      border-color: var(--border);
+      border-color: var(--border-strong);
     }
-    .btn-soft:hover { background: #EEF2F6; }
+    .btn-soft:hover { background: var(--surface-soft); }
 
     .btn-danger-soft {
       background: var(--danger-soft);
       color: var(--danger);
-      border-color: var(--danger-border);
+      border-color: transparent;
     }
 
     .btn-warn-soft {
       background: var(--warn-soft);
-      color: var(--warn);
-      border-color: var(--warn-border);
+      color: #B45309;
+      border-color: transparent;
     }
 
     .btn-sm {
-      min-height: 36px;
+      min-height: 34px;
       padding: 6px 11px;
-      font-size: 13px;
-    }
-
-    .btn-icon {
-      width: 40px;
-      height: 40px;
-      min-height: 40px;
-      padding: 0;
-      border-radius: 10px;
+      font-size: 12.5px;
+      border-radius: 9px;
     }
 
     .input, .select {
@@ -368,17 +354,16 @@
       padding: 9px 12px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
       font-family: inherit;
       font-size: 16px;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-
     .input:focus, .select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
 
     .field-label {
@@ -389,99 +374,106 @@
       margin-bottom: 5px;
     }
 
-    /* Pill Filters */
+    /* Segmented Filter Pills */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 14px;
       align-items: center;
     }
 
     .pill {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 1px solid transparent;
+      background: rgba(15, 23, 42, 0.045);
       color: var(--text-secondary);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
+      padding: 6px 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      min-height: 34px;
+      min-height: 32px;
       transition: all 0.15s;
     }
-
     .pill.active {
-      background: var(--primary);
+      background: var(--text);
       color: #fff;
-      border-color: var(--primary);
     }
 
-    /* Status Badges */
+    /* Status Badges (Subtle, refined) */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 600;
       white-space: nowrap;
+      letter-spacing: 0.01em;
     }
     .badge-red { background: var(--danger-soft); color: var(--danger); }
     .badge-amber { background: var(--warn-soft); color: #B45309; }
     .badge-green { background: var(--ok-soft); color: var(--ok); }
     .badge-blue { background: var(--info-soft); color: var(--info); }
-    .badge-gray { background: #F1F5F9; color: var(--text-secondary); }
+    .badge-gray { background: rgba(15, 23, 42, 0.06); color: var(--text-secondary); }
 
-    /* KPI Summary Grid */
+    /* Unified Sleek KPI Bar */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-auto-rows: max-content;
       align-content: start;
       align-items: start;
-      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
       margin-bottom: 14px;
     }
 
     .kpi-card {
       align-self: start;
       height: auto;
-      max-height: 92px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      max-height: 82px;
       padding: 12px 10px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s;
+      transition: background 0.15s;
+      position: relative;
+      border: none;
+      background: transparent;
     }
-
-    .kpi-card:active { transform: scale(0.98); }
-    .kpi-card.active-filter { border-width: 2px; }
-    .kpi-card.kpi-red.active-filter { border-color: var(--danger); background: #FFF5F5; }
-    .kpi-card.kpi-amber.active-filter { border-color: var(--warn); background: #FFFBEB; }
-    .kpi-card.kpi-green.active-filter { border-color: var(--ok); background: #ECFDF5; }
+    .kpi-card + .kpi-card {
+      border-left: 1px solid var(--border);
+    }
+    .kpi-card:hover { background: var(--surface-soft); }
+    .kpi-card.kpi-red.active-filter { background: rgba(225, 29, 72, 0.06); }
+    .kpi-card.kpi-amber.active-filter { background: rgba(217, 119, 6, 0.07); }
+    .kpi-card.kpi-green.active-filter { background: rgba(5, 150, 105, 0.07); }
 
     .kpi-num {
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 4px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 2px;
     }
     .kpi-red .kpi-num { color: var(--danger); }
     .kpi-amber .kpi-num { color: var(--warn); }
     .kpi-green .kpi-num { color: var(--ok); }
 
     .kpi-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
     }
 
-    /* Dashboard Trend Cards Grid */
+    /* ============================================================
+       REFINED DASHBOARD CARDS (Airy, Side-by-Side Hero + Sparkbars)
+       ============================================================ */
     .trend-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -497,111 +489,124 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 14px 15px 12px;
       box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: transform 0.12s, box-shadow 0.15s, border-color 0.15s;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
-
     .trend-card:hover {
       border-color: var(--border-strong);
       box-shadow: var(--shadow);
     }
-
-    .trend-card.status-restock { border-left: 4px solid var(--danger); }
-    .trend-card.status-anomaly { border-left: 4px solid var(--warn); }
-    .trend-card.status-ok { border-left: 4px solid var(--ok); }
-    .trend-card.status-watch { border-left: 4px solid var(--info); }
+    .trend-card:active {
+      transform: scale(0.99);
+    }
 
     .trend-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trend-left-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
     }
 
     .trend-title-wrap {
       min-width: 0;
+      flex: 1;
     }
 
     .trend-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .cat-dot {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 6px;
-      background: #F1F5F9;
-      color: var(--text-muted);
-    }
-    .cat-dot.high { background: #FEF3C7; color: #92400E; }
-
-    .trend-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: var(--surface-soft);
-      border-radius: 10px;
-      padding: 9px 10px;
-    }
-
-    .metric-box {
-      min-width: 0;
-    }
-    .metric-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-    .metric-val {
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.25;
     }
-    .metric-sub {
-      font-size: 11px;
+
+    .trend-meta {
+      font-size: 11.5px;
       color: var(--text-muted);
-    }
-
-    /* Mini 4-Week Bar Chart */
-    .chart-box {
-      background: #FAFBFD;
-      border: 1px solid #EDF2F7;
-      border-radius: 10px;
-      padding: 10px 10px 6px;
-    }
-
-    .chart-header {
+      margin-top: 2px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .bars-wrap {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+    .meta-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .meta-dot.high { background: var(--warn); }
+    .meta-dot.bulk { background: #A1A1AA; }
+
+    /* Middle Row: Left Hero Stock Number + Right Borderless Spark-Bar Chart */
+    .trend-body {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 0;
+    }
+
+    .stock-hero {
+      min-width: 0;
+    }
+
+    .stock-hero-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .stock-hero-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.1;
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+    }
+
+    .stock-hero-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .stock-hero-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Borderless Minimal 4-Week Spark Bars */
+    .spark-wrap {
+      display: flex;
+      align-items: flex-end;
       gap: 8px;
-      align-items: end;
-      height: 78px;
-      padding-top: 14px;
-      position: relative;
+      height: 52px;
+      flex-shrink: 0;
     }
 
     .bar-col {
@@ -610,20 +615,22 @@
       align-items: center;
       justify-content: flex-end;
       height: 100%;
+      width: 24px;
       gap: 3px;
     }
 
     .bar-val {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
       line-height: 1;
     }
+    .bar-val.latest { color: var(--text); font-weight: 700; }
+    .bar-val.latest-warn { color: var(--warn); font-weight: 700; }
 
     .bar-track {
-      width: 100%;
-      max-width: 34px;
-      height: 44px;
+      width: 12px;
+      height: 26px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -631,8 +638,8 @@
 
     .bar-fill {
       width: 100%;
-      border-radius: 5px 5px 2px 2px;
-      background: #94A3B8;
+      border-radius: 4px;
+      background: #E4E4E7;
       min-height: 4px;
       transition: height 0.25s ease;
     }
@@ -640,32 +647,52 @@
     .bar-fill.latest-warn { background: var(--warn); }
 
     .bar-lbl {
-      font-size: 10px;
-      color: var(--text-muted);
+      font-size: 9.5px;
+      color: #A1A1AA;
       white-space: nowrap;
+      line-height: 1;
     }
 
+    /* Clean Hairline Footer */
     .advice-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      padding-top: 4px;
-      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
     }
 
-    /* Stocktake (盘库) One-Handed Ergonomic Controls */
+    .usage-summary {
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .advice-pill {
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       STOCKTAKE (盘库) - Refined Clean Controls
+       ============================================================ */
     .sticky-action-bar {
       position: sticky;
       top: -14px;
       z-index: 20;
-      background: rgba(243, 245, 248, 0.95);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(245, 245, 242, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       padding: 8px 0 10px;
-      margin: -8px 0 6px;
+      margin: -8px 0 8px;
     }
 
     .scan-row {
@@ -689,55 +716,53 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 15px;
       box-shadow: var(--shadow-sm);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .st-card.touched {
-      border-color: #99F6E4;
-      background: #FCFFFE;
+      border-color: rgba(15, 118, 110, 0.35);
     }
 
     .st-card.highlight-flash {
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.2);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.16);
     }
 
     .st-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .st-name {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
     .st-total-pill {
       background: var(--primary-tint);
       color: var(--primary);
-      border: 1px solid var(--primary-soft);
       border-radius: 10px;
-      padding: 4px 10px;
-      font-size: 14px;
-      font-weight: 800;
+      padding: 5px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
       text-align: right;
       white-space: nowrap;
     }
 
-    /* Large Thumb-Friendly Stepper */
     .stepper-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 8px 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       margin-bottom: 12px;
     }
 
@@ -750,27 +775,27 @@
     .stepper-ctrl {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .step-btn {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
-      background: #fff;
+      background: var(--surface-soft);
       color: var(--text);
-      font-size: 24px;
-      font-weight: 700;
+      font-size: 22px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       user-select: none;
-      transition: background 0.1s, transform 0.08s;
+      transition: background 0.12s, transform 0.08s;
     }
     .step-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
       background: var(--primary-soft);
       border-color: var(--primary);
     }
@@ -781,18 +806,15 @@
     }
 
     .step-val {
-      min-width: 48px;
+      min-width: 44px;
       text-align: center;
       font-size: 20px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text);
     }
 
-    /* Thumb-Friendly Loose Slider */
     .loose-box {
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
+      padding-top: 2px;
     }
 
     .loose-head {
@@ -804,13 +826,13 @@
     }
 
     .loose-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text-secondary);
     }
 
     .loose-readout {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--primary);
     }
@@ -819,9 +841,9 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 14px;
+      height: 10px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #E2E8F0 0%, #99F6E4 50%, #0F766E 100%);
+      background: linear-gradient(90deg, #E4E4E7 0%, #99F6E4 55%, #0F766E 100%);
       outline: none;
       margin: 10px 0 12px;
       touch-action: pan-y;
@@ -830,45 +852,45 @@
     .thumb-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: #fff;
-      border: 3px solid var(--primary);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+      border: 2.5px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
       cursor: pointer;
     }
 
     .thumb-slider::-moz-range-thumb {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: #fff;
-      border: 3px solid var(--primary);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+      border: 2.5px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
       cursor: pointer;
     }
 
     .preset-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
+      gap: 6px;
     }
 
     .preset-btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface-soft);
       color: var(--text-secondary);
-      border-radius: 8px;
-      padding: 7px 2px;
+      border-radius: 9px;
+      padding: 6px 2px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       text-align: center;
       min-height: 34px;
+      transition: all 0.15s;
     }
-
     .preset-btn.active {
       background: var(--primary);
       color: #fff;
@@ -880,21 +902,21 @@
       align-items: center;
       gap: 8px;
       margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--text-secondary);
     }
 
     .exact-loose-row input {
-      width: 76px;
+      width: 72px;
       min-height: 34px;
       padding: 4px 8px;
       text-align: center;
       font-weight: 700;
     }
 
-    /* Split Pane Layout (Unfolded Inner Screen >= 600px) */
+    /* Split Pane Layout (Delivery & Catalog) */
     .split-layout {
       display: grid;
       grid-template-columns: 1fr;
@@ -904,18 +926,19 @@
       gap: 14px;
     }
 
-    /* Quick Delivery Grid */
     .quick-item-list {
       display: grid;
       grid-template-columns: 1fr;
       grid-auto-rows: max-content;
       align-content: start;
       align-items: start;
-      gap: 8px;
+      gap: 0;
       max-height: 440px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding-right: 2px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
     }
 
     .q-row {
@@ -924,70 +947,59 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-soft);
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
     }
+    .q-row:last-child { border-bottom: none; }
 
-    .q-info {
-      min-width: 0;
-      flex: 1;
-    }
-
+    .q-info { min-width: 0; flex: 1; }
     .q-name {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .q-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
 
-    .q-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .q-btns {
-      display: flex;
-      gap: 5px;
-      flex-shrink: 0;
-    }
+    .q-btns { display: flex; gap: 5px; flex-shrink: 0; }
 
     .q-add {
-      min-width: 40px;
-      height: 36px;
-      border-radius: 8px;
-      border: 1px solid var(--primary-soft);
-      background: #fff;
+      min-width: 38px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
       color: var(--primary);
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
+      transition: all 0.12s;
     }
     .q-add:active {
       background: var(--primary);
       color: #fff;
+      border-color: var(--primary);
     }
 
     .draft-line {
       display: grid;
       grid-template-columns: 1fr auto auto auto;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
-      padding: 8px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
     }
     .draft-line:last-child { border-bottom: none; }
 
     .ledger-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--surface);
-      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
     }
+    .ledger-card:last-child { border-bottom: none; padding-bottom: 0; }
+    .ledger-card:first-child { padding-top: 2px; }
 
     .ledger-head {
       display: flex;
@@ -997,45 +1009,104 @@
       margin-bottom: 8px;
     }
 
-    .ledger-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .ledger-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .ledger-tag {
       font-size: 12px;
       background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 3px 8px;
-      color: var(--text);
+      color: var(--text-secondary);
     }
 
+    /* Thumbnails (Minimal, Refined) */
     .photo-thumb {
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       cursor: pointer;
     }
 
-    /* Catalog Table / Cards */
+    .item-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .item-thumb-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .item-thumb-placeholder {
+      appearance: none;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 11px;
+      border: 1px dashed rgba(15, 23, 42, 0.16);
+      background: var(--surface-soft);
+      color: #A1A1AA;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .item-thumb-placeholder:hover,
+    .item-thumb-placeholder:active {
+      border-color: var(--primary);
+      background: var(--primary-tint);
+      color: var(--primary);
+    }
+    .item-thumb-placeholder.sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+    }
+
+    .backup-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ECFDF5;
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      color: #065F46;
+      border-radius: 13px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .backup-banner.show { display: flex; }
+
+    /* Catalog Hairline List */
     .catalog-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      margin-bottom: 8px;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+      transition: background 0.15s;
     }
-
+    .catalog-item:last-child { border-bottom: none; }
     .catalog-item.editing {
-      border-color: var(--primary);
       background: var(--primary-tint);
     }
 
@@ -1050,37 +1121,35 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(3px);
+      background: rgba(24, 24, 27, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: calc(14px + var(--safe-top)) calc(14px + var(--safe-right)) calc(14px + var(--safe-bottom)) calc(14px + var(--safe-left));
+      padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));
     }
     .modal-backdrop.open { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 520px;
-      max-height: 86dvh;
+      max-width: 500px;
+      max-height: 85dvh;
       overflow-y: auto;
       background: var(--surface);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.2);
     }
 
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .modal-title {
-      font-size: 17px;
-      font-weight: 800;
-    }
+    .modal-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 
     .toast-wrap {
       position: fixed;
@@ -1092,17 +1161,18 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      width: min(92vw, 380px);
+      width: min(90vw, 360px);
     }
 
     .toast {
-      background: #0F172A;
+      background: rgba(24, 24, 27, 0.92);
+      backdrop-filter: blur(10px);
       color: #fff;
-      padding: 11px 16px;
-      border-radius: 12px;
-      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
       text-align: center;
       animation: fadeSlide 0.2s ease;
     }
@@ -1115,8 +1185,8 @@
     .scanner-video {
       width: 100%;
       height: 220px;
-      background: #0F172A;
-      border-radius: 12px;
+      background: #18181B;
+      border-radius: 14px;
       object-fit: cover;
       margin-bottom: 10px;
     }
@@ -1134,9 +1204,7 @@
        iPhone Duo INNER SCREEN / UNFOLDED WIDE MODE (>= 600px)
        ============================================================ */
     @media (min-width: 600px) {
-      #app {
-        flex-direction: row;
-      }
+      #app { flex-direction: row; }
 
       .sidebar {
         display: flex;
@@ -1146,10 +1214,10 @@
         height: 100%;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
-        background: var(--surface);
+        background: #FAFAF8;
         border-right: 1px solid var(--border);
-        padding: 14px 12px calc(16px + var(--safe-bottom)) 12px;
-        gap: 6px;
+        padding: 16px 12px calc(16px + var(--safe-bottom)) 12px;
+        gap: 4px;
         z-index: 35;
       }
 
@@ -1157,9 +1225,9 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 4px 6px 14px;
+        padding: 4px 6px 16px;
         border-bottom: 1px solid var(--border);
-        margin-bottom: 8px;
+        margin-bottom: 10px;
       }
 
       .side-nav-btn {
@@ -1170,9 +1238,9 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 12px 12px;
-        border-radius: 12px;
-        font-size: 15px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        font-size: 14px;
         font-weight: 600;
         cursor: pointer;
         text-align: left;
@@ -1180,11 +1248,11 @@
         position: relative;
         transition: background 0.15s, color 0.15s;
       }
-
-      .side-nav-btn:hover { background: var(--surface-soft); }
+      .side-nav-btn:hover { background: rgba(15, 23, 42, 0.04); }
       .side-nav-btn.active {
-        background: var(--primary-tint);
+        background: var(--surface);
         color: var(--primary);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
       }
 
       .side-nav-btn .nav-badge {
@@ -1194,51 +1262,35 @@
 
       .sidebar-footer {
         margin-top: auto;
-        padding-top: 12px;
+        padding-top: 14px;
         border-top: 1px solid var(--border);
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 7px;
       }
 
-      .content-col {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .topbar .brand {
-        display: none;
-      }
-
-      .topbar {
-        padding: 12px 20px;
-      }
-
-      .main-area {
-        padding: 18px 20px calc(28px + var(--safe-bottom)) 20px;
-      }
-
-      .bottom-nav {
-        display: none;
-      }
+      .topbar .brand { display: none; }
+      .topbar { padding: 12px 24px; }
+      .main-area { padding: 18px 24px calc(28px + var(--safe-bottom)) 24px; }
+      .bottom-nav { display: none; }
 
       .trend-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
       }
 
       .stocktake-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
       }
 
       .split-layout {
         grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 16px;
+        gap: 18px;
       }
     }
 
-    @media (min-width: 1120px) {
+    @media (min-width: 960px) {
       .trend-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
@@ -1259,7 +1311,7 @@
           </div>
           <div class="brand-sub" style="margin-top:2px;">
             <span class="screen-pill" id="sideScreenPill">内屏宽展</span>
-            <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v1.1 归位</button>
+            <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v1.4 归位</button>
           </div>
         </div>
       </div>
@@ -1283,6 +1335,7 @@
       </button>
 
       <div class="sidebar-footer">
+        <button class="btn btn-primary btn-sm" id="sideBackupBtn" style="width:100%;">存备份到 iCloud</button>
         <button class="btn btn-soft btn-sm" id="sideDemoBtn" style="width:100%;">加载4周演示数据</button>
         <button class="btn btn-danger-soft btn-sm" id="sideClearBtn" style="width:100%;">清空正式使用</button>
       </div>
@@ -1298,7 +1351,7 @@
           <div class="brand-text">
             <div class="brand-title" style="display:flex;align-items:center;gap:6px;">
               <span>食堂库房助手</span>
-              <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v1.1 归位</button>
+              <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v1.4 归位</button>
             </div>
             <div class="brand-sub"><span class="screen-pill" id="topScreenPill">外屏单手</span><span id="lastCheckText"></span></div>
           </div>
@@ -1316,6 +1369,13 @@
       <main class="main-area scroll-y">
         <!-- ==================== TAB 1: DASHBOARD ==================== -->
         <section class="view-panel active" id="view-dashboard">
+          <div class="backup-banner" id="backupBanner">
+            <span id="backupBannerText">数据已更新，顺手存一份到 iCloud 文件，清缓存/换手机都不丢</span>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn btn-primary btn-sm" id="bannerBackupBtn" style="min-height:32px;padding:4px 10px;font-size:12px;">存到 iCloud</button>
+              <button type="button" class="btn btn-soft btn-sm" id="bannerDismissBtn" style="min-height:32px;padding:4px 8px;font-size:12px;">稍后</button>
+            </div>
+          </div>
           <div class="kpi-grid">
             <div class="kpi-card kpi-red" data-kpi-filter="restock">
               <div class="kpi-num" id="kpiRestock">0</div>
@@ -1511,6 +1571,26 @@
                     </div>
                   </div>
 
+                  <div style="background:var(--surface-soft);border:1px dashed var(--border-strong);border-radius:10px;padding:10px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                        <img id="itemPhotoPreview" class="item-thumb" style="display:none;" alt="品类缩略图" />
+                        <div id="itemPhotoEmpty" class="item-thumb-placeholder">无图</div>
+                        <div style="min-width:0;">
+                          <div style="font-size:13px;font-weight:700;">品类缩略图（独立图库，不卡顿）</div>
+                          <div id="itemPhotoInfo" style="font-size:11px;color:var(--text-muted);">自动裁成 160×160 小图（约8KB），支持存上百张</div>
+                        </div>
+                      </div>
+                      <div style="display:flex;gap:6px;flex-shrink:0;">
+                        <label class="btn btn-soft btn-sm" style="margin:0;">
+                          <input type="file" id="itemPhotoInput" accept="image/*" style="display:none;" />
+                          <span>拍照/选图</span>
+                        </label>
+                        <button type="button" class="btn btn-danger-soft btn-sm" id="removeItemPhotoBtn" style="display:none;">删图</button>
+                      </div>
+                    </div>
+                  </div>
+
                   <div style="display:flex;gap:8px;margin-top:4px;">
                     <button type="submit" class="btn btn-primary" style="flex:1;">保存物资信息</button>
                     <button type="button" class="btn btn-danger-soft" id="deleteItemBtn" style="display:none;">删除</button>
@@ -1519,13 +1599,16 @@
               </div>
 
               <div class="card">
-                <div style="font-size:15px;font-weight:800;margin-bottom:6px;">数据备份与正式启用</div>
-                <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">数据保存在本机浏览器中，建议每月导出一次 JSON 备份，防止换机或清理缓存丢失。</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                  <div style="font-size:15px;font-weight:800;">iCloud 文件防丢备份与恢复</div>
+                  <span class="badge badge-green" id="photoStorageBadge">图库 0 张</span>
+                </div>
+                <div id="lastBackupInfo" style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">点「存到 iCloud 文件」后在弹出菜单选「存储到“文件”→ iCloud 云盘」，含全部台账和品类缩略图，清缓存或换手机 1 秒恢复。</div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-                  <button class="btn btn-soft" id="exportJsonBtn">导出 JSON 备份</button>
+                  <button class="btn btn-primary" id="exportJsonBtn">存到 iCloud 文件</button>
                   <label class="btn btn-soft" style="margin:0;">
                     <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
-                    <span>导入 JSON 恢复</span>
+                    <span>从 iCloud 恢复</span>
                   </label>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -1608,16 +1691,23 @@
     </div>
   </div>
 
-  <!-- Photo Viewer Modal -->
+  <!-- Photo Viewer Modal (Supports Item Photo Replace/Delete & Delivery Slip) -->
   <div class="modal-backdrop" id="photoModal">
-    <div class="modal-box" style="max-width:640px;">
+    <div class="modal-box" style="max-width:460px;">
       <div class="modal-head">
-        <div class="modal-title">送货单照片留底</div>
+        <div class="modal-title" id="photoModalTitle">照片预览</div>
         <button class="btn btn-soft btn-sm" data-close-modal="photoModal">关闭</button>
       </div>
-      <img id="photoModalImg" style="width:100%;height:auto;border-radius:10px;" alt="送货单原图" />
+      <img id="photoModalImg" style="width:100%;height:auto;border-radius:10px;display:block;margin-bottom:10px;" alt="照片预览" />
+      <div id="photoModalItemActions" style="display:none;gap:8px;">
+        <button type="button" class="btn btn-primary btn-sm" id="photoModalReplaceBtn" style="flex:1;">更换照片（拍照/选图）</button>
+        <button type="button" class="btn btn-danger-soft btn-sm" id="photoModalDeleteBtn">删除照片</button>
+      </div>
     </div>
   </div>
+
+  <!-- Global Quick Photo Uploader (Tap any camera icon anywhere to set item photo!) -->
+  <input type="file" id="quickItemPhotoInput" accept="image/*" style="display:none;" />
 
   <div class="toast-wrap" id="toastWrap"></div>
 
@@ -1627,6 +1717,173 @@
 
       const STORAGE_KEY = 'canteen_pantry_monitor_v1';
       const DRAFT_KEY = 'canteen_pantry_drafts_v1';
+      const IDB_NAME = 'canteen_pantry_images_db_v1';
+      const IDB_STORE = 'item_photos';
+
+      // In-memory thumbnail cache (keyed by itemId -> compact dataURL, loaded asynchronously from IndexedDB)
+      const itemPhotoCache = Object.create(null);
+      let pendingFormPhotoDataUrl = null;
+      let pendingFormPhotoChanged = false;
+      let idbHandle = null;
+
+      function openImageDB() {
+        return new Promise(resolve => {
+          if (idbHandle) return resolve(idbHandle);
+          if (!('indexedDB' in window)) return resolve(null);
+          try {
+            const req = window.indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = ev => {
+              const db = ev.target.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = ev => {
+              idbHandle = ev.target.result;
+              resolve(idbHandle);
+            };
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function idbPutImage(itemId, dataUrl) {
+        itemPhotoCache[itemId] = dataUrl;
+        const db = await openImageDB();
+        if (!db) return;
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(dataUrl, itemId);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+
+      async function idbDeleteImage(itemId) {
+        delete itemPhotoCache[itemId];
+        const db = await openImageDB();
+        if (!db) return;
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).delete(itemId);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+
+      async function idbLoadAllImages() {
+        const db = await openImageDB();
+        if (!db) return;
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const store = tx.objectStore(IDB_STORE);
+            const req = store.openCursor();
+            req.onsuccess = ev => {
+              const cursor = ev.target.result;
+              if (cursor) {
+                itemPhotoCache[cursor.key] = cursor.value;
+                cursor.continue();
+              } else {
+                resolve();
+              }
+            };
+            req.onerror = () => resolve();
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      async function idbReplaceAllImages(mapObj) {
+        Object.keys(itemPhotoCache).forEach(k => delete itemPhotoCache[k]);
+        const db = await openImageDB();
+        if (db) {
+          await new Promise(resolve => {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              const store = tx.objectStore(IDB_STORE);
+              store.clear();
+              Object.keys(mapObj || {}).forEach(k => {
+                if (typeof mapObj[k] === 'string' && mapObj[k].startsWith('data:image/')) {
+                  store.put(mapObj[k], k);
+                  itemPhotoCache[k] = mapObj[k];
+                }
+              });
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            } catch (e) {
+              resolve();
+            }
+          });
+        } else {
+          Object.keys(mapObj || {}).forEach(k => {
+            if (typeof mapObj[k] === 'string' && mapObj[k].startsWith('data:image/')) {
+              itemPhotoCache[k] = mapObj[k];
+            }
+          });
+        }
+      }
+
+      // Request persistent storage from iOS/browser so IndexedDB isn't evicted under storage pressure
+      if (navigator.storage && typeof navigator.storage.persist === 'function') {
+        navigator.storage.persist().catch(() => {});
+      }
+
+      function compressItemThumbnail(file, callback) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const size = 160;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            // Center-crop square
+            const minSide = Math.min(img.width, img.height);
+            const sx = Math.round((img.width - minSide) / 2);
+            const sy = Math.round((img.height - minSide) / 2);
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+            const kb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+            callback(dataUrl, kb);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function renderItemThumbHtml(itemId, small) {
+        const src = itemPhotoCache[itemId];
+        if (src) {
+          const cls = small ? 'item-thumb-sm' : 'item-thumb';
+          return `<img src="${src}" class="${cls}" loading="lazy" decoding="async" data-zoom-item-photo="${escapeHtml(itemId)}" alt="缩略图" title="点击查看大图或更换照片" />`;
+        }
+        const cls = small ? 'item-thumb-placeholder sm' : 'item-thumb-placeholder';
+        return `<button type="button" class="${cls}" data-quick-upload-photo="${escapeHtml(itemId)}" title="点击拍照或上传品类图" aria-label="上传照片"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></button>`;
+      }
+
+      function updateBackupMetaUI() {
+        const count = Object.keys(itemPhotoCache).length;
+        const badge = document.getElementById('photoStorageBadge');
+        if (badge) badge.textContent = `图库 ${count} 张`;
+        const info = document.getElementById('lastBackupInfo');
+        if (info && state.lastBackupAt) {
+          info.textContent = `上次备份：${state.lastBackupAt}（含全部台账与 ${count} 张缩略图）。点「存到 iCloud 文件」可随时更新备份。`;
+        }
+      }
 
       // Preset 14 core hospital canteen items
       const PRESET_ITEMS = [
@@ -2122,75 +2379,77 @@
 
         grid.innerHTML = filtered.map(a => {
           const it = a.item;
-          const borderClass = a.stockStatus === 'restock'
-            ? 'status-restock'
-            : (a.isAnomaly ? 'status-anomaly' : (a.stockStatus === 'ok' ? 'status-ok' : 'status-watch'));
 
-          const badges = [];
-          if (a.stockStatus === 'restock') badges.push(`<span class="badge badge-red">需补货</span>`);
-          else if (a.stockStatus === 'ok') badges.push(`<span class="badge badge-green">充足不订</span>`);
-          else badges.push(`<span class="badge badge-blue">适中</span>`);
-          if (a.isAnomaly) badges.push(`<span class="badge badge-amber">用量偏高</span>`);
+          // Single clean primary status pill (never stack 3 noisy pills in the header)
+          let statusBadge = '';
+          if (a.stockStatus === 'restock') statusBadge = `<span class="badge badge-red">需补货</span>`;
+          else if (a.isAnomaly) statusBadge = `<span class="badge badge-amber">用量偏高</span>`;
+          else if (a.stockStatus === 'ok') statusBadge = `<span class="badge badge-green">充足</span>`;
+          else statusBadge = `<span class="badge badge-blue">适中</span>`;
 
-          // Build 4-week bar chart
+          // Borderless 4-week spark bars
           const bars = a.recent4;
           const maxBar = Math.max(...bars.map(b => b.use), 0.1);
           const barsHtml = bars.length > 0 ? bars.map((b, idx) => {
             const isLast = idx === bars.length - 1;
-            const hPct = Math.max(10, Math.round((b.use / maxBar) * 100));
+            const hPct = Math.max(15, Math.round((b.use / maxBar) * 100));
             const fillCls = isLast ? (a.isAnomaly ? 'bar-fill latest-warn' : 'bar-fill latest') : 'bar-fill';
-            const lbl = isLast ? '本周' : b.label;
+            const valCls = isLast ? (a.isAnomaly ? 'bar-val latest-warn' : 'bar-val latest') : 'bar-val';
+            const lbl = isLast ? '本周' : b.label.slice(3);
             return `
               <div class="bar-col">
-                <div class="bar-val">${fmtNum(b.use)}</div>
+                <div class="${valCls}">${fmtNum(b.use)}</div>
                 <div class="bar-track"><div class="${fillCls}" style="height:${hPct}%;"></div></div>
                 <div class="bar-lbl">${lbl}</div>
               </div>
             `;
-          }).join('') : `<div style="grid-column:1/-1;text-align:center;font-size:12px;color:var(--text-muted);padding-top:18px;">完成 2 次盘库后自动生成多周趋势图</div>`;
+          }).join('') : `<div style="font-size:11px;color:var(--text-muted);align-self:center;">待2次盘库生成趋势</div>`;
 
           const adviceColor = a.stockStatus === 'restock' ? 'var(--danger)' : (a.stockStatus === 'ok' ? 'var(--ok)' : 'var(--info)');
+          const subStockNote = it.packSize
+            ? `约 ${Math.round(a.currentStock * it.packSize)} ${escapeHtml(it.looseUnit || '')}`
+            : `警戒线 ${fmtNum(it.minThreshold)}${escapeHtml(it.bulkUnit)}`;
+
+          const anomalyInline = a.isAnomaly
+            ? `<span style="color:var(--warn);font-weight:700;">▲偏高</span>`
+            : '';
 
           return `
-            <article class="trend-card ${borderClass}" data-open-detail="${it.id}">
+            <article class="trend-card" data-open-detail="${it.id}">
               <div class="trend-head">
-                <div class="trend-title-wrap">
-                  <div class="trend-name">
-                    <span>${escapeHtml(it.name)}</span>
-                    <span class="cat-dot ${it.category === 'high_value' ? 'high' : ''}">${it.category === 'high_value' ? '高价关注' : '大宗快耗'}</span>
+                <div class="trend-left-id">
+                  ${renderItemThumbHtml(it.id, false)}
+                  <div class="trend-title-wrap">
+                    <div class="trend-name">${escapeHtml(it.name)}</div>
+                    <div class="trend-meta">
+                      <span class="meta-dot ${it.category === 'high_value' ? 'high' : 'bulk'}"></span>
+                      <span>${it.category === 'high_value' ? '高价关注' : '大宗快耗'}</span>
+                    </div>
                   </div>
                 </div>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">${badges.join('')}</div>
+                ${statusBadge}
               </div>
 
-              <div class="trend-metrics">
-                <div class="metric-box">
-                  <div class="metric-lbl">当前余量</div>
-                  <div class="metric-val">${fmtNum(a.currentStock)} ${escapeHtml(it.bulkUnit)}</div>
-                  <div class="metric-sub">${it.packSize ? `约${Math.round(a.currentStock * it.packSize)}${escapeHtml(it.looseUnit || '')}` : `警戒 ${fmtNum(it.minThreshold)}${escapeHtml(it.bulkUnit)}`}</div>
+              <div class="trend-body">
+                <div class="stock-hero">
+                  <div class="stock-hero-lbl">当前余量</div>
+                  <div class="stock-hero-val">
+                    <span>${fmtNum(a.currentStock)}</span>
+                    <span class="stock-hero-unit">${escapeHtml(it.bulkUnit)}</span>
+                  </div>
+                  <div class="stock-hero-sub">${subStockNote}</div>
                 </div>
-                <div class="metric-box">
-                  <div class="metric-lbl">本周估算</div>
-                  <div class="metric-val" style="${a.isAnomaly ? 'color:var(--warn);' : ''}">${fmtNum(a.latestUse)} ${escapeHtml(it.bulkUnit)}</div>
-                  <div class="metric-sub">${a.isAnomaly ? '高于平时区间' : '正常波动内'}</div>
-                </div>
-                <div class="metric-box">
-                  <div class="metric-lbl">近${Math.max(1, bars.length)}周均值</div>
-                  <div class="metric-val">${fmtNum(a.avgUse)} ${escapeHtml(it.bulkUnit)}</div>
-                  <div class="metric-sub">每周消耗</div>
-                </div>
-              </div>
-
-              <div class="chart-box">
-                <div class="chart-header">
-                  <span>近4周消耗趋势（${escapeHtml(it.bulkUnit)}）</span>
-                  <span>点击看计算明细 ›</span>
-                </div>
-                <div class="bars-wrap">${barsHtml}</div>
+                <div class="spark-wrap">${barsHtml}</div>
               </div>
 
               <div class="advice-row">
-                <span style="color:${adviceColor};">审单建议：${escapeHtml(a.adviceText)}</span>
+                <div class="usage-summary">
+                  <span>本周 <strong style="color:${a.isAnomaly ? 'var(--warn)' : 'var(--text)'};">${fmtNum(a.latestUse)}</strong></span>
+                  <span style="opacity:.4;">·</span>
+                  <span>均 ${fmtNum(a.avgUse)}</span>
+                  ${anomalyInline}
+                </div>
+                <span class="advice-pill" style="color:${adviceColor};">${escapeHtml(a.adviceText)}</span>
               </div>
             </article>
           `;
@@ -2250,10 +2509,13 @@
           return `
             <div class="st-card ${d.touched ? 'touched' : ''}" id="st-card-${it.id}" data-st-item="${it.id}">
               <div class="st-top">
-                <div>
-                  <div class="st-name">${escapeHtml(it.name)}</div>
-                  <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-                    ${hasPack ? `1${escapeHtml(it.bulkUnit)} = ${it.packSize}${escapeHtml(it.looseUnit)}` : `主单位：${escapeHtml(it.bulkUnit)}（散装用滑块粗估）`}
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                  ${renderItemThumbHtml(it.id, false)}
+                  <div style="min-width:0;">
+                    <div class="st-name">${escapeHtml(it.name)}</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                      ${hasPack ? `1${escapeHtml(it.bulkUnit)} = ${it.packSize}${escapeHtml(it.looseUnit)}` : `主单位：${escapeHtml(it.bulkUnit)}（散装用滑块粗估）`}
+                    </div>
                   </div>
                 </div>
                 <div class="st-total-pill" id="st-total-${it.id}">
@@ -2361,6 +2623,7 @@
         const items = state.items.filter(it => !q || it.name.toLowerCase().includes(q) || (it.barcode || '').includes(q));
         document.getElementById('quickDeliveryList').innerHTML = items.map(it => `
           <div class="q-row">
+            ${renderItemThumbHtml(it.id, true)}
             <div class="q-info">
               <div class="q-name">${escapeHtml(it.name)}</div>
               <div class="q-sub">单位：${escapeHtml(it.bulkUnit)}${it.packSize ? ` (1=${it.packSize}${escapeHtml(it.looseUnit || '')})` : ''}${it.lastPrice ? ` · 上次¥${it.lastPrice}` : ''}</div>
@@ -2388,10 +2651,13 @@
             totalAmount += (Number(line.qty) || 0) * price;
             return `
               <div class="draft-line">
-                <div style="min-width:0;">
-                  <div style="font-weight:700;font-size:14px;">${escapeHtml(it.name)}</div>
-                  <div style="font-size:11px;color:var(--text-muted);">
-                    ${it.packSize ? `1${escapeHtml(it.bulkUnit)}=${it.packSize}${escapeHtml(it.looseUnit || '')}` : `主单位：${escapeHtml(it.bulkUnit)}`}
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                  ${renderItemThumbHtml(it.id, true)}
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(it.name)}</div>
+                    <div style="font-size:11px;color:var(--text-muted);">
+                      ${it.packSize ? `1${escapeHtml(it.bulkUnit)}=${it.packSize}${escapeHtml(it.looseUnit || '')}` : `主单位：${escapeHtml(it.bulkUnit)}`}
+                    </div>
                   </div>
                 </div>
                 <div style="display:flex;align-items:center;gap:4px;">
@@ -2453,6 +2719,7 @@
 
         document.getElementById('catalogList').innerHTML = items.map(it => `
           <div class="catalog-item ${ui.editingItemId === it.id ? 'editing' : ''}">
+            ${renderItemThumbHtml(it.id, false)}
             <div style="min-width:0;flex:1;">
               <div style="font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span>${escapeHtml(it.name)}</span>
@@ -2484,7 +2751,31 @@
         document.getElementById('itemBarcodeInput').value = it ? (it.barcode || '') : '';
         document.getElementById('itemPriceInput').value = it && it.lastPrice ? it.lastPrice : '';
         document.getElementById('deleteItemBtn').style.display = it ? 'inline-flex' : 'none';
+        pendingFormPhotoChanged = false;
+        pendingFormPhotoDataUrl = it ? (itemPhotoCache[it.id] || null) : null;
+        refreshItemPhotoFormUI();
         renderCatalog();
+      }
+
+      function refreshItemPhotoFormUI() {
+        const img = document.getElementById('itemPhotoPreview');
+        const empty = document.getElementById('itemPhotoEmpty');
+        const rmBtn = document.getElementById('removeItemPhotoBtn');
+        const info = document.getElementById('itemPhotoInfo');
+        if (pendingFormPhotoDataUrl) {
+          img.src = pendingFormPhotoDataUrl;
+          img.style.display = 'block';
+          empty.style.display = 'none';
+          rmBtn.style.display = 'inline-flex';
+          const kb = Math.max(1, Math.round((pendingFormPhotoDataUrl.length * 3) / 4 / 1024));
+          info.textContent = `已就绪（约 ${kb} KB，独立存入 IndexedDB）`;
+        } else {
+          img.src = '';
+          img.style.display = 'none';
+          empty.style.display = 'inline-flex';
+          rmBtn.style.display = 'none';
+          info.textContent = '自动裁成 160×160 小图（约8KB），支持存上百张';
+        }
       }
 
       // ==================== DETAIL MODAL ====================
@@ -2513,9 +2804,12 @@
 
         document.getElementById('detailModalBody').innerHTML = `
           <div style="background:var(--surface-soft);border-radius:12px;padding:12px;margin-bottom:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span style="font-size:13px;color:var(--text-secondary);">当前库房余量</span>
-              <strong style="font-size:18px;color:var(--primary);">${escapeHtml(formatStockText(a.currentStock, it))}</strong>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              ${renderItemThumbHtml(it.id, false)}
+              <div style="flex:1;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;color:var(--text-secondary);">当前库房余量</span>
+                <strong style="font-size:18px;color:var(--primary);">${escapeHtml(formatStockText(a.currentStock, it))}</strong>
+              </div>
             </div>
             <div style="font-size:13px;font-weight:700;color:${a.stockStatus === 'restock' ? 'var(--danger)' : (a.stockStatus === 'ok' ? 'var(--ok)' : 'var(--info)')};">
               审单建议：${escapeHtml(a.adviceText)}
@@ -2752,6 +3046,7 @@
         saveDrafts();
 
         showToast('本次盘库已保存，周消耗趋势已更新！');
+        document.getElementById('backupBanner').classList.add('show');
         switchTab('dashboard');
       }
 
@@ -2801,6 +3096,7 @@
         saveDrafts();
 
         showToast('送货留底已入库！');
+        document.getElementById('backupBanner').classList.add('show');
         renderDelivery();
         renderDashboard();
       }
@@ -3183,7 +3479,10 @@
         if (photo) {
           const rec = state.deliveries.find(d => d.id === photo.dataset.viewPhoto);
           if (rec && rec.photoDataUrl) {
+            activeZoomItemId = null;
+            document.getElementById('photoModalTitle').textContent = '送货单照片留底';
             document.getElementById('photoModalImg').src = rec.photoDataUrl;
+            document.getElementById('photoModalItemActions').style.display = 'none';
             document.getElementById('photoModal').classList.add('open');
           }
           return;
@@ -3250,15 +3549,30 @@
           lastPrice: priceRaw ? Number(priceRaw) : null
         };
 
+        let targetId = id;
         if (id) {
           const idx = state.items.findIndex(x => x.id === id);
           if (idx >= 0) state.items[idx] = { ...state.items[idx], ...payload };
           showToast(`已更新物资：${name}`);
         } else {
-          state.items.push({ id: 'item_' + Date.now(), ...payload });
+          targetId = 'item_' + Date.now();
+          state.items.push({ id: targetId, ...payload });
           showToast(`已新增物资：${name}`);
         }
         saveState();
+        if (pendingFormPhotoChanged) {
+          if (pendingFormPhotoDataUrl) {
+            idbPutImage(targetId, pendingFormPhotoDataUrl).then(() => {
+              updateBackupMetaUI();
+              renderAll();
+            });
+          } else {
+            idbDeleteImage(targetId).then(() => {
+              updateBackupMetaUI();
+              renderAll();
+            });
+          }
+        }
         loadItemIntoForm(null);
         renderAll();
       });
@@ -3273,6 +3587,7 @@
             cls: 'btn-danger-soft',
             onClick: () => {
               state.items = state.items.filter(x => x.id !== id);
+              idbDeleteImage(id).then(() => updateBackupMetaUI());
               saveState();
               loadItemIntoForm(null);
               renderAll();
@@ -3282,25 +3597,68 @@
         ]);
       });
 
-      // JSON Export & Import
-      document.getElementById('exportJsonBtn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `食堂库房备份_${formatDate(new Date())}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('JSON 备份文件已导出');
+      // One-tap iCloud Files Backup & Restore (bundles localStorage + IndexedDB item thumbnails)
+      async function exportFullBackupToFiles() {
+        const nowStr = formatDate(new Date());
+        const payload = {
+          version: '1.2',
+          exportedAt: nowStr,
+          items: state.items,
+          stocktakes: state.stocktakes,
+          deliveries: state.deliveries,
+          itemPhotos: { ...itemPhotoCache }
+        };
+        const jsonStr = JSON.stringify(payload);
+        const filename = `食堂库房备份_${nowStr}.json`;
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+
+        // Prefer iOS native Share Sheet ("存储到文件 -> iCloud 云盘") when supported
+        let shared = false;
+        if (navigator.share && typeof File === 'function') {
+          try {
+            const file = new File([blob], filename, { type: 'application/json' });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: '食堂库房完整备份（含图片）',
+                files: [file]
+              });
+              shared = true;
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        if (!shared) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        state.lastBackupAt = nowStr;
+        saveState();
+        document.getElementById('backupBanner').classList.remove('show');
+        updateBackupMetaUI();
+        showToast('备份已生成，可存入 iCloud 云盘长期保存');
+      }
+
+      document.getElementById('exportJsonBtn').addEventListener('click', exportFullBackupToFiles);
+      document.getElementById('sideBackupBtn').addEventListener('click', exportFullBackupToFiles);
+      document.getElementById('bannerBackupBtn').addEventListener('click', exportFullBackupToFiles);
+      document.getElementById('bannerDismissBtn').addEventListener('click', () => {
+        document.getElementById('backupBanner').classList.remove('show');
       });
 
       document.getElementById('importJsonInput').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = ev => {
+        reader.onload = async ev => {
           try {
             const parsed = JSON.parse(ev.target.result);
             if (!parsed || !Array.isArray(parsed.items)) throw new Error('格式无效');
@@ -3308,19 +3666,121 @@
               items: parsed.items,
               stocktakes: Array.isArray(parsed.stocktakes) ? parsed.stocktakes : [],
               deliveries: Array.isArray(parsed.deliveries) ? parsed.deliveries : [],
+              lastBackupAt: parsed.exportedAt || formatDate(new Date()),
               isDemo: false
             };
             drafts.stocktakeDraft = {};
             saveState();
             saveDrafts();
+            if (parsed.itemPhotos && typeof parsed.itemPhotos === 'object') {
+              await idbReplaceAllImages(parsed.itemPhotos);
+            }
+            updateBackupMetaUI();
             renderAll();
-            showToast(`导入成功：共 ${state.items.length} 种物资`);
+            const photoCnt = Object.keys(itemPhotoCache).length;
+            showToast(`恢复成功：${state.items.length} 种物资，${photoCnt} 张缩略图`);
           } catch (err) {
-            showToast('导入失败：JSON 文件格式不正确');
+            showToast('恢复失败：请选择有效的库房 JSON 备份文件');
           }
         };
         reader.readAsText(file);
         e.target.value = '';
+      });
+
+      // Item thumbnail upload & remove handlers
+      document.getElementById('itemPhotoInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        compressItemThumbnail(file, (dataUrl, kb) => {
+          pendingFormPhotoDataUrl = dataUrl;
+          pendingFormPhotoChanged = true;
+          refreshItemPhotoFormUI();
+          showToast(`缩略图已压缩（约 ${kb} KB），点「保存物资信息」生效`);
+        });
+        e.target.value = '';
+      });
+
+      document.getElementById('removeItemPhotoBtn').addEventListener('click', () => {
+        pendingFormPhotoDataUrl = null;
+        pendingFormPhotoChanged = true;
+        refreshItemPhotoFormUI();
+      });
+
+      // Global Quick Photo Upload (Tap any camera button anywhere -> direct upload to IndexedDB!)
+      let quickUploadTargetId = null;
+      let activeZoomItemId = null;
+      const quickPhotoInput = document.getElementById('quickItemPhotoInput');
+
+      quickPhotoInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        const targetId = quickUploadTargetId;
+        e.target.value = '';
+        if (!file || !targetId) return;
+        const it = getItemById(targetId);
+        compressItemThumbnail(file, (dataUrl, kb) => {
+          idbPutImage(targetId, dataUrl).then(() => {
+            updateBackupMetaUI();
+            if (ui.editingItemId === targetId) {
+              pendingFormPhotoDataUrl = dataUrl;
+              pendingFormPhotoChanged = false;
+              refreshItemPhotoFormUI();
+            }
+            if (activeZoomItemId === targetId) {
+              document.getElementById('photoModalImg').src = dataUrl;
+            }
+            renderAll();
+            showToast(`${it ? it.name : '物资'}照片已保存（约 ${kb} KB）`);
+          });
+        });
+      });
+
+      document.getElementById('photoModalReplaceBtn').addEventListener('click', () => {
+        if (!activeZoomItemId) return;
+        quickUploadTargetId = activeZoomItemId;
+        quickPhotoInput.click();
+      });
+
+      document.getElementById('photoModalDeleteBtn').addEventListener('click', () => {
+        if (!activeZoomItemId) return;
+        const targetId = activeZoomItemId;
+        activeZoomItemId = null;
+        document.getElementById('photoModal').classList.remove('open');
+        idbDeleteImage(targetId).then(() => {
+          if (ui.editingItemId === targetId) {
+            pendingFormPhotoDataUrl = null;
+            pendingFormPhotoChanged = false;
+            refreshItemPhotoFormUI();
+          }
+          updateBackupMetaUI();
+          renderAll();
+          showToast('已删除该品类照片');
+        });
+      });
+
+      // Click any camera button or existing thumbnail anywhere (Dashboard, Stocktake, Delivery, Catalog, Detail)
+      document.addEventListener('click', e => {
+        const uploadBtn = e.target.closest('[data-quick-upload-photo]');
+        if (uploadBtn) {
+          e.stopPropagation();
+          e.preventDefault();
+          quickUploadTargetId = uploadBtn.dataset.quickUploadPhoto;
+          quickPhotoInput.click();
+          return;
+        }
+        const thumb = e.target.closest('[data-zoom-item-photo]');
+        if (thumb) {
+          e.stopPropagation();
+          const itemId = thumb.dataset.zoomItemPhoto;
+          const it = getItemById(itemId);
+          const src = itemPhotoCache[itemId];
+          if (src) {
+            activeZoomItemId = itemId;
+            document.getElementById('photoModalTitle').textContent = it ? `${it.name} · 品类照片` : '品类照片';
+            document.getElementById('photoModalImg').src = src;
+            document.getElementById('photoModalItemActions').style.display = 'flex';
+            document.getElementById('photoModal').classList.add('open');
+          }
+        }
       });
 
       // Scanner Modal controls
@@ -3480,8 +3940,15 @@
         window.visualViewport.addEventListener('scroll', () => scheduleViewportHeal(80));
       }
 
-      // Initial render
+      // Initial render (instant text first, then hydrate IndexedDB thumbnails asynchronously)
       renderAll();
+      updateBackupMetaUI();
+      idbLoadAllImages().then(() => {
+        updateBackupMetaUI();
+        if (Object.keys(itemPhotoCache).length > 0) {
+          renderAll();
+        }
+      });
 
     })();
   </script>
