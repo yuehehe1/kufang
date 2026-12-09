@@ -707,7 +707,7 @@
       grid-auto-rows: max-content;
       align-content: start;
       align-items: start;
-      gap: 12px;
+      gap: 10px;
     }
 
     .st-card {
@@ -715,10 +715,13 @@
       height: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
+      border-radius: 14px;
+      padding: 11px 12px;
       box-shadow: var(--shadow-sm);
       transition: border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
 
     .st-card.touched {
@@ -734,58 +737,44 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
     }
 
     .st-name {
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
-    }
-
-    .st-total-pill {
-      background: var(--primary-tint);
-      color: var(--primary);
-      border-radius: 10px;
-      padding: 5px 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-align: right;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
     }
 
-    .stepper-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .stepper-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
+    .st-total-inline {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .stepper-ctrl {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .step-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       border: 1px solid var(--border-strong);
       background: var(--surface-soft);
       color: var(--text);
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -795,7 +784,7 @@
       transition: background 0.12s, transform 0.08s;
     }
     .step-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.92);
       background: var(--primary-soft);
       border-color: var(--primary);
     }
@@ -806,75 +795,93 @@
     }
 
     .step-val {
-      min-width: 44px;
+      min-width: 28px;
       text-align: center;
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text);
     }
 
     .loose-box {
-      padding-top: 2px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
     .loose-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
       gap: 8px;
     }
 
-    .loose-title {
-      font-size: 12.5px;
+    .loose-readout {
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--text-secondary);
+      white-space: nowrap;
     }
 
-    .loose-readout {
-      font-size: 12.5px;
+    .exact-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .exact-inline input {
+      width: 54px;
+      min-height: 28px;
+      height: 28px;
+      padding: 2px 6px;
+      text-align: center;
       font-weight: 700;
-      color: var(--primary);
+      border-radius: 7px;
+      font-size: 16px;
     }
 
     .thumb-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 10px;
+      height: 8px;
       border-radius: 999px;
       background: linear-gradient(90deg, #E4E4E7 0%, #99F6E4 55%, #0F766E 100%);
       outline: none;
-      margin: 10px 0 12px;
+      margin: 3px 0;
       touch-action: pan-y;
     }
 
     .thumb-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 28px;
-      height: 28px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: #fff;
       border: 2.5px solid var(--primary);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.18);
       cursor: pointer;
     }
 
     .thumb-slider::-moz-range-thumb {
-      width: 28px;
-      height: 28px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: #fff;
       border: 2.5px solid var(--primary);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.18);
       cursor: pointer;
     }
 
     .preset-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      gap: 4px;
     }
 
     .preset-btn {
@@ -882,13 +889,13 @@
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text-secondary);
-      border-radius: 9px;
-      padding: 6px 2px;
-      font-size: 11px;
+      border-radius: 7px;
+      padding: 3px 2px;
+      font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
       text-align: center;
-      min-height: 34px;
+      min-height: 26px;
       transition: all 0.15s;
     }
     .preset-btn.active {
@@ -897,23 +904,16 @@
       border-color: var(--primary);
     }
 
-    .exact-loose-row {
-      display: flex;
-      align-items: center;
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text-secondary);
     }
 
-    .exact-loose-row input {
-      width: 72px;
-      min-height: 34px;
-      padding: 4px 8px;
-      text-align: center;
-      font-weight: 700;
+    .compact-input {
+      min-height: 36px !important;
+      padding: 6px 10px !important;
+      border-radius: 9px !important;
     }
 
     /* Split Pane Layout (Delivery & Catalog) */
@@ -995,27 +995,46 @@
     .draft-line:last-child { border-bottom: none; }
 
     .ledger-card {
-      border-bottom: 1px solid var(--border);
-      padding: 12px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
     }
-    .ledger-card:last-child { border-bottom: none; padding-bottom: 0; }
-    .ledger-card:first-child { padding-top: 2px; }
 
     .ledger-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .ledger-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ledger-tags {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
     .ledger-tag {
+      align-self: start;
+      height: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       font-size: 12px;
       background: var(--surface-soft);
-      border-radius: 7px;
-      padding: 3px 8px;
-      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 6px 9px;
+      color: var(--text);
     }
 
     /* Thumbnails (Minimal, Refined) */
@@ -1094,19 +1113,102 @@
     }
     .backup-banner.show { display: flex; }
 
-    /* Catalog Hairline List */
+    /* Catalog Executive Toolbar & Multi-Column Grid */
+    .catalog-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .catalog-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .text-link-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .text-link-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .text-link-btn:hover { color: var(--primary); }
+    .text-link-btn.danger { color: var(--danger); }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
+      gap: 9px;
+    }
+
     .catalog-item {
+      align-self: start;
+      height: auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 11px 8px;
-      border-bottom: 1px solid var(--border);
-      border-radius: 10px;
-      transition: background 0.15s;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .catalog-item:last-child { border-bottom: none; }
+    .catalog-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
     .catalog-item.editing {
+      border-color: var(--primary);
       background: var(--primary-tint);
     }
 
@@ -1284,6 +1386,11 @@
         gap: 14px;
       }
 
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+
       .split-layout {
         grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
         gap: 18px;
@@ -1292,6 +1399,12 @@
 
     @media (min-width: 960px) {
       .trend-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .stocktake-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .catalog-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
@@ -1311,7 +1424,7 @@
           </div>
           <div class="brand-sub" style="margin-top:2px;">
             <span class="screen-pill" id="sideScreenPill">内屏宽展</span>
-            <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v1.4 归位</button>
+            <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v1.8 归位</button>
           </div>
         </div>
       </div>
@@ -1351,7 +1464,7 @@
           <div class="brand-text">
             <div class="brand-title" style="display:flex;align-items:center;gap:6px;">
               <span>食堂库房助手</span>
-              <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v1.4 归位</button>
+              <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v1.8 归位</button>
             </div>
             <div class="brand-sub"><span class="screen-pill" id="topScreenPill">外屏单手</span><span id="lastCheckText"></span></div>
           </div>
@@ -1427,197 +1540,64 @@
 
         <!-- ==================== TAB 3: DELIVERY ==================== -->
         <section class="view-panel" id="view-delivery">
-          <div class="split-layout">
-            <!-- Left: Quick Delivery Entry -->
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
-                <div style="font-size:16px;font-weight:800;">快捷录货（送货留底）</div>
-                <span class="badge badge-gray" id="deliveryDraftCount">待入库 0 项</span>
+          <div class="catalog-toolbar">
+            <div class="catalog-top-row">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:16px;font-weight:700;letter-spacing:-0.01em;">送货台账留底</span>
+                <span class="badge badge-gray" id="ledgerCountText">共 0 笔</span>
+                <span class="badge badge-green" id="ledgerTotalAmtBadge">累计 ¥0</span>
               </div>
-
-              <div class="form-grid-2" style="margin-bottom:10px;">
-                <div>
-                  <label class="field-label" for="delDateInput">送货日期</label>
-                  <input type="date" id="delDateInput" class="input" />
-                </div>
-                <div>
-                  <label class="field-label" for="delSupplierInput">供货商 / 备注</label>
-                  <input type="text" id="delSupplierInput" class="input" placeholder="如：粮油配送 / 周三加送" />
-                </div>
-              </div>
-
-              <div style="margin-bottom:10px;">
-                <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
-                  <input type="search" id="delSearchInput" class="input" style="min-height:38px;" placeholder="搜常用物资或扫条码快速 +1..." />
-                </div>
-                <div class="quick-item-list scroll-y" id="quickDeliveryList"></div>
-              </div>
-
-              <!-- Optional Delivery Slip Photo Upload (Auto-compressed) -->
-              <div style="background:var(--surface-soft);border:1px dashed var(--border-strong);border-radius:10px;padding:10px;margin-bottom:12px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <div>
-                    <div style="font-size:13px;font-weight:700;">送货单照片留底（可选）</div>
-                    <div style="font-size:11px;color:var(--text-muted);">前端自动压缩图片，防占内存</div>
-                  </div>
-                  <label class="btn btn-soft btn-sm" style="margin:0;">
-                    <input type="file" id="delPhotoInput" accept="image/*" capture="environment" style="display:none;" />
-                    <span>拍照 / 选图</span>
-                  </label>
-                </div>
-                <div id="delPhotoPreviewWrap" style="display:none;margin-top:8px;align-items:center;gap:10px;">
-                  <img id="delPhotoPreview" class="photo-thumb" alt="送货单预览" />
-                  <span id="delPhotoSizeInfo" style="font-size:12px;color:var(--text-muted);"></span>
-                  <button class="btn btn-danger-soft btn-sm" id="removeDelPhotoBtn" style="margin-left:auto;">移除</button>
-                </div>
+              <div class="catalog-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="importDeliveryQuickBtn">导入送货单 JSON</button>
+                <button type="button" class="btn btn-soft btn-sm" id="openManualDeliveryBtn">+ 手动补录</button>
               </div>
             </div>
-
-            <!-- Right: Current Slip Draft + History Ledger -->
-            <div style="display:flex;flex-direction:column;gap:14px;">
-              <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                  <div style="font-size:15px;font-weight:800;">本次待入库清单</div>
-                  <button class="btn btn-soft btn-sm" id="clearDeliveryDraftBtn">清空清单</button>
-                </div>
-                <div id="deliveryDraftList"></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-                  <div style="font-size:13px;color:var(--text-secondary);">预估金额：<strong id="deliveryDraftAmount" style="color:var(--text);font-size:16px;">¥0</strong></div>
-                  <button class="btn btn-primary" id="saveDeliveryBtn">确认入库留底</button>
-                </div>
-              </div>
-
-              <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                  <div style="font-size:15px;font-weight:800;">历史送货台账</div>
-                  <span style="font-size:12px;color:var(--text-muted);" id="ledgerCountText">共 0 笔</span>
-                </div>
-                <div id="deliveryLedgerList"></div>
-              </div>
+            <div style="font-size:12px;color:var(--text-muted);">
+              发单子拍照给我生成 JSON 后，点「导入送货单 JSON」即可自动增量合并（新增品类、更新最新单价，绝不覆盖旧台账和照片）。
             </div>
           </div>
+
+          <div id="deliveryLedgerList"></div>
         </section>
 
         <!-- ==================== TAB 4: CATALOG & BACKUP ==================== -->
         <section class="view-panel" id="view-catalog">
-          <div class="split-layout">
-            <!-- Left: Item Catalog List -->
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-                <div style="font-size:16px;font-weight:800;">常用物资库 (<span id="catalogCount">0</span>)</div>
-                <button class="btn btn-primary btn-sm" id="newItemBtn">+ 新增物资</button>
+          <div class="catalog-toolbar">
+            <div class="catalog-top-row">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:16px;font-weight:700;letter-spacing:-0.01em;">常用物资库</span>
+                <span class="badge badge-gray"><span id="catalogCount">0</span> 种</span>
+                <span class="badge badge-green" id="photoStorageBadge">图库 0 张</span>
               </div>
-              <input type="search" id="catSearchInput" class="input" style="margin-bottom:10px;min-height:38px;" placeholder="搜索品名或条形码..." />
-              <div id="catalogList"></div>
+              <div class="catalog-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="newItemBtn">+ 新增物资</button>
+                <button type="button" class="btn btn-soft btn-sm" id="exportJsonBtn">存到 iCloud</button>
+                <label class="btn btn-soft btn-sm" style="margin:0;">
+                  <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
+                  <span>导入单据 / 恢复</span>
+                </label>
+              </div>
             </div>
 
-            <!-- Right: Edit Form + Backup / Reset -->
-            <div style="display:flex;flex-direction:column;gap:14px;">
-              <div class="card" id="itemFormCard">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                  <div style="font-size:15px;font-weight:800;" id="itemFormTitle">新增常用物资</div>
-                  <button class="btn btn-soft btn-sm" id="resetItemFormBtn">取消/新建</button>
-                </div>
-
-                <form id="itemForm" style="display:flex;flex-direction:column;gap:10px;">
-                  <input type="hidden" id="editItemId" />
-                  <div class="form-grid-2">
-                    <div>
-                      <label class="field-label" for="itemNameInput">物资名称 *</label>
-                      <input type="text" id="itemNameInput" class="input" required placeholder="如：东古一品鲜" />
-                    </div>
-                    <div>
-                      <label class="field-label" for="itemCatSelect">重点分类</label>
-                      <select id="itemCatSelect" class="select">
-                        <option value="bulk">大宗快耗（控进货节奏）</option>
-                        <option value="high_value">高价/慢耗（关注异常）</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="form-grid-2">
-                    <div>
-                      <label class="field-label" for="itemBulkUnitInput">整件/主单位 *</label>
-                      <input type="text" id="itemBulkUnitInput" class="input" required placeholder="件 / 桶 / 袋 / 斤" />
-                    </div>
-                    <div>
-                      <label class="field-label" for="itemMinInput">补货警戒线（主单位）</label>
-                      <input type="number" step="0.1" min="0" id="itemMinInput" class="input" placeholder="如：1.5" />
-                    </div>
-                  </div>
-
-                  <div style="background:var(--primary-tint);border:1px solid var(--primary-soft);border-radius:10px;padding:10px;">
-                    <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:6px;">弹性规格换算（前期可留空，随时补录）</div>
-                    <div class="form-grid-2">
-                      <div>
-                        <label class="field-label" for="itemPackSizeInput">1整件 = 多少散装</label>
-                        <input type="number" step="1" min="1" id="itemPackSizeInput" class="input" placeholder="未知可留空" />
-                      </div>
-                      <div>
-                        <label class="field-label" for="itemLooseUnitInput">散装单位</label>
-                        <input type="text" id="itemLooseUnitInput" class="input" placeholder="瓶 / 袋 / 罐 / 盒" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="form-grid-2">
-                    <div>
-                      <label class="field-label" for="itemBarcodeInput">绑定条形码（可选）</label>
-                      <input type="text" id="itemBarcodeInput" class="input" placeholder="扫一扫或手动输入" />
-                    </div>
-                    <div>
-                      <label class="field-label" for="itemPriceInput">参考单价（元/主单位）</label>
-                      <input type="number" step="0.1" min="0" id="itemPriceInput" class="input" placeholder="可选，用于核对涨价" />
-                    </div>
-                  </div>
-
-                  <div style="background:var(--surface-soft);border:1px dashed var(--border-strong);border-radius:10px;padding:10px;">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-                      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                        <img id="itemPhotoPreview" class="item-thumb" style="display:none;" alt="品类缩略图" />
-                        <div id="itemPhotoEmpty" class="item-thumb-placeholder">无图</div>
-                        <div style="min-width:0;">
-                          <div style="font-size:13px;font-weight:700;">品类缩略图（独立图库，不卡顿）</div>
-                          <div id="itemPhotoInfo" style="font-size:11px;color:var(--text-muted);">自动裁成 160×160 小图（约8KB），支持存上百张</div>
-                        </div>
-                      </div>
-                      <div style="display:flex;gap:6px;flex-shrink:0;">
-                        <label class="btn btn-soft btn-sm" style="margin:0;">
-                          <input type="file" id="itemPhotoInput" accept="image/*" style="display:none;" />
-                          <span>拍照/选图</span>
-                        </label>
-                        <button type="button" class="btn btn-danger-soft btn-sm" id="removeItemPhotoBtn" style="display:none;">删图</button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div style="display:flex;gap:8px;margin-top:4px;">
-                    <button type="submit" class="btn btn-primary" style="flex:1;">保存物资信息</button>
-                    <button type="button" class="btn btn-danger-soft" id="deleteItemBtn" style="display:none;">删除</button>
-                  </div>
-                </form>
+            <div class="catalog-search-row">
+              <input type="search" id="catSearchInput" class="input" style="flex:1;min-width:180px;min-height:36px;padding:6px 11px;" placeholder="搜索 38 种物资品名或条码..." />
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="pill active" data-cat-filter="all">全部</button>
+                <button type="button" class="pill" data-cat-filter="bulk">大宗快耗</button>
+                <button type="button" class="pill" data-cat-filter="high_value">高价关注</button>
               </div>
+            </div>
 
-              <div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-                  <div style="font-size:15px;font-weight:800;">iCloud 文件防丢备份与恢复</div>
-                  <span class="badge badge-green" id="photoStorageBadge">图库 0 张</span>
-                </div>
-                <div id="lastBackupInfo" style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">点「存到 iCloud 文件」后在弹出菜单选「存储到“文件”→ iCloud 云盘」，含全部台账和品类缩略图，清缓存或换手机 1 秒恢复。</div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-                  <button class="btn btn-primary" id="exportJsonBtn">存到 iCloud 文件</button>
-                  <label class="btn btn-soft" style="margin:0;">
-                    <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
-                    <span>从 iCloud 恢复</span>
-                  </label>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <button class="btn btn-warn-soft" id="loadDemoBtn">加载4周演示数据</button>
-                  <button class="btn btn-danger-soft" id="clearForProdBtn">一键清空正式使用</button>
-                </div>
+            <div class="catalog-meta-bar">
+              <span id="lastBackupInfo">备份含全部台账与缩略图，可一键存至 iCloud 文件防丢</span>
+              <div class="text-link-group">
+                <button type="button" class="text-link-btn" id="loadDemoBtn">加载演示</button>
+                <button type="button" class="text-link-btn danger" id="clearForProdBtn">重置 / 清空</button>
               </div>
             </div>
           </div>
+
+          <div class="catalog-grid" id="catalogList"></div>
         </section>
       </main>
     </div>
@@ -1642,6 +1622,136 @@
         <span>物资库</span>
       </button>
     </nav>
+  </div>
+
+  <!-- Manual Delivery Entry Modal (Only shown when manually adding an ad-hoc delivery) -->
+  <div class="modal-backdrop" id="manualDeliveryModal">
+    <div class="modal-box" style="max-width:680px;">
+      <div class="modal-head">
+        <div class="modal-title">手动补录送货单 <span class="badge badge-gray" id="deliveryDraftCount" style="margin-left:6px;">待入库 0 项</span></div>
+        <button type="button" class="btn btn-soft btn-sm" data-close-modal="manualDeliveryModal">关闭</button>
+      </div>
+
+      <div class="form-grid-2" style="margin-bottom:10px;">
+        <div>
+          <label class="field-label" for="delDateInput" style="font-size:11px;margin-bottom:3px;">送货日期</label>
+          <input type="date" id="delDateInput" class="input compact-input" />
+        </div>
+        <div>
+          <label class="field-label" for="delSupplierInput" style="font-size:11px;margin-bottom:3px;">供货商 / 备注</label>
+          <input type="text" id="delSupplierInput" class="input compact-input" placeholder="如：仇氏批发 / 临时加送" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <input type="search" id="delSearchInput" class="input compact-input" style="margin-bottom:8px;" placeholder="搜品名或扫条码快速 +1..." />
+        <div class="quick-item-list scroll-y" id="quickDeliveryList" style="max-height:210px;"></div>
+      </div>
+
+      <div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:13px;font-weight:700;">本次待入库清单</span>
+          <button type="button" class="text-link-btn danger" id="clearDeliveryDraftBtn">清空清单</button>
+        </div>
+        <div id="deliveryDraftList" style="max-height:170px;overflow-y:auto;"></div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label class="btn btn-soft btn-sm" style="margin:0;">
+            <input type="file" id="delPhotoInput" accept="image/*" capture="environment" style="display:none;" />
+            <span>附送货单照片</span>
+          </label>
+          <div id="delPhotoPreviewWrap" style="display:none;align-items:center;gap:6px;">
+            <img id="delPhotoPreview" class="photo-thumb" style="width:32px;height:32px;" alt="送货单预览" />
+            <span id="delPhotoSizeInfo" style="font-size:11px;color:var(--text-muted);"></span>
+            <button type="button" class="text-link-btn danger" id="removeDelPhotoBtn">移除</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:13px;color:var(--text-secondary);">合计 <strong id="deliveryDraftAmount" style="color:var(--text);font-size:15px;">¥0</strong></span>
+          <button type="button" class="btn btn-primary btn-sm" id="saveDeliveryBtn">确认入库</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item Add / Edit Modal (Ultra-Compact Refined Sheet) -->
+  <div class="modal-backdrop" id="itemFormModal">
+    <div class="modal-box" style="max-width:410px;padding:16px 18px;">
+      <div class="modal-head" style="margin-bottom:12px;">
+        <div class="modal-title" id="itemFormTitle">新增常用物资</div>
+        <button type="button" class="btn btn-soft btn-sm" style="min-height:30px;padding:3px 10px;" data-close-modal="itemFormModal">关闭</button>
+      </div>
+      <form id="itemForm" style="display:flex;flex-direction:column;gap:10px;">
+        <input type="hidden" id="editItemId" />
+
+        <!-- Top Row: Tappable Photo + Name + Category -->
+        <div style="display:flex;align-items:center;gap:10px;">
+          <label style="cursor:pointer;position:relative;flex-shrink:0;" title="点击拍照或选图">
+            <input type="file" id="itemPhotoInput" accept="image/*" style="display:none;" />
+            <img id="itemPhotoPreview" class="item-thumb" style="width:48px;height:48px;border-radius:12px;display:none;" alt="缩略图" />
+            <div id="itemPhotoEmpty" class="item-thumb-placeholder" style="width:48px;height:48px;border-radius:12px;pointer-events:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            </div>
+          </label>
+          <div style="flex:1;min-width:0;display:grid;grid-template-columns:1.25fr 0.9fr;gap:8px;">
+            <div>
+              <label class="field-label" for="itemNameInput" style="font-size:11px;margin-bottom:3px;">品名 *</label>
+              <input type="text" id="itemNameInput" class="input compact-input" required placeholder="如：东古一品鲜" />
+            </div>
+            <div>
+              <label class="field-label" for="itemCatSelect" style="font-size:11px;margin-bottom:3px;">分类</label>
+              <select id="itemCatSelect" class="select compact-input">
+                <option value="bulk">大宗快耗</option>
+                <option value="high_value">高价关注</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="itemPhotoBar" style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:-4px;">
+          <span id="itemPhotoInfo">点左侧相机图标拍照/选图（自动压至 ~8KB）</span>
+          <button type="button" class="text-link-btn danger" id="removeItemPhotoBtn" style="display:none;">删图</button>
+        </div>
+
+        <!-- Middle Row: Unit + Threshold + Price -->
+        <div class="form-grid-3">
+          <div>
+            <label class="field-label" for="itemBulkUnitInput" style="font-size:11px;margin-bottom:3px;">主单位 *</label>
+            <input type="text" id="itemBulkUnitInput" class="input compact-input" required placeholder="件/桶/斤" />
+          </div>
+          <div>
+            <label class="field-label" for="itemMinInput" style="font-size:11px;margin-bottom:3px;">警戒线</label>
+            <input type="number" step="0.1" min="0" id="itemMinInput" class="input compact-input" placeholder="1" />
+          </div>
+          <div>
+            <label class="field-label" for="itemPriceInput" style="font-size:11px;margin-bottom:3px;">单价(元)</label>
+            <input type="number" step="0.1" min="0" id="itemPriceInput" class="input compact-input" placeholder="可选" />
+          </div>
+        </div>
+
+        <!-- Bottom Row: Elastic Pack Conversion + Barcode -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
+          <div>
+            <label class="field-label" for="itemPackSizeInput" style="font-size:11px;margin-bottom:3px;">1件=几散装</label>
+            <input type="number" step="1" min="1" id="itemPackSizeInput" class="input compact-input" placeholder="如12" />
+          </div>
+          <div>
+            <label class="field-label" for="itemLooseUnitInput" style="font-size:11px;margin-bottom:3px;">散装单位</label>
+            <input type="text" id="itemLooseUnitInput" class="input compact-input" placeholder="瓶/袋" />
+          </div>
+          <div>
+            <label class="field-label" for="itemBarcodeInput" style="font-size:11px;margin-bottom:3px;">条形码</label>
+            <input type="text" id="itemBarcodeInput" class="input compact-input" placeholder="可选" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button type="submit" class="btn btn-primary btn-sm" style="flex:1;min-height:38px;">保存物资</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="deleteItemBtn" style="display:none;min-height:38px;">删除</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Detail Modal (Item Consumption Formula & Price History) -->
@@ -1885,23 +1995,438 @@
         }
       }
 
-      // Preset 14 core hospital canteen items
+      // Real 38 hospital canteen items (36 from 2026-12-09 仇氏批发销售单 + 油/米面)
       const PRESET_ITEMS = [
-        { id: 'oil', name: '大桶食用油', category: 'bulk', bulkUnit: '桶', looseUnit: '', packSize: null, barcode: '6901001000011', minThreshold: 2, lastPrice: 185 },
-        { id: 'rice_flour', name: '大米/面粉', category: 'bulk', bulkUnit: '袋', looseUnit: '', packSize: null, barcode: '6901001000028', minThreshold: 3, lastPrice: 118 },
-        { id: 'donggu', name: '东古一品鲜', category: 'bulk', bulkUnit: '件', looseUnit: '瓶', packSize: 12, barcode: '6901001000035', minThreshold: 1, lastPrice: 168 },
-        { id: 'gangshun_soy', name: '港顺蒸鱼豉油', category: 'bulk', bulkUnit: '件', looseUnit: '瓶', packSize: 12, barcode: '6901001000042', minThreshold: 1, lastPrice: 145 },
-        { id: 'tomato', name: '凤球唛番茄酱', category: 'bulk', bulkUnit: '件', looseUnit: '桶', packSize: 6, barcode: '6901001000059', minThreshold: 1, lastPrice: 156 },
-        { id: 'laochou', name: '伊利家老抽', category: 'bulk', bulkUnit: '件', looseUnit: '瓶', packSize: 12, barcode: '6901001000066', minThreshold: 1, lastPrice: 112 },
-        { id: 'hongjiujiu', name: '红九九', category: 'high_value', bulkUnit: '件', looseUnit: '袋', packSize: 40, barcode: '6902001000073', minThreshold: 0.5, lastPrice: 380 },
-        { id: 'chicken_powder', name: '港顺鸡粉', category: 'high_value', bulkUnit: '件', looseUnit: '罐', packSize: 12, barcode: '6902001000080', minThreshold: 1, lastPrice: 276 },
-        { id: 'laoganma', name: '老干妈', category: 'high_value', bulkUnit: '瓶', looseUnit: '', packSize: null, barcode: '6902001000097', minThreshold: 4, lastPrice: 10.5 },
-        { id: 'shisanxiang', name: '十三香', category: 'high_value', bulkUnit: '板', looseUnit: '盒', packSize: 10, barcode: '6902001000103', minThreshold: 1, lastPrice: 38 },
-        { id: 'gouqi', name: '枸杞', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '6902001000110', minThreshold: 1, lastPrice: 42 },
-        { id: 'xiapi', name: '虾皮', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '6902001000127', minThreshold: 1.5, lastPrice: 28 },
-        { id: 'chili', name: '辣椒段', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '6902001000134', minThreshold: 2, lastPrice: 22 },
-        { id: 'daliaomian', name: '大料面', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '6902001000141', minThreshold: 1, lastPrice: 35 }
-      ];
+  {
+    "id": "oil",
+    "name": "大桶食用油",
+    "category": "bulk",
+    "bulkUnit": "桶",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 2,
+    "lastPrice": null
+  },
+  {
+    "id": "rice_flour",
+    "name": "大米/面粉",
+    "category": "bulk",
+    "bulkUnit": "袋",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 3,
+    "lastPrice": null
+  },
+  {
+    "id": "nanjiang_yumi",
+    "name": "南疆红玉米羹",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 35
+  },
+  {
+    "id": "tomato",
+    "name": "凤球唛番茄酱",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "桶",
+    "packSize": 6,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 120
+  },
+  {
+    "id": "chicken_powder",
+    "name": "港顺鸡粉",
+    "category": "high_value",
+    "bulkUnit": "件",
+    "looseUnit": "罐",
+    "packSize": 12,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 225
+  },
+  {
+    "id": "gangshun_soy",
+    "name": "港顺蒸鱼豉油",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "瓶",
+    "packSize": 12,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 145
+  },
+  {
+    "id": "sanwenzhi",
+    "name": "三文治",
+    "category": "high_value",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 85
+  },
+  {
+    "id": "donggu",
+    "name": "东古一品鲜",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "瓶",
+    "packSize": 12,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 113
+  },
+  {
+    "id": "xinlong_sunsi",
+    "name": "鑫龙芝麻笋丝",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 17
+  },
+  {
+    "id": "lianhua_haoyou",
+    "name": "莲花蚝油",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 50
+  },
+  {
+    "id": "jielansi",
+    "name": "芥兰丝",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 30
+  },
+  {
+    "id": "guoba",
+    "name": "锅巴",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 48
+  },
+  {
+    "id": "xianglacui",
+    "name": "香辣脆",
+    "category": "high_value",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 110
+  },
+  {
+    "id": "xiangsi_dousha",
+    "name": "相思豆沙",
+    "category": "high_value",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 55
+  },
+  {
+    "id": "kaoya_tianmian",
+    "name": "烤鸭甜面酱",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 50
+  },
+  {
+    "id": "jinmeilai_huajiao",
+    "name": "晋美来花椒油",
+    "category": "high_value",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 55
+  },
+  {
+    "id": "haitian_haixian",
+    "name": "海天海鲜酱",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 75
+  },
+  {
+    "id": "hongpailou",
+    "name": "红牌楼川菜馆",
+    "category": "bulk",
+    "bulkUnit": "桶",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 24
+  },
+  {
+    "id": "bufeng_weijing",
+    "name": "埠丰味精",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 100
+  },
+  {
+    "id": "fuzhu",
+    "name": "腐竹",
+    "category": "bulk",
+    "bulkUnit": "包",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 2,
+    "lastPrice": 22
+  },
+  {
+    "id": "xianglaying_douban",
+    "name": "香辣赢豆瓣酱",
+    "category": "bulk",
+    "bulkUnit": "桶",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 33
+  },
+  {
+    "id": "jinmailai_mifen",
+    "name": "金迈来米粉",
+    "category": "bulk",
+    "bulkUnit": "包",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 33
+  },
+  {
+    "id": "fqm_hujiao",
+    "name": "凤球唛胡椒粉",
+    "category": "high_value",
+    "bulkUnit": "包",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 2,
+    "lastPrice": 12
+  },
+  {
+    "id": "baidakuan_fentiao",
+    "name": "白大宽粉条",
+    "category": "bulk",
+    "bulkUnit": "包",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 23
+  },
+  {
+    "id": "gan_jinzhen",
+    "name": "干金针",
+    "category": "high_value",
+    "bulkUnit": "斤",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 33
+  },
+  {
+    "id": "shisanxiang",
+    "name": "十三香",
+    "category": "high_value",
+    "bulkUnit": "板",
+    "looseUnit": "盒",
+    "packSize": 10,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 27
+  },
+  {
+    "id": "dingfeng_nanru",
+    "name": "鼎丰南乳汁",
+    "category": "bulk",
+    "bulkUnit": "瓶",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 2,
+    "lastPrice": 8
+  },
+  {
+    "id": "daliaomian",
+    "name": "大料面",
+    "category": "high_value",
+    "bulkUnit": "斤",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 25
+  },
+  {
+    "id": "malaxian",
+    "name": "麻辣鲜",
+    "category": "bulk",
+    "bulkUnit": "包",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 5,
+    "lastPrice": 4
+  },
+  {
+    "id": "hongjiujiu",
+    "name": "红九九",
+    "category": "high_value",
+    "bulkUnit": "件",
+    "looseUnit": "袋",
+    "packSize": 40,
+    "barcode": "",
+    "minThreshold": 0.5,
+    "lastPrice": 440
+  },
+  {
+    "id": "laoganma",
+    "name": "老干妈",
+    "category": "high_value",
+    "bulkUnit": "瓶",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 4,
+    "lastPrice": 9
+  },
+  {
+    "id": "gouqi",
+    "name": "枸杞",
+    "category": "high_value",
+    "bulkUnit": "斤",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 28
+  },
+  {
+    "id": "hongtang",
+    "name": "红糖",
+    "category": "bulk",
+    "bulkUnit": "斤",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 2,
+    "lastPrice": 4
+  },
+  {
+    "id": "xiapi",
+    "name": "虾皮",
+    "category": "high_value",
+    "bulkUnit": "斤",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1.5,
+    "lastPrice": 12
+  },
+  {
+    "id": "chili",
+    "name": "辣椒段",
+    "category": "high_value",
+    "bulkUnit": "斤",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 2,
+    "lastPrice": 10
+  },
+  {
+    "id": "longkou_fensi",
+    "name": "大包龙口粉丝",
+    "category": "bulk",
+    "bulkUnit": "包",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 2,
+    "lastPrice": 14
+  },
+  {
+    "id": "shihuacai",
+    "name": "石花菜",
+    "category": "bulk",
+    "bulkUnit": "斤",
+    "looseUnit": "",
+    "packSize": null,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 8
+  },
+  {
+    "id": "laochou",
+    "name": "伊利家老抽",
+    "category": "bulk",
+    "bulkUnit": "件",
+    "looseUnit": "瓶",
+    "packSize": 12,
+    "barcode": "",
+    "minThreshold": 1,
+    "lastPrice": 50
+  }
+];
+
+      const INITIAL_REAL_DELIVERY = {"id": "del_0013079", "batchId": "0013079", "date": "2026-12-09", "timestamp": 1765266484000, "supplier": "仇氏批发（批次0013079）", "photoDataUrl": null, "lines": [{"itemId": "nanjiang_yumi", "qty": 1, "unitMode": "bulk", "unitPrice": 35}, {"itemId": "tomato", "qty": 2, "unitMode": "bulk", "unitPrice": 120}, {"itemId": "chicken_powder", "qty": 1, "unitMode": "bulk", "unitPrice": 225}, {"itemId": "gangshun_soy", "qty": 1, "unitMode": "bulk", "unitPrice": 145}, {"itemId": "sanwenzhi", "qty": 1, "unitMode": "bulk", "unitPrice": 85}, {"itemId": "donggu", "qty": 3, "unitMode": "bulk", "unitPrice": 113}, {"itemId": "xinlong_sunsi", "qty": 3, "unitMode": "bulk", "unitPrice": 17}, {"itemId": "lianhua_haoyou", "qty": 1, "unitMode": "bulk", "unitPrice": 50}, {"itemId": "jielansi", "qty": 2, "unitMode": "bulk", "unitPrice": 30}, {"itemId": "guoba", "qty": 2, "unitMode": "bulk", "unitPrice": 48}, {"itemId": "xianglacui", "qty": 1, "unitMode": "bulk", "unitPrice": 110}, {"itemId": "xiangsi_dousha", "qty": 1, "unitMode": "bulk", "unitPrice": 55}, {"itemId": "kaoya_tianmian", "qty": 1, "unitMode": "bulk", "unitPrice": 50}, {"itemId": "jinmeilai_huajiao", "qty": 1, "unitMode": "bulk", "unitPrice": 55}, {"itemId": "haitian_haixian", "qty": 1, "unitMode": "bulk", "unitPrice": 75}, {"itemId": "hongpailou", "qty": 3, "unitMode": "bulk", "unitPrice": 24}, {"itemId": "bufeng_weijing", "qty": 1, "unitMode": "bulk", "unitPrice": 100}, {"itemId": "fuzhu", "qty": 5, "unitMode": "bulk", "unitPrice": 22}, {"itemId": "xianglaying_douban", "qty": 2, "unitMode": "bulk", "unitPrice": 33}, {"itemId": "jinmailai_mifen", "qty": 2, "unitMode": "bulk", "unitPrice": 33}, {"itemId": "fqm_hujiao", "qty": 5, "unitMode": "bulk", "unitPrice": 12}, {"itemId": "baidakuan_fentiao", "qty": 2, "unitMode": "bulk", "unitPrice": 23}, {"itemId": "gan_jinzhen", "qty": 3, "unitMode": "bulk", "unitPrice": 33}, {"itemId": "shisanxiang", "qty": 2, "unitMode": "bulk", "unitPrice": 27}, {"itemId": "dingfeng_nanru", "qty": 5, "unitMode": "bulk", "unitPrice": 8}, {"itemId": "daliaomian", "qty": 5, "unitMode": "bulk", "unitPrice": 25}, {"itemId": "malaxian", "qty": 15, "unitMode": "bulk", "unitPrice": 4}, {"itemId": "hongjiujiu", "qty": 1, "unitMode": "bulk", "unitPrice": 440}, {"itemId": "laoganma", "qty": 10, "unitMode": "bulk", "unitPrice": 9}, {"itemId": "gouqi", "qty": 1, "unitMode": "bulk", "unitPrice": 28}, {"itemId": "hongtang", "qty": 5, "unitMode": "bulk", "unitPrice": 4}, {"itemId": "xiapi", "qty": 2, "unitMode": "bulk", "unitPrice": 12}, {"itemId": "chili", "qty": 10, "unitMode": "bulk", "unitPrice": 10}, {"itemId": "longkou_fensi", "qty": 5, "unitMode": "bulk", "unitPrice": 14}, {"itemId": "shihuacai", "qty": 3, "unitMode": "bulk", "unitPrice": 8}, {"itemId": "laochou", "qty": 1, "unitMode": "bulk", "unitPrice": 50}]};
+
+      function buildRealInitialState() {
+        return {
+          items: PRESET_ITEMS.map(it => ({ ...it })),
+          stocktakes: [],
+          deliveries: [JSON.parse(JSON.stringify(INITIAL_REAL_DELIVERY))],
+          isDemo: false
+        };
+      }
 
       const LOOSE_PRESETS = [
         { pct: 0, label: '0%', desc: '见底' },
@@ -2110,10 +2635,10 @@
         return { items, stocktakes, deliveries, isDemo: true };
       }
 
-      // App State
+      // App State: default to real hospital canteen catalog + 2026-12-09 仇氏批发单
       let state = safeGet(STORAGE_KEY);
-      if (!state || !Array.isArray(state.items)) {
-        state = buildDemoState();
+      if (!state || !Array.isArray(state.items) || state.isDemo) {
+        state = buildRealInitialState();
         safeSet(STORAGE_KEY, state);
       }
 
@@ -2139,6 +2664,7 @@
         stSearch: '',
         delSearch: '',
         catSearch: '',
+        catFilter: 'all',
         editingItemId: null
       };
 
@@ -2504,29 +3030,26 @@
           const d = getOrInitStocktakeDraft(it);
           const total = computeDraftTotal(d, it);
           const hasPack = it.packSize > 0 && it.looseUnit;
-          const approxLoose = hasPack ? Math.round((d.loosePct / 100) * it.packSize) : null;
+          const syncedLooseCount = hasPack
+            ? (d.looseMode === 'exact' && d.looseExact !== null && d.looseExact !== ''
+                ? Number(d.looseExact)
+                : Math.round((d.loosePct / 100) * it.packSize))
+            : null;
+          const totalLooseAll = hasPack ? Math.round(total * it.packSize) : null;
 
           return `
             <div class="st-card ${d.touched ? 'touched' : ''}" id="st-card-${it.id}" data-st-item="${it.id}">
               <div class="st-top">
-                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                  ${renderItemThumbHtml(it.id, false)}
-                  <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+                  ${renderItemThumbHtml(it.id, true)}
+                  <div style="min-width:0;flex:1;">
                     <div class="st-name">${escapeHtml(it.name)}</div>
-                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-                      ${hasPack ? `1${escapeHtml(it.bulkUnit)} = ${it.packSize}${escapeHtml(it.looseUnit)}` : `主单位：${escapeHtml(it.bulkUnit)}（散装用滑块粗估）`}
+                    <div class="st-total-inline" id="st-total-${it.id}">
+                      合 ${fmtNum(total)}${escapeHtml(it.bulkUnit)}${hasPack ? ` · ${totalLooseAll}${escapeHtml(it.looseUnit)}` : ''}
                     </div>
                   </div>
                 </div>
-                <div class="st-total-pill" id="st-total-${it.id}">
-                  <div>合计 ${fmtNum(total)} ${escapeHtml(it.bulkUnit)}</div>
-                  ${hasPack ? `<div style="font-size:11px;font-weight:600;opacity:.85;">约 ${Math.round(total * it.packSize)} ${escapeHtml(it.looseUnit)}</div>` : ''}
-                </div>
-              </div>
-
-              <div class="stepper-row">
-                <div class="stepper-label">未拆封整${escapeHtml(it.bulkUnit)}</div>
-                <div class="stepper-ctrl">
+                <div class="stepper-ctrl" title="整${escapeHtml(it.bulkUnit)}数">
                   <button type="button" class="step-btn" data-st-step="-1" data-item="${it.id}" aria-label="减1">−</button>
                   <div class="step-val" id="st-whole-${it.id}">${d.whole}</div>
                   <button type="button" class="step-btn plus" data-st-step="1" data-item="${it.id}" aria-label="加1">+</button>
@@ -2535,40 +3058,44 @@
 
               <div class="loose-box">
                 <div class="loose-head">
-                  <span class="loose-title">已拆封散货 / 散装粗估</span>
                   <span class="loose-readout" id="st-readout-${it.id}">
-                    ${d.loosePct}% · ${looseDesc(d.loosePct)}${hasPack ? ` (约${approxLoose}${escapeHtml(it.looseUnit)})` : ''}
+                    散货 ${d.loosePct}% · ${looseDesc(d.loosePct)}
                   </span>
+                  ${hasPack ? `
+                    <label class="exact-inline">
+                      <span>散装</span>
+                      <input type="number" min="0" max="${it.packSize * 3}" step="1" class="input" data-st-exact="${it.id}" value="${syncedLooseCount}" />
+                      <span>${escapeHtml(it.looseUnit)}</span>
+                    </label>
+                  ` : `<button type="button" class="text-link-btn" style="color:var(--primary);" data-quick-edit-item="${it.id}">设换算 ›</button>`}
                 </div>
                 <input type="range" class="thumb-slider" min="0" max="100" step="5" value="${d.loosePct}" data-st-slider="${it.id}" />
                 <div class="preset-row">
                   ${LOOSE_PRESETS.map(p => `
                     <button type="button" class="preset-btn ${Math.abs(d.loosePct - p.pct) <= 4 ? 'active' : ''}" data-st-preset="${p.pct}" data-item="${it.id}">
-                      ${p.label}<br/><span style="font-weight:500;font-size:10px;opacity:.85;">${p.desc}</span>
+                      ${p.pct === 0 ? '见底' : (p.pct === 100 ? '近满' : p.label)}
                     </button>
                   `).join('')}
                 </div>
-                ${hasPack ? `
-                  <div class="exact-loose-row">
-                    <span>或直接填散装数：</span>
-                    <input type="number" min="0" max="${it.packSize * 3}" step="1" class="input" data-st-exact="${it.id}" value="${d.looseMode === 'exact' && d.looseExact !== null ? d.looseExact : ''}" placeholder="0~${it.packSize}" />
-                    <span>${escapeHtml(it.looseUnit)}（自动换算合并）</span>
-                  </div>
-                ` : ''}
               </div>
             </div>
           `;
         }).join('');
       }
 
-      // Fast partial DOM update for stocktake card (zero flicker while dragging slider)
-      function updateStocktakeCardUI(itemId) {
+      // Fast partial DOM update with 100% 2-way sync across Header Total, Slider, Presets & Exact Loose Input
+      function updateStocktakeCardUI(itemId, source) {
         const it = getItemById(itemId);
         if (!it) return;
         const d = getOrInitStocktakeDraft(it);
         const total = computeDraftTotal(d, it);
         const hasPack = it.packSize > 0 && it.looseUnit;
-        const approxLoose = hasPack ? Math.round((d.loosePct / 100) * it.packSize) : null;
+        const syncedLooseCount = hasPack
+          ? (d.looseMode === 'exact' && d.looseExact !== null && d.looseExact !== ''
+              ? Number(d.looseExact)
+              : Math.round((d.loosePct / 100) * it.packSize))
+          : null;
+        const totalLooseAll = hasPack ? Math.round(total * it.packSize) : null;
 
         const card = document.getElementById('st-card-' + itemId);
         if (!card) return;
@@ -2579,17 +3106,21 @@
 
         const totalEl = document.getElementById('st-total-' + itemId);
         if (totalEl) {
-          totalEl.innerHTML = `<div>合计 ${fmtNum(total)} ${escapeHtml(it.bulkUnit)}</div>` +
-            (hasPack ? `<div style="font-size:11px;font-weight:600;opacity:.85;">约 ${Math.round(total * it.packSize)} ${escapeHtml(it.looseUnit)}</div>` : '');
+          totalEl.textContent = `合 ${fmtNum(total)}${it.bulkUnit}` + (hasPack ? ` · ${totalLooseAll}${it.looseUnit}` : '');
         }
 
         const readoutEl = document.getElementById('st-readout-' + itemId);
         if (readoutEl) {
-          readoutEl.textContent = `${d.loosePct}% · ${looseDesc(d.loosePct)}` + (hasPack ? ` (约${approxLoose}${it.looseUnit})` : '');
+          readoutEl.textContent = `散货 ${d.loosePct}% · ${looseDesc(d.loosePct)}`;
         }
 
         const slider = card.querySelector(`[data-st-slider="${itemId}"]`);
-        if (slider && Number(slider.value) !== d.loosePct) slider.value = d.loosePct;
+        if (slider && source !== 'slider') slider.value = d.loosePct;
+
+        const exactInput = card.querySelector(`[data-st-exact="${itemId}"]`);
+        if (exactInput && source !== 'exact' && syncedLooseCount !== null) {
+          exactInput.value = syncedLooseCount;
+        }
 
         card.querySelectorAll('.preset-btn').forEach(btn => {
           const p = Number(btn.dataset.stPreset);
@@ -2675,33 +3206,46 @@
         }
         document.getElementById('deliveryDraftAmount').textContent = `¥${fmtNum(totalAmount)}`;
 
-        // Historical delivery ledger
+        // Historical delivery ledger (Clean receipt cards)
         const sortedDel = [...state.deliveries].sort((a, b) => b.timestamp - a.timestamp);
         document.getElementById('ledgerCountText').textContent = `共 ${sortedDel.length} 笔`;
+        let grandTotalAmt = 0;
         const ledgerEl = document.getElementById('deliveryLedgerList');
         if (sortedDel.length === 0) {
-          ledgerEl.innerHTML = `<div class="empty-state">暂无历史送货记录</div>`;
+          ledgerEl.innerHTML = `<div class="empty-state">暂无历史送货记录，点上方「导入送货单 JSON」或「手动补录」添加</div>`;
         } else {
           ledgerEl.innerHTML = sortedDel.map(d => {
             let sumAmt = 0;
+            let sumQty = 0;
             const tags = d.lines.map(l => {
               const it = getItemById(l.itemId);
               const name = it ? it.name : '已删物资';
               const unit = it ? it.bulkUnit : '';
+              sumQty += Number(l.qty) || 0;
               if (l.unitPrice) sumAmt += (Number(l.qty) || 0) * Number(l.unitPrice);
-              return `<span class="ledger-tag">${escapeHtml(name)} <strong>+${fmtNum(l.qty)}${escapeHtml(unit)}</strong>${l.unitPrice ? ` <span style="color:var(--text-muted);">¥${l.unitPrice}</span>` : ''}</span>`;
+              return `
+                <div class="ledger-tag">
+                  <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;">${escapeHtml(name)}</span>
+                  <span style="flex-shrink:0;white-space:nowrap;">
+                    <strong style="color:var(--primary);">+${fmtNum(l.qty)}${escapeHtml(unit)}</strong>${l.unitPrice ? ` <span style="color:var(--text-muted);font-size:11px;">¥${l.unitPrice}</span>` : ''}
+                  </span>
+                </div>
+              `;
             }).join('');
+            grandTotalAmt += sumAmt;
 
             return `
               <div class="ledger-card">
                 <div class="ledger-head">
                   <div>
-                    <div style="font-weight:800;font-size:14px;">${escapeHtml(d.date)} · ${escapeHtml(d.supplier || '日常送货')}</div>
-                    <div style="font-size:12px;color:var(--text-muted);">共 ${d.lines.length} 个品种${sumAmt > 0 ? ` · 合计 ¥${fmtNum(sumAmt)}` : ''}</div>
+                    <div style="font-weight:700;font-size:15px;letter-spacing:-0.01em;">${escapeHtml(d.date)} · ${escapeHtml(d.supplier || '日常送货')}</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                      ${d.lines.length} 项 · 总数 ${fmtNum(sumQty)}${sumAmt > 0 ? ` · <strong style="color:var(--text);">合计 ¥${fmtNum(sumAmt)}</strong>` : ''}
+                    </div>
                   </div>
-                  <div style="display:flex;align-items:center;gap:6px;">
-                    ${d.photoDataUrl ? `<img src="${d.photoDataUrl}" class="photo-thumb" style="width:40px;height:40px;" data-view-photo="${d.id}" alt="送货单" />` : ''}
-                    <button type="button" class="btn btn-soft btn-sm" data-del-record="${d.id}">删除</button>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    ${d.photoDataUrl ? `<img src="${d.photoDataUrl}" class="photo-thumb" style="width:36px;height:36px;" data-view-photo="${d.id}" alt="送货单" />` : ''}
+                    <button type="button" class="text-link-btn danger" data-del-record="${d.id}">删除</button>
                   </div>
                 </div>
                 <div class="ledger-tags">${tags}</div>
@@ -2709,32 +3253,35 @@
             `;
           }).join('');
         }
+        const totalBadge = document.getElementById('ledgerTotalAmtBadge');
+        if (totalBadge) totalBadge.textContent = `累计 ¥${fmtNum(grandTotalAmt)}`;
       }
 
       // ==================== RENDER: CATALOG (物资库) ====================
       function renderCatalog() {
         document.getElementById('catalogCount').textContent = state.items.length;
         const q = ui.catSearch.trim().toLowerCase();
-        const items = state.items.filter(it => !q || it.name.toLowerCase().includes(q) || (it.barcode || '').includes(q));
+        const items = state.items.filter(it => {
+          if (ui.catFilter !== 'all' && it.category !== ui.catFilter) return false;
+          if (q && !it.name.toLowerCase().includes(q) && !(it.barcode || '').includes(q)) return false;
+          return true;
+        });
 
         document.getElementById('catalogList').innerHTML = items.map(it => `
           <div class="catalog-item ${ui.editingItemId === it.id ? 'editing' : ''}">
-            ${renderItemThumbHtml(it.id, false)}
+            ${renderItemThumbHtml(it.id, true)}
             <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span>${escapeHtml(it.name)}</span>
-                <span class="cat-dot ${it.category === 'high_value' ? 'high' : ''}">${it.category === 'high_value' ? '高价关注' : '大宗快耗'}</span>
+              <div style="font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                <span class="meta-dot ${it.category === 'high_value' ? 'high' : 'bulk'}"></span>
+                <span style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(it.name)}</span>
               </div>
-              <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">
-                单位：${escapeHtml(it.bulkUnit)}
-                ${it.packSize ? ` · 1${escapeHtml(it.bulkUnit)}=${it.packSize}${escapeHtml(it.looseUnit || '')}` : ' · 规格未填'}
-                · 警戒 ${fmtNum(it.minThreshold)}${escapeHtml(it.bulkUnit)}
-                ${it.barcode ? ` · 码 ${escapeHtml(it.barcode)}` : ''}
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                ${escapeHtml(it.bulkUnit)}${it.packSize ? ` (${it.packSize}${escapeHtml(it.looseUnit || '')})` : ''} · 警戒${fmtNum(it.minThreshold)}${it.lastPrice != null ? ` · ¥${it.lastPrice}` : ''}
               </div>
             </div>
-            <button type="button" class="btn btn-soft btn-sm" data-edit-item="${it.id}">编辑</button>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:30px;padding:4px 10px;font-size:12px;" data-edit-item="${it.id}">编辑</button>
           </div>
-        `).join('') || `<div class="empty-state">暂无物资，点击右上角新增</div>`;
+        `).join('') || `<div class="empty-state" style="grid-column:1/-1;">未找到匹配的物资</div>`;
       }
 
       function loadItemIntoForm(itemId) {
@@ -3096,6 +3643,7 @@
         saveDrafts();
 
         showToast('送货留底已入库！');
+        document.getElementById('manualDeliveryModal').classList.remove('open');
         document.getElementById('backupBanner').classList.add('show');
         renderDelivery();
         renderDashboard();
@@ -3134,9 +3682,21 @@
 
       function promptDemoOrReset() {
         openConfirm(
-          '演示数据 / 正式使用切换',
-          '你可以随时加载 4 周模拟数据体验多周趋势看板，或者清空历史记录保留 14 种预置物资开始正式使用。',
+          '数据模式切换',
+          '当前已预置 38 种食堂物资与 2026-12-09 仇氏批发单（36项，共¥3415）。你也可以随时切换演示数据或清空重来。',
           [
+            {
+              label: '恢复12-09真实单',
+              cls: 'btn-primary',
+              onClick: () => {
+                state = buildRealInitialState();
+                drafts.stocktakeDraft = {};
+                saveState();
+                saveDrafts();
+                renderAll();
+                showToast('已载入 38 种物资与 12-09 仇氏批发单');
+              }
+            },
             {
               label: '加载4周演示数据',
               cls: 'btn-warn-soft',
@@ -3150,7 +3710,7 @@
               }
             },
             {
-              label: '清空记录(保留物资库)',
+              label: '清空记录(留物资)',
               cls: 'btn-danger-soft',
               onClick: () => {
                 state.stocktakes = [];
@@ -3163,7 +3723,7 @@
                 saveState();
                 saveDrafts();
                 renderAll();
-                showToast('已清空演示记录，可正式盘库录货！');
+                showToast('已清空记录，保留当前物资库');
               }
             }
           ]
@@ -3265,7 +3825,8 @@
           document.getElementById('detailModal').classList.remove('open');
           addDeliveryItem(toDel.dataset.jumpDelivery, 1);
           switchTab('delivery');
-          showToast('已加入待入库清单 (+1)');
+          document.getElementById('manualDeliveryModal').classList.add('open');
+          showToast('已加入补录清单 (+1)');
           return;
         }
         const toSt = e.target.closest('[data-jump-stocktake]');
@@ -3337,12 +3898,10 @@
           const d = getOrInitStocktakeDraft(it);
           d.loosePct = pct;
           d.looseMode = 'slider';
-          d.looseExact = null;
+          d.looseExact = it.packSize > 0 ? Math.round((pct / 100) * it.packSize) : null;
           d.touched = true;
-          const exactInput = document.querySelector(`[data-st-exact="${id}"]`);
-          if (exactInput) exactInput.value = '';
           saveDrafts();
-          updateStocktakeCardUI(id);
+          updateStocktakeCardUI(id, 'preset');
         }
       });
 
@@ -3352,14 +3911,13 @@
           const id = slider.dataset.stSlider;
           const it = getItemById(id);
           const d = getOrInitStocktakeDraft(it);
-          d.loosePct = Number(slider.value);
+          const pct = Number(slider.value);
+          d.loosePct = pct;
           d.looseMode = 'slider';
-          d.looseExact = null;
+          d.looseExact = it.packSize > 0 ? Math.round((pct / 100) * it.packSize) : null;
           d.touched = true;
-          const exactInput = document.querySelector(`[data-st-exact="${id}"]`);
-          if (exactInput) exactInput.value = '';
           saveDrafts();
-          updateStocktakeCardUI(id);
+          updateStocktakeCardUI(id, 'slider');
           return;
         }
         const exact = e.target.closest('[data-st-exact]');
@@ -3368,8 +3926,9 @@
           const it = getItemById(id);
           const d = getOrInitStocktakeDraft(it);
           if (exact.value === '') {
-            d.looseMode = 'slider';
-            d.looseExact = null;
+            d.looseMode = 'exact';
+            d.looseExact = 0;
+            d.loosePct = 0;
           } else {
             const val = Math.max(0, Number(exact.value) || 0);
             d.looseMode = 'exact';
@@ -3380,7 +3939,7 @@
           }
           d.touched = true;
           saveDrafts();
-          updateStocktakeCardUI(id);
+          updateStocktakeCardUI(id, 'exact');
         }
       });
 
@@ -3460,6 +4019,21 @@
       });
 
       document.getElementById('saveDeliveryBtn').addEventListener('click', saveDelivery);
+      document.getElementById('openManualDeliveryBtn').addEventListener('click', () => {
+        renderDelivery();
+        document.getElementById('manualDeliveryModal').classList.add('open');
+      });
+      document.getElementById('importDeliveryQuickBtn').addEventListener('click', () => {
+        document.getElementById('importJsonInput').click();
+      });
+      stGrid.addEventListener('click', e => {
+        const quickEdit = e.target.closest('[data-quick-edit-item]');
+        if (quickEdit) {
+          loadItemIntoForm(quickEdit.dataset.quickEditItem);
+          document.getElementById('itemFormModal').classList.add('open');
+          setTimeout(() => document.getElementById('itemPackSizeInput').focus(), 100);
+        }
+      });
 
       document.getElementById('delPhotoInput').addEventListener('change', e => {
         if (e.target.files && e.target.files[0]) {
@@ -3512,17 +4086,24 @@
         renderCatalog();
       });
 
+      document.querySelectorAll('[data-cat-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.catFilter = btn.dataset.catFilter;
+          document.querySelectorAll('[data-cat-filter]').forEach(b => b.classList.toggle('active', b === btn));
+          renderCatalog();
+        });
+      });
+
       document.getElementById('newItemBtn').addEventListener('click', () => {
         loadItemIntoForm(null);
-        document.getElementById('itemNameInput').focus();
+        document.getElementById('itemFormModal').classList.add('open');
       });
-      document.getElementById('resetItemFormBtn').addEventListener('click', () => loadItemIntoForm(null));
 
       document.getElementById('catalogList').addEventListener('click', e => {
         const btn = e.target.closest('[data-edit-item]');
         if (btn) {
           loadItemIntoForm(btn.dataset.editItem);
-          document.getElementById('itemFormCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          document.getElementById('itemFormModal').classList.add('open');
         }
       });
 
@@ -3573,6 +4154,7 @@
             });
           }
         }
+        document.getElementById('itemFormModal').classList.remove('open');
         loadItemIntoForm(null);
         renderAll();
       });
@@ -3589,6 +4171,7 @@
               state.items = state.items.filter(x => x.id !== id);
               idbDeleteImage(id).then(() => updateBackupMetaUI());
               saveState();
+              document.getElementById('itemFormModal').classList.remove('open');
               loadItemIntoForm(null);
               renderAll();
               showToast('已删除物资');
@@ -3661,7 +4244,67 @@
         reader.onload = async ev => {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (!parsed || !Array.isArray(parsed.items)) throw new Error('格式无效');
+            if (!parsed || typeof parsed !== 'object') throw new Error('格式无效');
+
+            // Mode A: Incremental Delivery Patch (reconciles by id OR name, preserves all user photos/packSize/history!)
+            if (parsed.type === 'delivery_patch' && parsed.delivery) {
+              let addedItems = 0;
+              const idMap = Object.create(null);
+              if (Array.isArray(parsed.items)) {
+                parsed.items.forEach(newIt => {
+                  const exist = state.items.find(x => x.id === newIt.id || x.name === newIt.name);
+                  if (exist) {
+                    idMap[newIt.id] = exist.id;
+                    if (newIt.lastPrice != null) exist.lastPrice = newIt.lastPrice;
+                  } else {
+                    state.items.push({ ...newIt });
+                    idMap[newIt.id] = newIt.id;
+                    addedItems++;
+                  }
+                });
+              }
+              const batchKey = parsed.delivery.batchId || parsed.delivery.id;
+              const dup = state.deliveries.some(d => (d.batchId && d.batchId === batchKey) || d.id === parsed.delivery.id);
+              if (dup) {
+                showToast('该批次送货单已存在，已自动跳过防重复');
+              } else {
+                const cleanDelivery = {
+                  ...parsed.delivery,
+                  lines: (parsed.delivery.lines || []).map(l => ({
+                    ...l,
+                    itemId: idMap[l.itemId] || l.itemId
+                  }))
+                };
+                state.deliveries.push(cleanDelivery);
+                state.isDemo = false;
+                saveState();
+                renderAll();
+                showToast(`已同步送货单：${cleanDelivery.lines.length} 项${addedItems ? `（新增 ${addedItems} 个品类）` : ''}`);
+              }
+              return;
+            }
+
+            // Mode B: Incremental Stocktake Patch (appends stocktake snapshot cleanly!)
+            if (parsed.type === 'stocktake_patch' && parsed.stocktake) {
+              if (Array.isArray(parsed.items)) {
+                parsed.items.forEach(newIt => {
+                  if (!state.items.some(x => x.id === newIt.id || x.name === newIt.name)) {
+                    state.items.push({ ...newIt });
+                  }
+                });
+              }
+              state.stocktakes.push(parsed.stocktake);
+              state.isDemo = false;
+              drafts.stocktakeDraft = {};
+              saveState();
+              saveDrafts();
+              renderAll();
+              showToast(`已导入盘库记录（${parsed.stocktake.date}）`);
+              return;
+            }
+
+            // Mode C: Full Backup Restore (localStorage + IndexedDB photos)
+            if (!Array.isArray(parsed.items)) throw new Error('格式无效');
             state = {
               items: parsed.items,
               stocktakes: Array.isArray(parsed.stocktakes) ? parsed.stocktakes : [],
@@ -3680,7 +4323,7 @@
             const photoCnt = Object.keys(itemPhotoCache).length;
             showToast(`恢复成功：${state.items.length} 种物资，${photoCnt} 张缩略图`);
           } catch (err) {
-            showToast('恢复失败：请选择有效的库房 JSON 备份文件');
+            showToast('导入失败：请选择有效的 JSON 备份或送货单文件');
           }
         };
         reader.readAsText(file);
