@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="食堂库房助手" />
-  <meta name="theme-color" content="#0F766E" />
+  <meta name="theme-color" content="#F3F5F8" />
+  <link rel="manifest" href="./manifest.json" />
   <title>食堂库房消耗监控与订货助手</title>
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F766E'/%3E%3Cpath d='M45 65h90v70a10 10 0 0 1-10 10H55a10 10 0 0 1-10-10V65z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M38 52a8 8 0 0 1 8-8h88a8 8 0 0 1 8 8v13H38V52z' fill='%2399F6E4'/%3E%3Crect x='74' y='82' width='32' height='10' rx='5' fill='%230F766E'/%3E%3C/svg%3E" />
   <style>
@@ -55,22 +56,85 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100dvh;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", "Inter", sans-serif;
       font-size: 15px;
       line-height: 1.45;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* App Shell - Seamless iPhone Duo Fold/Unfold */
-    .app-shell {
+    /* 所有输入框至少 16px，防止 iOS 聚焦时自动放大视口 */
+    input, textarea, select {
+      font-size: 16px;
+    }
+
+    /* 应用主外壳：贴死物理四边，内部用 safe-area 避开系统状态栏 */
+    #app {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
-      min-height: 100dvh;
-      width: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      padding-top: var(--safe-top);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      background: var(--bg);
+    }
+
+    /* 独立 PWA 模式下必须配合 100vh，防止 black-translucent 产生底部留缝 */
+    @media (display-mode: standalone), (display-mode: fullscreen) {
+      html, body, #app {
+        height: 100vh;
+      }
+    }
+    html.is-standalone,
+    html.is-standalone body,
+    html.is-standalone #app {
+      height: 100vh;
+    }
+
+    .content-col {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .scroll-y {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+    }
+
+    .ver-reset-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+    .ver-reset-btn:active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
     }
 
     /* Left Sidebar (Inner Unfolded Screen >= 600px) */
@@ -80,14 +144,13 @@
 
     /* Top Header */
     .topbar {
-      position: sticky;
-      top: 0;
+      flex-shrink: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -155,19 +218,17 @@
       flex-shrink: 0;
     }
 
-    /* Main Content Area */
+    /* Main Content Area (Internal Scroll Container) */
     .main-area {
       flex: 1;
+      min-height: 0;
       width: 100%;
-      padding: 14px calc(12px + var(--safe-right)) calc(var(--nav-h) + 22px + var(--safe-bottom)) calc(12px + var(--safe-left));
+      padding: 14px 12px 24px;
     }
 
     /* Bottom Navigation (Outer Screen < 600px) */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      flex-shrink: 0;
       z-index: 40;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(14px);
@@ -175,7 +236,7 @@
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px calc(6px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(6px + var(--safe-left));
+      padding: 6px 6px calc(6px + var(--safe-bottom)) 6px;
     }
 
     .nav-btn {
@@ -310,7 +371,7 @@
       background: #fff;
       color: var(--text);
       font-family: inherit;
-      font-size: 15px;
+      font-size: 16px;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
@@ -378,11 +439,17 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
       gap: 10px;
       margin-bottom: 14px;
     }
 
     .kpi-card {
+      align-self: start;
+      height: auto;
+      max-height: 92px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -418,10 +485,15 @@
     .trend-grid {
       display: grid;
       grid-template-columns: 1fr;
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
       gap: 12px;
     }
 
     .trend-card {
+      align-self: start;
+      height: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -587,13 +659,13 @@
     /* Stocktake (盘库) One-Handed Ergonomic Controls */
     .sticky-action-bar {
       position: sticky;
-      top: calc(56px + var(--safe-top));
+      top: -14px;
       z-index: 20;
-      background: rgba(243, 245, 248, 0.94);
+      background: rgba(243, 245, 248, 0.95);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       padding: 8px 0 10px;
-      margin-bottom: 6px;
+      margin: -8px 0 6px;
     }
 
     .scan-row {
@@ -605,10 +677,15 @@
     .stocktake-grid {
       display: grid;
       grid-template-columns: 1fr;
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
       gap: 12px;
     }
 
     .st-card {
+      align-self: start;
+      height: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -821,21 +898,29 @@
     .split-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      grid-auto-rows: max-content;
+      align-content: start;
       align-items: start;
+      gap: 14px;
     }
 
     /* Quick Delivery Grid */
     .quick-item-list {
       display: grid;
       grid-template-columns: 1fr;
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: start;
       gap: 8px;
       max-height: 440px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding-right: 2px;
     }
 
     .q-row {
+      align-self: start;
+      height: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -970,7 +1055,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: calc(14px + var(--safe-top)) calc(14px + var(--safe-right)) calc(14px + var(--safe-bottom)) calc(14px + var(--safe-left));
     }
     .modal-backdrop.open { display: flex; }
 
@@ -1049,7 +1134,7 @@
        iPhone Duo INNER SCREEN / UNFOLDED WIDE MODE (>= 600px)
        ============================================================ */
     @media (min-width: 600px) {
-      .app-shell {
+      #app {
         flex-direction: row;
       }
 
@@ -1058,12 +1143,12 @@
         flex-direction: column;
         width: var(--sidebar-w);
         flex-shrink: 0;
-        position: sticky;
-        top: 0;
-        height: 100dvh;
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
         background: var(--surface);
         border-right: 1px solid var(--border);
-        padding: calc(16px + var(--safe-top)) 12px calc(16px + var(--safe-bottom)) calc(12px + var(--safe-left));
+        padding: 14px 12px calc(16px + var(--safe-bottom)) 12px;
         gap: 6px;
         z-index: 35;
       }
@@ -1128,11 +1213,11 @@
       }
 
       .topbar {
-        padding: calc(12px + var(--safe-top)) calc(20px + var(--safe-right)) 12px 20px;
+        padding: 12px 20px;
       }
 
       .main-area {
-        padding: 18px calc(20px + var(--safe-right)) calc(28px + var(--safe-bottom)) 20px;
+        padding: 18px 20px calc(28px + var(--safe-bottom)) 20px;
       }
 
       .bottom-nav {
@@ -1161,7 +1246,7 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div id="app" class="app-shell">
     <!-- Sidebar for iPhone Duo Unfolded / Wide Screen -->
     <aside class="sidebar" aria-label="主导航">
       <div class="sidebar-brand">
@@ -1169,8 +1254,13 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
         </div>
         <div class="brand-text">
-          <div class="brand-title">食堂库房助手</div>
-          <div class="brand-sub"><span class="screen-pill" id="sideScreenPill">内屏宽展</span></div>
+          <div class="brand-title" style="display:flex;align-items:center;gap:6px;">
+            <span>食堂库房助手</span>
+          </div>
+          <div class="brand-sub" style="margin-top:2px;">
+            <span class="screen-pill" id="sideScreenPill">内屏宽展</span>
+            <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v1.1 归位</button>
+          </div>
         </div>
       </div>
 
@@ -1206,7 +1296,10 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
           </div>
           <div class="brand-text">
-            <div class="brand-title">食堂库房助手</div>
+            <div class="brand-title" style="display:flex;align-items:center;gap:6px;">
+              <span>食堂库房助手</span>
+              <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v1.1 归位</button>
+            </div>
             <div class="brand-sub"><span class="screen-pill" id="topScreenPill">外屏单手</span><span id="lastCheckText"></span></div>
           </div>
         </div>
@@ -1220,7 +1313,7 @@
         </div>
       </header>
 
-      <main class="main-area">
+      <main class="main-area scroll-y">
         <!-- ==================== TAB 1: DASHBOARD ==================== -->
         <section class="view-panel active" id="view-dashboard">
           <div class="kpi-grid">
@@ -1258,12 +1351,12 @@
                   <div style="font-size:12px;color:var(--text-muted);" id="stSubInfo">整件点 +/-，拆封散货拉滑块，1~2分钟完成</div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;">
-                  <input type="date" id="stocktakeDateInput" class="input" style="width:auto;min-height:38px;padding:4px 8px;font-size:13px;" />
+                  <input type="date" id="stocktakeDateInput" class="input" style="width:auto;min-height:38px;padding:4px 8px;font-size:16px;" />
                   <button class="btn btn-primary btn-sm" id="submitStocktakeBtn">提交盘库</button>
                 </div>
               </div>
               <div class="scan-row">
-                <input type="search" id="stSearchInput" class="input" style="min-height:38px;font-size:14px;" placeholder="搜品名或蓝牙枪扫条码直接定位..." />
+                <input type="search" id="stSearchInput" class="input" style="min-height:38px;font-size:16px;" placeholder="搜品名或蓝牙枪扫条码直接定位..." />
                 <button class="btn btn-soft btn-sm" id="stCatToggleBtn">全部</button>
               </div>
             </div>
@@ -1297,7 +1390,7 @@
                 <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
                   <input type="search" id="delSearchInput" class="input" style="min-height:38px;" placeholder="搜常用物资或扫条码快速 +1..." />
                 </div>
-                <div class="quick-item-list" id="quickDeliveryList"></div>
+                <div class="quick-item-list scroll-y" id="quickDeliveryList"></div>
               </div>
 
               <!-- Optional Delivery Slip Photo Upload (Auto-compressed) -->
@@ -3272,11 +3365,124 @@
         });
       });
 
-      // Viewport resize listener for iPhone Duo fold/unfold indicator (does NOT reset DOM inputs!)
-      window.addEventListener('resize', updateScreenIndicator);
+
+      // ==================== iPhone Duo PWA 视口自愈与手动归位 ====================
+      const appEl = document.getElementById('app');
+      const widthHeightCache = Object.create(null);
+      let healTimer = null;
+
+      function markStandaloneMode() {
+        const isStandalone =
+          (window.matchMedia && (
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.matchMedia('(display-mode: fullscreen)').matches
+          )) ||
+          window.navigator.standalone === true;
+        if (isStandalone) {
+          document.documentElement.classList.add('is-standalone');
+        }
+      }
+
+      function getCurrentViewportHeight() {
+        const vvH = window.visualViewport ? Math.round(window.visualViewport.height) : 0;
+        return Math.max(window.innerHeight || 0, vvH);
+      }
+
+      function isInputFocused() {
+        const el = document.activeElement;
+        if (!el) return false;
+        const tag = el.tagName;
+        return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      }
+
+      function performReflowPreservingScroll() {
+        if (!appEl) return;
+        const scrollers = Array.from(document.querySelectorAll('.scroll-y'));
+        const savedScrolls = scrollers.map(el => el.scrollTop);
+        appEl.style.display = 'none';
+        void appEl.offsetHeight;
+        appEl.style.display = '';
+        window.scrollTo(0, 0);
+        scrollers.forEach((el, idx) => {
+          el.scrollTop = savedScrolls[idx] || 0;
+        });
+      }
+
+      function checkAndHealViewport(force) {
+        updateScreenIndicator();
+        const w = Math.round(window.innerWidth || 0);
+        const currH = getCurrentViewportHeight();
+        if (!w || !currH) return;
+
+        const vvOffset = window.visualViewport ? Math.abs(window.visualViewport.offsetTop || 0) : 0;
+
+        if (force) {
+          Object.keys(widthHeightCache).forEach(k => delete widthHeightCache[k]);
+          performReflowPreservingScroll();
+          const newH = getCurrentViewportHeight();
+          if (newH > 0) widthHeightCache[w] = newH;
+          return;
+        }
+
+        // 输入框聚焦期间（软键盘弹出）不误判为视口缩水，也不记录虚高
+        if (isInputFocused()) {
+          if (vvOffset > 2) {
+            window.scrollTo(0, 0);
+          }
+          return;
+        }
+
+        const cachedH = widthHeightCache[w] || 0;
+        if (currH > cachedH) {
+          widthHeightCache[w] = currH;
+        }
+
+        const expectedH = widthHeightCache[w] || currH;
+        const gap = expectedH - currH;
+
+        // 仅在真正检测到视口缩水（4 < gap < 240）或 visualViewport 偏移 > 2 时触发自愈重排
+        if ((gap > 4 && gap < 240) || vvOffset > 2) {
+          performReflowPreservingScroll();
+        }
+      }
+
+      function scheduleViewportHeal(delay) {
+        if (healTimer) clearTimeout(healTimer);
+        healTimer = setTimeout(() => {
+          healTimer = null;
+          checkAndHealViewport(false);
+        }, delay);
+      }
+
+      markStandaloneMode();
+
+      document.querySelectorAll('[data-reset-viewport]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
+          checkAndHealViewport(true);
+          showToast('界面已归位');
+        });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          scheduleViewportHeal(120);
+        }
+      });
+      window.addEventListener('pageshow', () => scheduleViewportHeal(120));
+      window.addEventListener('focus', () => scheduleViewportHeal(120));
+      window.addEventListener('orientationchange', () => scheduleViewportHeal(220));
+      window.addEventListener('resize', () => scheduleViewportHeal(120));
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => scheduleViewportHeal(120));
+        window.visualViewport.addEventListener('scroll', () => scheduleViewportHeal(80));
+      }
 
       // Initial render
       renderAll();
+
     })();
   </script>
 </body>
