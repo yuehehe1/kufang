@@ -1402,6 +1402,316 @@
       .st-grid { gap: 14px; }
       .st-workbench { width: 344px; padding: 18px 20px; }
     }
+
+    /* ==========================================================================
+       v5.4 盘库排版整理 & 物资库整洁重设计
+       ========================================================================== */
+    .st-bar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+    .st-prog-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .st-prog-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .st-prog-txt { font-weight: 700; color: var(--ink); }
+    .st-prog-pct { font-weight: 700; color: var(--blue); }
+    .st-prog-track {
+      height: 5px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .st-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--blue);
+      transition: width 0.25s ease;
+    }
+    .st-bar-card .st-toolbar {
+      margin-bottom: 0;
+      gap: 8px;
+    }
+    .st-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 170px;
+    }
+    .st-card {
+      padding: 12px 13px;
+      gap: 10px;
+      min-width: 0;
+    }
+    .st-card.is-done {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+    }
+    .stc-top {
+      align-items: center;
+      gap: 9px;
+    }
+    .stc-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .stc-loose-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .stc-bar-bg { margin-top: 2px; height: 3.5px; }
+    .stc-time { margin-top: 1px; }
+
+    /* 右侧工作台可直输数字的整件步进器 */
+    .wb-step-input-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+      cursor: text;
+    }
+    .wb-step-input-wrap input {
+      width: 68px;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      outline: none;
+      padding: 2px 0;
+      border-radius: 8px;
+    }
+    .wb-step-input-wrap input:focus {
+      background: var(--surface);
+      box-shadow: 0 0 0 2px var(--blue-border);
+    }
+    .wb-step-input-wrap small {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-sec);
+    }
+
+    /* 物资库顶部双卡（统计 + 备份） */
+    .cat-top-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-auto-rows: max-content;
+      align-content: start;
+      align-items: stretch;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 720px) {
+      .cat-top-row { grid-template-columns: 0.95fr 1.25fr; }
+    }
+    .cat-stat-card {
+      padding: 14px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      height: 100%;
+    }
+    .cat-stat-cell {
+      text-align: center;
+      padding: 4px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s;
+    }
+    .cat-stat-cell:hover { background: var(--surface-soft); }
+    .cat-stat-cell + .cat-stat-cell::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 1px;
+      background: var(--hairline);
+    }
+    .cat-stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .cat-stat-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+    .cat-backup-card {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      height: 100%;
+    }
+    .cat-backup-info { min-width: 160px; flex: 1; }
+    .cat-backup-btns {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    /* 物资库筛选与搜索条 */
+    .cat-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .cat-search-box {
+      min-width: 180px;
+      max-width: 240px;
+      flex: 0 1 240px;
+    }
+    @media (max-width: 639px) {
+      .cat-search-box { max-width: none; flex: 1 1 100%; }
+    }
+
+    /* 物资库分组与整齐卡片 */
+    .cat-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .cat-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cat-group-hd {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 2px;
+    }
+    .cat-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .cat-group-cnt {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 1px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .cat-group-line {
+      flex: 1;
+      height: 1px;
+      background: var(--hairline);
+      min-width: 16px;
+    }
+    .cat-group-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .cat-card {
+      padding: 12px 14px;
+      border-radius: var(--r-lg);
+      gap: 10px;
+      min-width: 0;
+    }
+    .cat-card-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cat-card-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cat-card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .cat-card-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-mini-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: var(--ink-sec);
+      flex-shrink: 0;
+    }
+    .cat-mini-tag.amber {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+    .cat-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-dot { opacity: 0.45; }
+    .cat-price { color: var(--ink-sec); font-weight: 700; }
+    .cat-card-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .cat-chev {
+      font-size: 18px;
+      color: #CBD5E1;
+      line-height: 1;
+      margin-top: -1px;
+    }
   </style>
 </head>
 <body>
@@ -1440,7 +1750,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.3 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.4 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -1525,7 +1835,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.3 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.4 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -1543,18 +1853,28 @@
           <div class="st-body">
             <!-- 左侧 3 列网格 -->
             <div class="st-left">
-              <div class="st-toolbar">
-                <div class="filter-strip" id="stFilterStrip">
-                  <button type="button" class="fpill active" data-sf="key" id="sfKeyBtn">重点监控 0</button>
-                  <button type="button" class="fpill" data-sf="pending" id="sfPendingBtn">待盘 0</button>
-                  <button type="button" class="fpill" data-sf="all" id="sfAllBtn">全部 0</button>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end;">
-                  <div class="st-search-box">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="search" id="stSearchInput" placeholder="搜索品名..." />
+              <div class="st-bar-card">
+                <div class="st-prog-row">
+                  <div class="st-prog-info">
+                    <span class="st-prog-txt" id="stProgTxt">重点盘点进度 0 / 0</span>
+                    <span class="st-prog-pct" id="stProgPct">0%</span>
                   </div>
-                  <button type="button" class="btn btn-white btn-sm" id="openOffListBtn">+ 单外</button>
+                  <div class="st-prog-track"><div class="st-prog-fill" id="stProgFill" style="width:0%;"></div></div>
+                </div>
+                <div class="st-toolbar">
+                  <div class="filter-strip" id="stFilterStrip">
+                    <button type="button" class="fpill active" data-sf="key" id="sfKeyBtn">重点 0</button>
+                    <button type="button" class="fpill" data-sf="pending" id="sfPendingBtn">待盘 0</button>
+                    <button type="button" class="fpill" data-sf="done" id="sfDoneBtn">已盘 0</button>
+                    <button type="button" class="fpill" data-sf="all" id="sfAllBtn">全部 0</button>
+                  </div>
+                  <div class="st-toolbar-right">
+                    <div class="st-search-box">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                      <input type="search" id="stSearchInput" placeholder="搜品名..." />
+                    </div>
+                    <button type="button" class="btn btn-white btn-sm" id="openOffListBtn">+ 单外</button>
+                  </div>
                 </div>
               </div>
 
@@ -1586,7 +1906,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title">送货台账留底</div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.4 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -1611,35 +1931,65 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title">物资库与备份</div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.4 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
               <div class="header-actions">
-                <button type="button" class="btn btn-white btn-sm" id="openModeModalBtn">数据模式 ▾</button>
-                <label class="btn btn-white btn-sm" style="margin:0;">
-                  <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
-                  <span>导入 / 恢复</span>
-                </label>
-                <button type="button" class="btn btn-blue btn-sm" id="exportBackupBtn">存完整备份到 iCloud</button>
+                <button type="button" class="btn btn-blue btn-sm" id="openAddItemBtn">+ 新增物资</button>
               </div>
             </header>
 
-            <!-- 统一搜索 + 筛选 + 新增一行排齐 -->
-            <div class="w-card" style="padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <div class="st-search-box" style="max-width:260px;flex:1;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="search" id="catSearchInput" placeholder="搜索品名或条码..." />
+            <!-- 顶部双卡：左侧物资统计概览 + 右侧数据备份中心 -->
+            <div class="cat-top-row">
+              <div class="w-card cat-stat-card">
+                <div class="cat-stat-cell" data-cf-jump="all">
+                  <div class="cat-stat-num" id="catStatTotal">0</div>
+                  <div class="cat-stat-lbl">全部物资</div>
+                </div>
+                <div class="cat-stat-cell" data-cf-jump="key">
+                  <div class="cat-stat-num" id="catStatKey" style="color:var(--blue);">0</div>
+                  <div class="cat-stat-lbl">重点监控</div>
+                </div>
+                <div class="cat-stat-cell" data-cf-jump="nophoto">
+                  <div class="cat-stat-num" id="catStatPhoto" style="color:var(--ink-sec);">0</div>
+                  <div class="cat-stat-lbl">已配实拍图</div>
+                </div>
               </div>
+
+              <div class="w-card cat-backup-card">
+                <div class="cat-backup-info">
+                  <div style="font-size:14px;font-weight:700;color:var(--ink);">本地备份与数据同步</div>
+                  <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;" id="catBackupSub">建议每周盘库后存一份到 iCloud 文件</div>
+                </div>
+                <div class="cat-backup-btns">
+                  <button type="button" class="btn btn-blue-soft btn-sm" id="exportBackupBtn">存备份到 iCloud</button>
+                  <label class="btn btn-white btn-sm" style="margin:0;cursor:pointer;">
+                    <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
+                    <span>导入 / 恢复</span>
+                  </label>
+                  <button type="button" class="btn btn-white btn-sm" id="openModeModalBtn">数据模式 ▾</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 整洁筛选与搜索条 -->
+            <div class="cat-filter-bar">
               <div class="filter-strip" id="catFilterStrip">
                 <button type="button" class="fpill active" data-cf="all">全部</button>
                 <button type="button" class="fpill" data-cf="key">重点监控</button>
+                <button type="button" class="fpill" data-cf="bulk">粮油调味</button>
+                <button type="button" class="fpill" data-cf="high_value">干货香料</button>
                 <button type="button" class="fpill" data-cf="nophoto">未换实拍图</button>
               </div>
-              <button type="button" class="btn btn-blue btn-sm" id="openAddItemBtn">+ 新增物资</button>
+              <div class="st-search-box cat-search-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="catSearchInput" placeholder="搜索品名或条码..." />
+              </div>
             </div>
 
-            <div class="cat-grid" id="catalogGrid"></div>
+            <!-- 按重点/常规分组的整洁物资库列表 -->
+            <div class="cat-sections" id="catalogGrid"></div>
           </div>
         </div>
       </section>
@@ -2772,12 +3122,13 @@
           const stock = analyzeItem(it).currentStock;
           const whole = Math.floor(Math.max(0, stock));
           const frac = Math.max(0, stock - whole);
-          const pct = Math.min(100, Math.round(frac * 4) * 25);
+          const exactFromPack = it.packSize ? Math.round(frac * it.packSize) : null;
+          const pct = Math.min(100, Math.round((frac * 100) / 5) * 5);
           drafts.stocktakeDraft[it.id] = {
             whole,
             loosePct: it.wholeOnly ? 0 : pct,
-            looseMode: 'slider',
-            looseExact: it.packSize ? Math.round((pct / 100) * it.packSize) : null,
+            looseMode: (it.packSize && exactFromPack > 0) ? 'exact' : 'slider',
+            looseExact: it.wholeOnly ? 0 : exactFromPack,
             touched: false,
             checkedAt: null
           };
@@ -2807,6 +3158,10 @@
             const d = drafts.stocktakeDraft[it.id];
             return it.isKey && !(d && d.touched);
           }
+          if (ui.stFilter === 'done') {
+            const d = drafts.stocktakeDraft[it.id];
+            return !!(d && d.touched);
+          }
           return true;
         });
       }
@@ -2821,18 +3176,62 @@
         return fallback;
       }
 
+      function calcLiveBarPct(total, a) {
+        const refMax = Math.max(a.avgUse * 1.8, (Number(a.item.minThreshold) || 0) * 3, total, 1);
+        return total <= 0 ? 0 : Math.min(100, Math.max(10, Math.round((total / refMax) * 100)));
+      }
+
+      function syncStCardLive(it) {
+        const card = document.getElementById('st-card-' + it.id);
+        if (!card) return;
+        const a = analyzeItem(it);
+        const d = getDraft(it);
+        const total = calcDraftTotal(d, it);
+        const barW = calcLiveBarPct(total, a);
+        const qtyEl = card.querySelector('.stc-qty');
+        if (qtyEl) qtyEl.innerHTML = `${fmtNum(total)}<small>${esc(it.bulkUnit)}</small>`;
+        const looseSub = card.querySelector('.stc-loose-sub');
+        if (looseSub && it.packSize && it.looseUnit) looseSub.textContent = `约 ${Math.round(total * it.packSize)}${it.looseUnit}`;
+        const fill = card.querySelector('.stc-bar-fill');
+        if (fill) fill.style.width = `${barW}%`;
+        const tag = card.querySelector('.pill-tag');
+        if (tag && d.touched) { tag.className = 'pill-tag pill-blue'; tag.textContent = '已盘'; }
+        const tm = card.querySelector('.stc-time');
+        if (tm && d.touched) { tm.className = 'stc-time done'; tm.textContent = `✓ 已盘 ${d.checkedAt || '刚刚'}`; }
+        updateStHeaderCounters();
+      }
+
+      function updateStHeaderCounters() {
+        const keyItems = state.items.filter(i => i.isKey);
+        const touchedKey = keyItems.filter(i => drafts.stocktakeDraft[i.id] && drafts.stocktakeDraft[i.id].touched).length;
+        const touchedAll = state.items.filter(i => drafts.stocktakeDraft[i.id] && drafts.stocktakeDraft[i.id].touched).length;
+        const pendingKey = keyItems.length - touchedKey;
+        const pct = keyItems.length > 0 ? Math.round((touchedKey / keyItems.length) * 100) : 0;
+
+        document.getElementById('stSubText').textContent = `本次已核对 ${touchedAll} 项 · ${fmtDate(new Date())}`;
+        const progTxt = document.getElementById('stProgTxt');
+        const progPct = document.getElementById('stProgPct');
+        const progFill = document.getElementById('stProgFill');
+        if (progTxt) progTxt.textContent = `重点盘点进度 ${touchedKey} / ${keyItems.length}`;
+        if (progPct) progPct.textContent = `${pct}%`;
+        if (progFill) progFill.style.width = `${pct}%`;
+
+        document.getElementById('sfKeyBtn').textContent = `重点 ${keyItems.length}`;
+        document.getElementById('sfPendingBtn').textContent = `待盘 ${pendingKey}`;
+        const doneBtn = document.getElementById('sfDoneBtn');
+        if (doneBtn) doneBtn.textContent = `已盘 ${touchedAll}`;
+        document.getElementById('sfAllBtn').textContent = `全部 ${state.items.length}`;
+
+        const submitBtn = document.getElementById('openSubmitStBtn');
+        if (submitBtn) submitBtn.textContent = touchedAll > 0 ? `提交盘点 (${touchedAll})` : '提交盘点';
+      }
+
       function renderStocktake() {
         const keyItems = state.items.filter(i => i.isKey);
         if (ui.stFilter === 'key' && keyItems.length === 0 && state.items.length > 0) {
           ui.stFilter = 'all';
         }
-        const touchedKey = keyItems.filter(i => drafts.stocktakeDraft[i.id] && drafts.stocktakeDraft[i.id].touched).length;
-        const pendingKey = keyItems.length - touchedKey;
-
-        document.getElementById('stSubText').textContent = `已盘 ${touchedKey} / ${keyItems.length} 重点物资 · ${fmtDate(new Date())}`;
-        document.getElementById('sfKeyBtn').textContent = `重点监控 ${keyItems.length}`;
-        document.getElementById('sfPendingBtn').textContent = `待盘 ${pendingKey}`;
-        document.getElementById('sfAllBtn').textContent = `全部 ${state.items.length}`;
+        updateStHeaderCounters();
         document.querySelectorAll('#stFilterStrip .fpill').forEach(b => b.classList.toggle('active', b.dataset.sf === ui.stFilter));
 
         const list = getFilteredStocktakeList();
@@ -2849,21 +3248,23 @@
           const isSel = it.id === ui.selectedId;
           const isDone = !!d.touched;
           const timeText = isDone ? `✓ 已盘 ${d.checkedAt || '刚刚'}` : (a.lastCheckedAt ? `上次 ${a.lastCheckedAt}` : '暂未盘点');
-          const barW = Math.min(100, Math.max(total > 0 ? 10 : 0, a.barPct));
+          const barW = calcLiveBarPct(total, a);
+          const hasPack = it.packSize && it.looseUnit;
 
           return `
-            <article class="st-card ${isSel ? 'selected' : ''}" id="st-card-${esc(it.id)}" data-select-st="${esc(it.id)}">
+            <article class="st-card ${isSel ? 'selected' : ''} ${isDone ? 'is-done' : ''}" id="st-card-${esc(it.id)}" data-select-st="${esc(it.id)}">
               <div class="stc-top">
                 ${renderThumb(it.id, 's40')}
+                <div style="min-width:0;flex:1;">
+                  <div class="stc-name">${esc(it.name)}</div>
+                  <div class="stc-spec">${esc(specLabel(it))}</div>
+                </div>
                 <span class="pill-tag ${isDone ? 'pill-blue' : 'pill-gray'}">${isDone ? '已盘' : '待盘'}</span>
               </div>
-              <div>
-                <div class="stc-name">${esc(it.name)}</div>
-                <div class="stc-spec">${esc(specLabel(it))}</div>
-              </div>
-              <div>
+              <div class="stc-bottom">
                 <div class="stc-qty-row">
                   <div class="stc-qty">${fmtNum(total)}<small>${esc(it.bulkUnit)}</small></div>
+                  ${hasPack ? `<span class="stc-loose-sub">约 ${Math.round(total * it.packSize)}${esc(it.looseUnit)}</span>` : (it.wholeOnly ? `<span class="stc-loose-sub">仅整数</span>` : '')}
                 </div>
                 <div class="stc-bar-bg"><div class="stc-bar-fill" style="width:${barW}%;"></div></div>
                 <div class="stc-time ${isDone ? 'done' : ''}">${esc(timeText)}</div>
@@ -2874,7 +3275,7 @@
             <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;">暂无盘点物资</div>
             <div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:14px;">点右上角「+ 单外」逐项记录，或直接导入首份盘点清单 JSON</div>
             <button type="button" class="btn btn-blue btn-sm" data-empty-import="1">导入盘点 JSON</button>
-          </div>` : `<div class="w-card" style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:36px;">当前筛选下暂无待盘物资</div>`);
+          </div>` : `<div class="w-card" style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:36px;">${ui.stFilter === 'pending' ? '🎉 重点物资已全部盘点完成，可点右上角「提交盘点」' : '当前筛选下暂无物资'}</div>`);
 
         renderWorkbench();
       }
@@ -2928,7 +3329,10 @@
               </div>
               <div class="wb-stepper">
                 <button type="button" class="wb-step-btn" data-wb-step="-1" aria-label="减1">−</button>
-                <div class="wb-step-val">${d.whole}<small>${esc(it.bulkUnit)}</small></div>
+                <label class="wb-step-input-wrap" title="可直接点击输入整数">
+                  <input type="number" id="wbWholeIn" min="0" step="1" value="${d.whole}" aria-label="整件数量" />
+                  <small>${esc(it.bulkUnit)}</small>
+                </label>
                 <button type="button" class="wb-step-btn" data-wb-step="1" aria-label="加1">+</button>
               </div>
             </div>
@@ -2939,9 +3343,9 @@
                 <span>拆封散货估量</span>
                 <span style="color:var(--blue);font-weight:700;" id="wbLooseReadout">${it.packSize ? `约 ${looseCount} ${esc(it.looseUnit)}` : `${d.loosePct}%`}</span>
               </div>
-              <input type="range" id="wbSlider" class="wb-slider" min="0" max="100" step="25" value="${d.loosePct}" style="background:${sliderBg};" />
+              <input type="range" id="wbSlider" class="wb-slider" min="0" max="100" step="5" value="${d.loosePct}" style="background:${sliderBg};" />
               <div class="wb-ticks">
-                ${ticks.map(tk => `<button type="button" class="wb-tick ${d.loosePct === tk.v ? 'active' : ''}" data-wb-tick="${tk.v}">${tk.t}</button>`).join('')}
+                ${ticks.map(tk => `<button type="button" class="wb-tick ${Math.abs(d.loosePct - tk.v) <= 4 ? 'active' : ''}" data-wb-tick="${tk.v}">${tk.t}</button>`).join('')}
               </div>
               ${it.packSize ? `
               <div class="wb-exact-row">
@@ -2967,7 +3371,10 @@
               <span>本次折合余量</span>
               <strong id="wbSummaryTxt">${fmtNum(total)} ${esc(it.bulkUnit)}${it.packSize ? `（约 ${Math.round(total * it.packSize)} ${esc(it.looseUnit)}）` : ''}</strong>
             </div>
-            <button type="button" class="btn btn-blue" id="wbConfirmNextBtn" style="width:100%;min-height:42px;font-size:14px;">确认并下一项 →</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-white" id="wbPrevBtn" style="padding:0 14px;min-height:42px;" title="上一项">←</button>
+              <button type="button" class="btn btn-blue" id="wbConfirmNextBtn" style="flex:1;min-height:42px;font-size:14px;">确认并下一项 →</button>
+            </div>
           </div>
         `;
       }
@@ -3102,30 +3509,103 @@
          ======================================================================== */
       function renderCatalog() {
         const customPhotoCount = Object.keys(itemPhotos).length;
-        document.getElementById('catSubText').textContent = `共 ${state.items.length} 种物资 · ${customPhotoCount} 张自定义实拍图${state.lastBackupAt ? ` · 上次备份 ${state.lastBackupAt}` : ''}`;
+        const keyCount = state.items.filter(x => x.isKey).length;
+        document.getElementById('catSubText').textContent = `铁路医院食堂 · 共 ${state.items.length} 种物资，点缩略图可换实拍图，点卡片改规格`;
+        const elTot = document.getElementById('catStatTotal');
+        const elKey = document.getElementById('catStatKey');
+        const elPho = document.getElementById('catStatPhoto');
+        const elSub = document.getElementById('catBackupSub');
+        if (elTot) elTot.textContent = state.items.length;
+        if (elKey) elKey.textContent = keyCount;
+        if (elPho) elPho.textContent = customPhotoCount;
+        if (elSub) {
+          elSub.textContent = state.lastBackupAt
+            ? `上次备份：${state.lastBackupAt} · ${state.isDemo ? '当前为4周演示样品' : '正式库房账本'}`
+            : `${state.isDemo ? '当前为4周演示样品' : '正式库房账本'} · 建议每周盘库后存一份到 iCloud`;
+        }
         document.querySelectorAll('#catFilterStrip .fpill').forEach(b => b.classList.toggle('active', b.dataset.cf === ui.catFilter));
 
         const q = ui.catSearch.trim().toLowerCase();
         const list = state.items.filter(it => {
           if (q && !it.name.toLowerCase().includes(q) && !(it.barcode || '').includes(q)) return false;
           if (ui.catFilter === 'key') return it.isKey;
+          if (ui.catFilter === 'bulk') return it.category !== 'high_value';
+          if (ui.catFilter === 'high_value') return it.category === 'high_value';
           if (ui.catFilter === 'nophoto') return !itemPhotos[it.id];
           return true;
         });
 
-        document.getElementById('catalogGrid').innerHTML = list.length ? list.map(it => `
-          <div class="cat-card" data-edit-item="${esc(it.id)}">
-            <div style="display:flex;align-items:center;gap:11px;min-width:0;flex:1;">
-              ${renderThumb(it.id, 's44')}
-              <div style="min-width:0;flex:1;">
-                <div style="font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.name)}</div>
-                <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                  ${esc(it.bulkUnit)}${it.packSize ? ` (${it.packSize}${esc(it.looseUnit)})` : ''} · 警戒${fmtNum(it.minThreshold)}${it.lastPrice != null ? ` · ¥${it.lastPrice}` : ''}
+        function renderCatCard(it) {
+          const catBadge = it.category === 'high_value'
+            ? `<span class="cat-mini-tag amber">干货</span>`
+            : `<span class="cat-mini-tag">粮油</span>`;
+          const unitChip = it.packSize && it.looseUnit
+            ? `${esc(it.bulkUnit)} (${it.packSize}${esc(it.looseUnit)})`
+            : `按${esc(it.bulkUnit)}`;
+          const priceTxt = it.lastPrice != null ? `¥${fmtNum(it.lastPrice)}` : '未录价';
+          return `
+            <div class="cat-card" data-edit-item="${esc(it.id)}">
+              <div class="cat-card-left">
+                ${renderThumb(it.id, 's44')}
+                <div class="cat-card-info">
+                  <div class="cat-card-title-row">
+                    <span class="cat-card-name">${esc(it.name)}</span>
+                    ${catBadge}
+                  </div>
+                  <div class="cat-card-meta">
+                    <span>${unitChip}</span>
+                    <span class="cat-dot">·</span>
+                    <span>警戒 ${fmtNum(it.minThreshold)}</span>
+                    <span class="cat-dot">·</span>
+                    <strong class="cat-price">${priceTxt}</strong>
+                  </div>
                 </div>
               </div>
-            </div>
-            <button type="button" class="star-btn ${it.isKey ? 'on' : ''}" data-toggle-key="${esc(it.id)}" title="${it.isKey ? '移出重点监控' : '设为重点监控'}">★</button>
-          </div>`).join('') : `<div class="w-card" style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:36px;">未找到匹配的物资</div>`;
+              <div class="cat-card-right">
+                <button type="button" class="star-btn ${it.isKey ? 'on' : ''}" data-toggle-key="${esc(it.id)}" title="${it.isKey ? '移出重点监控' : '设为重点监控'}">★</button>
+                <span class="cat-chev">›</span>
+              </div>
+            </div>`;
+        }
+
+        const container = document.getElementById('catalogGrid');
+        if (!list.length) {
+          container.innerHTML = `<div class="w-card" style="text-align:center;color:var(--ink-muted);padding:36px;">未找到匹配的物资</div>`;
+          return;
+        }
+
+        if (ui.catFilter === 'all' && !q) {
+          const keyList = list.filter(x => x.isKey);
+          const otherList = list.filter(x => !x.isKey);
+          let sectionsHtml = '';
+          if (keyList.length) {
+            sectionsHtml += `
+              <div class="cat-group">
+                <div class="cat-group-hd">
+                  <span class="cat-group-title">重点监控物资</span>
+                  <span class="cat-group-cnt">${keyList.length} 项</span>
+                  <span class="cat-group-line"></span>
+                  <span class="cat-group-hint">首页与盘库优先显示</span>
+                </div>
+                <div class="cat-grid">${keyList.map(renderCatCard).join('')}</div>
+              </div>`;
+          }
+          if (otherList.length) {
+            sectionsHtml += `
+              <div class="cat-group">
+                <div class="cat-group-hd">
+                  <span class="cat-group-title">常规备选物资</span>
+                  <span class="cat-group-cnt">${otherList.length} 项</span>
+                  <span class="cat-group-line"></span>
+                  <span class="cat-group-hint">点 ★ 可加入重点监控</span>
+                </div>
+                <div class="cat-grid">${otherList.map(renderCatCard).join('')}</div>
+              </div>`;
+          }
+          container.innerHTML = sectionsHtml;
+        } else {
+          container.innerHTML = `<div class="cat-grid">${list.map(renderCatCard).join('')}</div>`;
+        }
       }
 
       /* ========================================================================
@@ -3781,20 +4261,41 @@
           saveState(); saveDrafts(); renderStocktake();
           return;
         }
-        if (e.target.id === 'wbConfirmNextBtn') {
-          markDraftChecked(d); saveDrafts();
+        if (e.target.id === 'wbPrevBtn') {
           const list = getFilteredStocktakeList();
-          const idx = list.findIndex(x => x.id === it.id);
-          const next = list[(idx + 1) % Math.max(1, list.length)];
+          if (list.length > 1) {
+            const idx = list.findIndex(x => x.id === it.id);
+            const prev = list[(idx - 1 + list.length) % list.length];
+            ui.selectedId = prev.id;
+            renderStocktake();
+            const card = document.getElementById('st-card-' + prev.id);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          return;
+        }
+        if (e.target.id === 'wbConfirmNextBtn') {
+          const prevList = getFilteredStocktakeList();
+          const prevIdx = prevList.findIndex(x => x.id === it.id);
+          markDraftChecked(d); saveDrafts();
+          const nextList = getFilteredStocktakeList();
+          let next = null;
+          if (ui.stFilter === 'pending') {
+            next = nextList[Math.min(Math.max(0, prevIdx), nextList.length - 1)] || null;
+          } else if (nextList.length > 0) {
+            const curIdx = nextList.findIndex(x => x.id === it.id);
+            next = nextList[(curIdx + 1) % nextList.length];
+          }
           if (next && next.id !== it.id) {
             ui.selectedId = next.id;
             renderStocktake();
+            const card = document.getElementById('st-card-' + next.id);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             if (window.innerWidth < 640) closeMobileWb();
-            showToast(`已核对 ${it.name}，切换至 ${next.name}`);
+            showToast(`已核对 ${it.name}，下一项：${next.name}`);
           } else {
             renderStocktake();
             closeMobileWb();
-            showToast(`已核对 ${it.name}`);
+            showToast(ui.stFilter === 'pending' ? `已核对 ${it.name}，重点物资已全部盘完！` : `已核对 ${it.name}`);
           }
         }
       });
@@ -3802,7 +4303,13 @@
       document.getElementById('wbContent').addEventListener('input', e => {
         const it = getActiveWbItem(); if (!it) return;
         const d = getDraft(it);
-        if (e.target.id === 'wbSlider') {
+        if (e.target.id === 'wbWholeIn') {
+          d.whole = Math.max(0, Math.floor(Number(e.target.value) || 0));
+          markDraftChecked(d); saveDrafts();
+          const total = calcDraftTotal(d, it);
+          document.getElementById('wbSummaryTxt').textContent = `${fmtNum(total)} ${it.bulkUnit}${it.packSize ? `（约 ${Math.round(total * it.packSize)} ${it.looseUnit}）` : ''}`;
+          syncStCardLive(it);
+        } else if (e.target.id === 'wbSlider') {
           const pct = Number(e.target.value);
           d.loosePct = pct; d.looseMode = 'slider';
           d.looseExact = it.packSize ? Math.round((pct / 100) * it.packSize) : null;
@@ -3814,11 +4321,12 @@
           if (ex && it.packSize) ex.value = d.looseExact;
           const total = calcDraftTotal(d, it);
           document.getElementById('wbSummaryTxt').textContent = `${fmtNum(total)} ${it.bulkUnit}${it.packSize ? `（约 ${Math.round(total * it.packSize)} ${it.looseUnit}）` : ''}`;
-          document.querySelectorAll('.wb-tick').forEach(t => t.classList.toggle('active', Number(t.dataset.wbTick) === pct));
+          document.querySelectorAll('.wb-tick').forEach(t => t.classList.toggle('active', Math.abs(Number(t.dataset.wbTick) - pct) <= 4));
+          syncStCardLive(it);
         } else if (e.target.id === 'wbExactIn') {
           const val = Math.max(0, Number(e.target.value) || 0);
           d.looseMode = 'exact'; d.looseExact = val;
-          if (it.packSize > 0) d.loosePct = Math.min(100, Math.round((val / it.packSize) * 4) * 25);
+          if (it.packSize > 0) d.loosePct = Math.min(100, Math.round(((val / it.packSize) * 100) / 5) * 5);
           markDraftChecked(d); saveDrafts();
           const sl = document.getElementById('wbSlider');
           if (sl) { sl.value = d.loosePct; sl.style.background = `linear-gradient(90deg, #2563EB 0%, #2563EB ${d.loosePct}%, #E2E8F0 ${d.loosePct}%, #E2E8F0 100%)`; }
@@ -3826,6 +4334,8 @@
           if (ro && it.packSize) ro.textContent = `约 ${val} ${it.looseUnit}`;
           const total = calcDraftTotal(d, it);
           document.getElementById('wbSummaryTxt').textContent = `${fmtNum(total)} ${it.bulkUnit}${it.packSize ? `（约 ${Math.round(total * it.packSize)} ${it.looseUnit}）` : ''}`;
+          document.querySelectorAll('.wb-tick').forEach(t => t.classList.toggle('active', Math.abs(Number(t.dataset.wbTick) - d.loosePct) <= 4));
+          syncStCardLive(it);
         }
       });
 
@@ -3999,6 +4509,10 @@
         const b = e.target.closest('[data-cf]');
         if (b) { ui.catFilter = b.dataset.cf; renderCatalog(); }
       });
+      document.querySelectorAll('[data-cf-jump]').forEach(el => el.addEventListener('click', () => {
+        ui.catFilter = el.dataset.cfJump;
+        renderCatalog();
+      }));
       document.getElementById('openAddItemBtn').addEventListener('click', () => openItemModal(null));
       document.getElementById('catalogGrid').addEventListener('click', e => {
         if (e.target.closest('[data-open-photo]')) return;
@@ -4048,9 +4562,17 @@
           if (initQtyRaw !== '') {
             const q = Math.max(0, Number(initQtyRaw) || 0);
             const whole = Math.floor(q);
-            const pct = payload.wholeOnly ? 0 : Math.min(100, Math.round((q - whole) * 4) * 25);
-            drafts.stocktakeDraft[newId] = { whole, loosePct: pct, looseMode: 'slider', looseExact: payload.packSize ? Math.round((pct / 100) * payload.packSize) : null, touched: true, checkedAt: nowStamp() };
+            const pct = payload.wholeOnly ? 0 : Math.min(100, Math.round(((q - whole) * 100) / 5) * 5);
+            const stamp = nowStamp();
+            const entry = { whole, loosePct: pct, looseMode: 'slider', looseExact: payload.packSize ? Math.round((pct / 100) * payload.packSize) : null, totalBulk: round2(q), checkedAt: stamp };
+            drafts.stocktakeDraft[newId] = { ...entry, touched: true };
             saveDrafts();
+            if (state.stocktakes.length > 0) {
+              const latestSt = [...state.stocktakes].sort((a, b) => b.timestamp - a.timestamp)[0];
+              latestSt.counts[newId] = entry;
+            } else {
+              state.stocktakes.push({ id: 'st_init_' + Date.now(), date: fmtDate(new Date()), time: nowTime(), timestamp: Date.now(), counts: { [newId]: entry } });
+            }
           }
           showToast(`已新增：${name}`);
         }
@@ -4063,7 +4585,16 @@
         const id = document.getElementById('editItemId').value;
         const it = getItem(id); if (!it) return;
         openConfirm('删除物资', `确定删除「${esc(it.name)}」吗？`, [
-          { label: '确认删除', cls: 'btn-red-soft', onClick: async () => { state.items = state.items.filter(x => x.id !== id); await idbDel(STORE_ITEM, id); saveState(); document.getElementById('itemModal').classList.remove('open'); renderAll(); showToast('已删除'); } }
+          { label: '确认删除', cls: 'btn-red-soft', onClick: async () => {
+            state.items = state.items.filter(x => x.id !== id);
+            delete drafts.stocktakeDraft[id];
+            drafts.deliveryDraft.lines = drafts.deliveryDraft.lines.filter(l => l.itemId !== id);
+            if (ui.selectedId === id) ui.selectedId = (state.items[0] && state.items[0].id) || null;
+            await idbDel(STORE_ITEM, id);
+            saveState(); saveDrafts();
+            document.getElementById('itemModal').classList.remove('open');
+            renderAll(); showToast('已删除');
+          } }
         ]);
       });
 

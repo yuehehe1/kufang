@@ -1,15 +1,15 @@
 {
-  "name": "食堂库房消耗监控与订货助手",
-  "short_name": "食堂库房助手",
+  "name": "食堂物资管家 · 铁路医院食堂",
+  "short_name": "食堂物资管家",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#F5F5F2",
-  "theme_color": "#F5F5F2",
+  "background_color": "#F4F6FA",
+  "theme_color": "#F4F6FA",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F766E'/%3E%3Cpath d='M45 65h90v70a10 10 0 0 1-10 10H55a10 10 0 0 1-10-10V65z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M38 52a8 8 0 0 1 8-8h88a8 8 0 0 1 8 8v13H38V52z' fill='%2399F6E4'/%3E%3Crect x='74' y='82' width='32' height='10' rx='5' fill='%230F766E'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232563EB'/%3E%3Cpath d='M52 58h76a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12H56a12 12 0 0 1-12-12V66a8 8 0 0 1 8-8z' fill='%23fff' opacity='.96'/%3E%3Crect x='74' y='84' width='32' height='10' rx='5' fill='%232563EB'/%3E%3C/svg%3E",
       "sizes": "180x180",
       "type": "image/svg+xml",
       "purpose": "any maskable"
