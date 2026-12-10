@@ -1778,7 +1778,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.6 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.7 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -1863,7 +1863,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.6 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.7 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -1934,7 +1934,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.6 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.7 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -1959,7 +1959,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.6 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.7 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -4821,7 +4821,9 @@
          ======================================================================== */
       const appEl = document.getElementById('app');
       const widthHeightCache = Object.create(null);
+      const bootTs = Date.now();
       let healTimer = null;
+      let lastReflowTs = 0;
 
       function markStandaloneMode() {
         const isStandalone =
@@ -4886,8 +4888,21 @@
         const expectedH = widthHeightCache[w] || currH;
         const gap = expectedH - currH;
 
-        // 仅在真正检测到视口缩水或偏移时触发自愈重排
-        if ((gap > 4 && gap < 240) || vvOffset > 2) {
+        // 冷启动 800ms 内只记录基准高度，绝不做 display:none 重排防止开屏闪烁
+        if (Date.now() - bootTs < 800) {
+          if (vvOffset > 2) window.scrollTo(0, 0);
+          return;
+        }
+
+        // 仅有微小滚动偏移时直接 scrollTo 贴顶，不隐藏页面
+        if (vvOffset > 2 && !(gap > 4 && gap < 240)) {
+          window.scrollTo(0, 0);
+          return;
+        }
+
+        // 仅在真正检测到视口缩水且距上次重排超过 1.8s 时才触发自愈重排，杜绝连续闪屏
+        if (gap > 4 && gap < 240 && (Date.now() - lastReflowTs > 1800)) {
+          lastReflowTs = Date.now();
           performReflowPreservingScroll();
         }
       }
@@ -4924,11 +4939,13 @@
         window.visualViewport.addEventListener('scroll', () => scheduleViewportHeal(80));
       }
 
-      // 启动初始化
-      window.addEventListener('load', () => {
-        clearUntouchedDrafts();
-        renderAll();
-        idbLoadAll().then(() => renderAll());
+      // 同步首屏渲染（不等 window.load，避免先闪空架子再闪出数据）；仅当存在实拍图时再增量刷新
+      clearUntouchedDrafts();
+      renderAll();
+      idbLoadAll().then(() => {
+        if (Object.keys(itemPhotos).length > 0 || Object.keys(delPhotos).length > 0) {
+          renderAll();
+        }
       });
     })();
   </script>
