@@ -433,9 +433,18 @@
       grid-template-columns: 1fr;
       grid-auto-rows: max-content;
       align-content: start;
-      align-items: start;
+      align-items: stretch;
       gap: 14px;
       margin-bottom: 18px;
+    }
+    .dash-overview-row > .w-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .dash-overview-row .kpi-triple {
+      flex: 1;
+      align-items: center;
     }
 
     .card-hd {
@@ -564,12 +573,12 @@
       grid-template-columns: 1fr;
       grid-auto-rows: max-content;
       align-content: start;
-      align-items: start;
+      align-items: stretch;
       gap: 12px;
     }
     .trend-card {
-      align-self: start;
-      height: auto;
+      align-self: stretch;
+      height: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--r-xl);
@@ -770,8 +779,8 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: max-content;
       align-content: start;
-      align-items: start;
-      gap: 10px;
+      align-items: stretch;
+      gap: 11px;
     }
 
     /* 盘库商品卡（零圆环、3 行清爽排版 + 底部 4px 细进度条 + 盘点时间） */
@@ -1130,7 +1139,7 @@
       grid-template-columns: 1fr;
       grid-auto-rows: max-content;
       align-content: start;
-      align-items: start;
+      align-items: stretch;
       gap: 12px;
     }
     .cat-card {
@@ -1388,19 +1397,24 @@
       .wb-close { display: none; }
     }
 
-    /* 精准覆盖 iPhone Duo 内屏横屏（951pt）：全部进入清爽 3 列网格 */
+    /* iPhone Duo 内屏横屏（951pt）：看板 3 列；盘库左侧与物资库保持宽敞 2 列，杜绝文字截断 */
     @media (min-width: 820px) {
       .trend-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .st-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
-      .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .st-workbench { width: 304px; }
+      .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .st-workbench { width: 296px; }
     }
 
-    @media (min-width: 1100px) {
+    @media (min-width: 1180px) {
       .page-scroll { padding: 20px 26px calc(28px + var(--safe-bottom)); }
       .st-shell { padding: 18px 24px 0; }
-      .st-grid { gap: 14px; }
-      .st-workbench { width: 344px; padding: 18px 20px; }
+      .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+      .st-grid { gap: 13px; }
+      .st-workbench { width: 340px; padding: 18px 20px; }
+    }
+
+    @media (min-width: 1280px) {
+      .st-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     /* ==========================================================================
@@ -1446,14 +1460,26 @@
     .st-bar-card .st-toolbar {
       margin-bottom: 0;
       gap: 8px;
+      align-items: center;
     }
+    .st-bar-card .filter-strip {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .st-bar-card .filter-strip::-webkit-scrollbar { display: none; }
     .st-toolbar-right {
       display: flex;
       align-items: center;
       gap: 7px;
-      flex: 1;
+      flex: 1 1 200px;
       justify-content: flex-end;
-      min-width: 170px;
+      min-width: 0;
+    }
+    .st-toolbar-right .st-search-box {
+      flex: 1 1 120px;
+      max-width: none;
+      min-width: 0;
     }
     .st-card {
       padding: 12px 13px;
@@ -1642,7 +1668,9 @@
     }
 
     .cat-card {
-      padding: 12px 14px;
+      align-self: stretch;
+      height: 100%;
+      padding: 13px 15px;
       border-radius: var(--r-lg);
       gap: 10px;
       min-width: 0;
@@ -1750,7 +1778,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.4 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.5 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -1835,7 +1863,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.4 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.5 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -1906,7 +1934,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.4 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.5 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -1931,7 +1959,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.4 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.5 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -3068,7 +3096,7 @@
             </div>` : `<div style="font-size:11.5px;color:var(--ink-muted);white-space:nowrap;">满2周生成趋势</div>`;
 
           const usageHtml = a.hasTwoWeeks
-            ? `<span>本周耗 ${fmtNum(a.latestUse)}${esc(it.bulkUnit)}</span><span>·</span><span>均耗 ${fmtNum(a.avgUse)}</span>`
+            ? `<div style="display:flex;flex-direction:column;gap:2px;line-height:1.35;"><span>本周耗 ${fmtNum(a.latestUse)}${esc(it.bulkUnit)}</span><span style="color:var(--ink-muted);">均耗 ${fmtNum(a.avgUse)}</span></div>`
             : `<span>${stamp ? '已有盘点底数' : '待首次盘点'}</span>`;
 
           const traceStripHtml = showTrace ? `
