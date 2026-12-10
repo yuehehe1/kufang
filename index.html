@@ -736,8 +736,8 @@
     .st-search-box {
       position: relative;
       flex: 1;
-      min-width: 120px;
-      max-width: 210px;
+      min-width: 136px;
+      max-width: 220px;
     }
     .st-search-box svg {
       position: absolute;
@@ -900,7 +900,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding-top: 10px;
+      padding: 10px 0 4px;
       border-top: 1px solid var(--hairline);
       background: var(--surface);
     }
@@ -1239,6 +1239,74 @@
       display: none;
     }
 
+    /* 导出精简报表预览图与专属打印样式 */
+    .report-preview-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      max-height: 52vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 14px;
+    }
+    .report-preview-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    #printSheet { display: none; }
+
+    @media print {
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+      }
+      #app, .modal-bg, .toast-wrap { display: none !important; }
+      #printSheet {
+        display: block !important;
+        width: 100%;
+        color: #0F172A;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 11px;
+        line-height: 1.35;
+      }
+      .ps-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #0F172A;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+      .ps-title { font-size: 16px; font-weight: 800; }
+      .ps-meta { font-size: 10.5px; color: #475569; text-align: right; }
+      .ps-table { width: 100%; border-collapse: collapse; }
+      .ps-table th, .ps-table td {
+        padding: 4px 6px;
+        border-bottom: 1px solid #E2E8F0;
+        text-align: left;
+      }
+      .ps-table th {
+        background: #F1F5F9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 700;
+        color: #334155;
+      }
+      .ps-table tr:nth-child(even) td {
+        background: #F8FAFC !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .ps-num { text-align: right !important; font-variant-numeric: tabular-nums; }
+      .ps-foot { margin-top: 8px; font-size: 10px; color: #64748B; display: flex; justify-content: space-between; }
+    }
+
     /* 外屏紧凑间距微调 (< 640px) */
     @media (max-width: 639px) {
       .st-shell { padding: 12px 12px 0; }
@@ -1314,7 +1382,7 @@
         border-radius: var(--r-xl);
         border: 1px solid var(--border);
         box-shadow: var(--shadow-sm);
-        padding: 15px 16px;
+        padding: 15px 16px 18px;
         margin-bottom: calc(14px + var(--safe-bottom));
       }
       .wb-close { display: none; }
@@ -1371,17 +1439,17 @@
                 <div>
                   <div class="page-title">
                     <span>消耗与审单看板</span>
-                    <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击管理或重置账本数据">正式账本 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.2 归位</button>
+                    <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.3 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
               </div>
               <div class="header-actions">
                 <button type="button" class="btn btn-white btn-sm" id="toggleAlertsBtn" style="display:none;">开启预警标记</button>
-                <button type="button" class="btn btn-blue btn-sm" id="copyWechatBtn">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                  <span>复制微信简报</span>
+                <button type="button" class="btn btn-blue btn-sm" id="openExportReportBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>导出简报图 / PDF</span>
                 </button>
               </div>
             </header>
@@ -1457,7 +1525,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.2 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.3 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -1484,7 +1552,7 @@
                 <div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end;">
                   <div class="st-search-box">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="search" id="stSearchInput" placeholder="搜索品名或条码..." />
+                    <input type="search" id="stSearchInput" placeholder="搜索品名..." />
                   </div>
                   <button type="button" class="btn btn-white btn-sm" id="openOffListBtn">+ 单外</button>
                 </div>
@@ -1548,7 +1616,7 @@
                 </div>
               </div>
               <div class="header-actions">
-                <button type="button" class="btn btn-white btn-sm" id="openModeModalBtn">清空 / 重置 ▾</button>
+                <button type="button" class="btn btn-white btn-sm" id="openModeModalBtn">数据模式 ▾</button>
                 <label class="btn btn-white btn-sm" style="margin:0;">
                   <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
                   <span>导入 / 恢复</span>
@@ -1742,12 +1810,12 @@
         </div>
         <div class="grid-3">
           <div>
-            <label class="field-lbl" for="fUnit">主单位 *</label>
-            <input type="text" id="fUnit" class="f-input" required placeholder="件/桶/斤" />
+            <label class="field-lbl" for="fUnit">单位(如件/桶) *</label>
+            <input type="text" id="fUnit" class="f-input" required placeholder="件/桶/瓶/斤" />
           </div>
-          <div>
-            <label class="field-lbl" for="fMin">警戒线</label>
-            <input type="number" step="0.1" min="0" id="fMin" class="f-input" placeholder="1" />
+          <div id="fInitQtyWrap">
+            <label class="field-lbl" for="fInitQty">初始余量</label>
+            <input type="number" step="0.25" min="0" id="fInitQty" class="f-input" placeholder="如 3" />
           </div>
           <div>
             <label class="field-lbl" for="fPrice">单价(元)</label>
@@ -1756,17 +1824,21 @@
         </div>
         <div class="grid-3">
           <div>
+            <label class="field-lbl" for="fMin">警戒线</label>
+            <input type="number" step="0.1" min="0" id="fMin" class="f-input" placeholder="1" />
+          </div>
+          <div>
             <label class="field-lbl" for="fPack">1件=几散装</label>
-            <input type="number" step="1" min="1" id="fPack" class="f-input" placeholder="如12" />
+            <input type="number" step="1" min="1" id="fPack" class="f-input" placeholder="如 12" />
           </div>
           <div>
             <label class="field-lbl" for="fLoose">散装单位</label>
             <input type="text" id="fLoose" class="f-input" placeholder="瓶/袋" />
           </div>
-          <div>
-            <label class="field-lbl" for="fCode">条形码</label>
-            <input type="text" id="fCode" class="f-input" placeholder="可选" />
-          </div>
+        </div>
+        <div>
+          <label class="field-lbl" for="fCode">条形码（可选）</label>
+          <input type="text" id="fCode" class="f-input" placeholder="扫码枪或手动录入" />
         </div>
         <div style="display:flex;flex-direction:column;gap:6px;padding:4px 0;">
           <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
@@ -1874,6 +1946,33 @@
     </div>
   </div>
 
+  <!-- ==================== 弹窗 11：导出精简盘点表（长图 PNG / 打印存 PDF） ==================== -->
+  <div class="modal-bg" id="exportReportModal">
+    <div class="modal-box" style="max-width:540px;">
+      <div class="modal-hd">
+        <div class="modal-title">导出精简盘点单</div>
+        <button type="button" class="btn btn-white btn-sm" data-close="exportReportModal">关闭</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+        <div class="filter-strip" id="reportScopeStrip">
+          <button type="button" class="fpill active" data-rscope="key">仅重点物资</button>
+          <button type="button" class="fpill" data-rscope="all">全部物资</button>
+        </div>
+        <span style="font-size:11.5px;color:var(--ink-muted);">也可长按下方图片直接保存</span>
+      </div>
+      <div class="report-preview-box">
+        <img id="reportPreviewImg" alt="精简盘点报表预览" />
+      </div>
+      <div class="grid-2">
+        <button type="button" class="btn btn-blue" id="exportPngBtn">保存 / 分享图片 (PNG)</button>
+        <button type="button" class="btn btn-white" id="exportPdfBtn">打印 / 存为 PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 专属紧凑 A4 打印/PDF 容器（仅在打印或存 PDF 时显现） -->
+  <div id="printSheet" aria-hidden="true"></div>
+
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
@@ -1883,9 +1982,9 @@
       /* ========================================================================
          1. 存储常量与 IndexedDB 图库（支持产品实拍图 + 送货单留底图）
          ======================================================================== */
-      // 升级全新存储键，自动跳过旧演示与旧单据缓存，实现彻底零起步
-      const STORAGE_KEY = 'canteen_butler_v6_state';
-      const DRAFT_KEY = 'canteen_butler_v6_draft';
+      // 升级至 v7 存储键，自动加载 4 周测试样品方便全面体验（回头一键即可清空重录）
+      const STORAGE_KEY = 'canteen_butler_v7_state';
+      const DRAFT_KEY = 'canteen_butler_v7_draft';
       const IDB_NAME = 'canteen_butler_media_v5';
       const STORE_ITEM = 'item_photos';
       const STORE_DEL = 'delivery_photos';
@@ -1987,8 +2086,79 @@
       }
 
       /* ========================================================================
-         2. 按品名智能匹配的棚拍风 SVG 包装插画（离线永不断裂，新物资自动配图）
+         2. 38 种测试样品物资 + 按品名智能匹配的棚拍风 SVG 包装插画
          ======================================================================== */
+      const PRESET_ITEMS = [
+        { id: 'oil', name: '大桶食用油', category: 'bulk', bulkUnit: '桶', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 185, isKey: true, wholeOnly: false },
+        { id: 'rice_flour', name: '大米/面粉', category: 'bulk', bulkUnit: '袋', looseUnit: '', packSize: null, barcode: '', minThreshold: 2, lastPrice: 115, isKey: true, wholeOnly: true },
+        { id: 'hongjiujiu', name: '红九九', category: 'high_value', bulkUnit: '件', looseUnit: '袋', packSize: 40, barcode: '', minThreshold: 0.3, lastPrice: 440, isKey: true, wholeOnly: false },
+        { id: 'chicken_powder', name: '港顺鸡粉', category: 'high_value', bulkUnit: '件', looseUnit: '罐', packSize: 12, barcode: '', minThreshold: 0.4, lastPrice: 225, isKey: true, wholeOnly: false },
+        { id: 'gangshun_soy', name: '港顺蒸鱼豉油', category: 'bulk', bulkUnit: '件', looseUnit: '瓶', packSize: 12, barcode: '', minThreshold: 0.4, lastPrice: 145, isKey: true, wholeOnly: false },
+        { id: 'donggu', name: '东古一品鲜', category: 'bulk', bulkUnit: '件', looseUnit: '瓶', packSize: 12, barcode: '', minThreshold: 0.8, lastPrice: 113, isKey: true, wholeOnly: false },
+        { id: 'tomato', name: '凤球唛番茄酱', category: 'bulk', bulkUnit: '件', looseUnit: '桶', packSize: 6, barcode: '', minThreshold: 0.5, lastPrice: 120, isKey: true, wholeOnly: false },
+        { id: 'laoganma', name: '老干妈', category: 'high_value', bulkUnit: '瓶', looseUnit: '', packSize: null, barcode: '', minThreshold: 3, lastPrice: 9, isKey: true, wholeOnly: true },
+        { id: 'shisanxiang', name: '十三香', category: 'high_value', bulkUnit: '板', looseUnit: '盒', packSize: 10, barcode: '', minThreshold: 0.5, lastPrice: 27, isKey: true, wholeOnly: false },
+        { id: 'gouqi', name: '枸杞', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 28, isKey: true, wholeOnly: false },
+        { id: 'xiapi', name: '虾皮', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 12, isKey: true, wholeOnly: false },
+        { id: 'chili', name: '辣椒段', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 3, lastPrice: 10, isKey: true, wholeOnly: false },
+        { id: 'daliaomian', name: '大料面', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 25, isKey: true, wholeOnly: false },
+        { id: 'gan_jinzhen', name: '干金针', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.8, lastPrice: 33, isKey: true, wholeOnly: false },
+        { id: 'laochou', name: '伊利家老抽', category: 'bulk', bulkUnit: '件', looseUnit: '瓶', packSize: 12, barcode: '', minThreshold: 0.4, lastPrice: 50, isKey: true, wholeOnly: false },
+        { id: 'bufeng_weijing', name: '埠丰味精', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 100, isKey: true, wholeOnly: false },
+        { id: 'nanjiang_yumi', name: '南疆红玉米羹', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 35, isKey: false, wholeOnly: false },
+        { id: 'sanwenzhi', name: '三文治', category: 'high_value', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 85, isKey: false, wholeOnly: false },
+        { id: 'xinlong_sunsi', name: '鑫龙芝麻笋丝', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.8, lastPrice: 17, isKey: false, wholeOnly: false },
+        { id: 'lianhua_haoyou', name: '莲花蚝油', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 50, isKey: false, wholeOnly: false },
+        { id: 'jielansi', name: '芥兰丝', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 30, isKey: false, wholeOnly: false },
+        { id: 'guoba', name: '锅巴', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 48, isKey: false, wholeOnly: false },
+        { id: 'xianglacui', name: '香辣脆', category: 'high_value', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 110, isKey: false, wholeOnly: false },
+        { id: 'xiangsi_dousha', name: '相思豆沙', category: 'high_value', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 55, isKey: false, wholeOnly: false },
+        { id: 'kaoya_tianmian', name: '烤鸭甜面酱', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 50, isKey: false, wholeOnly: false },
+        { id: 'jinmeilai_huajiao', name: '晋美来花椒油', category: 'high_value', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 55, isKey: false, wholeOnly: false },
+        { id: 'haitian_haixian', name: '海天海鲜酱', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 75, isKey: false, wholeOnly: false },
+        { id: 'hongpailou', name: '红牌楼川菜馆', category: 'bulk', bulkUnit: '桶', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.8, lastPrice: 24, isKey: false, wholeOnly: false },
+        { id: 'fuzhu', name: '腐竹', category: 'bulk', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 22, isKey: false, wholeOnly: false },
+        { id: 'xianglaying_douban', name: '香辣赢豆瓣酱', category: 'bulk', bulkUnit: '桶', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 33, isKey: false, wholeOnly: false },
+        { id: 'jinmailai_mifen', name: '金迈来米粉', category: 'bulk', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 33, isKey: false, wholeOnly: false },
+        { id: 'fqm_hujiao', name: '凤球唛胡椒粉', category: 'high_value', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 12, isKey: false, wholeOnly: false },
+        { id: 'baidakuan_fentiao', name: '白大宽粉条', category: 'bulk', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 23, isKey: false, wholeOnly: false },
+        { id: 'dingfeng_nanru', name: '鼎丰南乳汁', category: 'bulk', bulkUnit: '瓶', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 8, isKey: false, wholeOnly: true },
+        { id: 'malaxian', name: '麻辣鲜', category: 'bulk', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 4, lastPrice: 4, isKey: false, wholeOnly: false },
+        { id: 'hongtang', name: '红糖', category: 'bulk', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 4, isKey: false, wholeOnly: false },
+        { id: 'longkou_fensi', name: '大包龙口粉丝', category: 'bulk', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 14, isKey: false, wholeOnly: false },
+        { id: 'shihuacai', name: '石花菜', category: 'bulk', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.8, lastPrice: 8, isKey: false, wholeOnly: false }
+      ];
+
+      const REAL_DELIVERY_1209 = {
+        id: 'del_0013079',
+        batchId: '0013079',
+        date: '2026-12-09',
+        time: '10:30',
+        timestamp: new Date('2026-12-09T10:30:00').getTime(),
+        supplier: '仇氏批发（批次0013079）',
+        hasPhoto: false,
+        lines: [
+          { itemId: 'nanjiang_yumi', qty: 1, unitPrice: 35 }, { itemId: 'tomato', qty: 2, unitPrice: 120 },
+          { itemId: 'chicken_powder', qty: 1, unitPrice: 225 }, { itemId: 'gangshun_soy', qty: 1, unitPrice: 145 },
+          { itemId: 'sanwenzhi', qty: 1, unitPrice: 85 }, { itemId: 'donggu', qty: 3, unitPrice: 113 },
+          { itemId: 'xinlong_sunsi', qty: 3, unitPrice: 17 }, { itemId: 'lianhua_haoyou', qty: 1, unitPrice: 50 },
+          { itemId: 'jielansi', qty: 2, unitPrice: 30 }, { itemId: 'guoba', qty: 2, unitPrice: 48 },
+          { itemId: 'xianglacui', qty: 1, unitPrice: 110 }, { itemId: 'xiangsi_dousha', qty: 1, unitPrice: 55 },
+          { itemId: 'kaoya_tianmian', qty: 1, unitPrice: 50 }, { itemId: 'jinmeilai_huajiao', qty: 1, unitPrice: 55 },
+          { itemId: 'haitian_haixian', qty: 1, unitPrice: 75 }, { itemId: 'hongpailou', qty: 3, unitPrice: 24 },
+          { itemId: 'bufeng_weijing', qty: 1, unitPrice: 100 }, { itemId: 'fuzhu', qty: 5, unitPrice: 22 },
+          { itemId: 'xianglaying_douban', qty: 2, unitPrice: 33 }, { itemId: 'jinmailai_mifen', qty: 2, unitPrice: 33 },
+          { itemId: 'fqm_hujiao', qty: 5, unitPrice: 12 }, { itemId: 'baidakuan_fentiao', qty: 2, unitPrice: 23 },
+          { itemId: 'gan_jinzhen', qty: 3, unitPrice: 33 }, { itemId: 'shisanxiang', qty: 2, unitPrice: 27 },
+          { itemId: 'dingfeng_nanru', qty: 5, unitPrice: 8 }, { itemId: 'daliaomian', qty: 5, unitPrice: 25 },
+          { itemId: 'malaxian', qty: 15, unitPrice: 4 }, { itemId: 'hongjiujiu', qty: 1, unitPrice: 440 },
+          { itemId: 'laoganma', qty: 10, unitPrice: 9 }, { itemId: 'gouqi', qty: 1, unitPrice: 28 },
+          { itemId: 'hongtang', qty: 5, unitPrice: 4 }, { itemId: 'xiapi', qty: 2, unitPrice: 12 },
+          { itemId: 'chili', qty: 10, unitPrice: 10 }, { itemId: 'longkou_fensi', qty: 5, unitPrice: 14 },
+          { itemId: 'shihuacai', qty: 3, unitPrice: 8 }, { itemId: 'laochou', qty: 1, unitPrice: 50 }
+        ]
+      };
+
       const svgImgCache = Object.create(null);
       function makeSvgDataUri(inner) {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#F8FAFC"/><ellipse cx="40" cy="69" rx="22" ry="4" fill="#E2E8F0"/>${inner}</svg>`;
@@ -2068,15 +2238,100 @@
         };
       }
 
-      // 顺手清理旧版遗留缓存，保证覆盖部署后彻底零起步
-      try {
-        localStorage.removeItem('canteen_butler_v5_state');
-        localStorage.removeItem('canteen_butler_v5_draft');
-      } catch (e) {}
+      function buildRealState() {
+        return {
+          items: PRESET_ITEMS.map(x => ({ ...x })),
+          stocktakes: [],
+          deliveries: [JSON.parse(JSON.stringify(REAL_DELIVERY_1209))],
+          isDemo: false,
+          alertsEnabled: false,
+          lastBackupAt: null
+        };
+      }
 
+      function buildDemoState() {
+        const items = PRESET_ITEMS.map(x => ({ ...x }));
+        const baseDay = new Date('2026-12-09T16:40:00');
+        const shiftDate = days => { const d = new Date(baseDay.getTime()); d.setDate(d.getDate() - days); return d; };
+        const stDates = [28, 21, 14, 7, 0].map(shiftDate);
+        const delDates = [25, 18, 11, 4].map(shiftDate);
+
+        const patterns = {
+          oil:            { uses: [3.75, 4.25, 3.75, 3.75], end: 1.25 },
+          rice_flour:     { uses: [5.5, 6.5, 5.5, 6.0],     end: 9.0  },
+          hongjiujiu:     { uses: [0.5, 0.75, 0.5, 2.0],    end: 0.25 },
+          chicken_powder: { uses: [0.75, 1.0, 0.75, 2.0],   end: 1.5  },
+          gangshun_soy:   { uses: [1.25, 1.5, 1.0, 1.5],    end: 0.75 },
+          donggu:         { uses: [2.25, 2.75, 2.25, 2.5],  end: 4.5  },
+          tomato:         { uses: [1.25, 1.75, 1.25, 1.5],  end: 3.5  },
+          laoganma:       { uses: [6, 8, 6, 7],             end: 15   },
+          shisanxiang:    { uses: [0.75, 1.0, 0.75, 1.0],   end: 3.0  },
+          gouqi:          { uses: [0.5, 0.5, 0.75, 0.5],    end: 1.75 },
+          xiapi:          { uses: [2.0, 2.5, 2.0, 2.5],     end: 0.5  },
+          chili:          { uses: [3.5, 4.5, 4.0, 4.0],     end: 12.0 },
+          daliaomian:     { uses: [1.5, 2.0, 1.5, 2.0],     end: 4.5  },
+          gan_jinzhen:    { uses: [1.0, 1.25, 1.0, 1.25],   end: 3.0  },
+          laochou:        { uses: [0.75, 1.0, 0.75, 0.75],  end: 2.25 },
+          bufeng_weijing: { uses: [0.75, 1.0, 0.75, 0.75],  end: 2.5  }
+        };
+
+        items.forEach(it => {
+          if (!patterns[it.id]) {
+            const base = Math.max(0.5, round2((it.minThreshold || 0.5) * 1.1));
+            patterns[it.id] = { uses: [base, round2(base * 1.1), base, base], end: round2(base * 2.4) };
+          }
+        });
+
+        const delLinesByWeek = [[], [], [], []];
+        const snapshots = [{}, {}, {}, {}, {}];
+
+        items.forEach(it => {
+          const p = patterns[it.id];
+          let curr = p.end;
+          snapshots[4][it.id] = curr;
+          for (let w = 3; w >= 0; w--) {
+            const use = p.uses[w];
+            const del = Math.max(0, round2(Math.ceil((use + (w === 3 ? 0 : 0.25)) * 2) / 2));
+            if (del > 0 && (it.isKey || w % 2 === 0)) {
+              delLinesByWeek[w].push({ itemId: it.id, qty: del, unitPrice: it.lastPrice || null });
+              curr = round2(Math.max(0.5, curr + use - del));
+            } else {
+              curr = round2(curr + use);
+            }
+            snapshots[w][it.id] = curr;
+          }
+        });
+
+        const stocktakes = stDates.map((d, i) => {
+          const counts = {};
+          const stamp = `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} 16:40`;
+          Object.keys(snapshots[i]).forEach(id => {
+            const total = snapshots[i][id];
+            const whole = Math.floor(total);
+            const pct = Math.round((total - whole) * 4) * 25;
+            counts[id] = { whole, loosePct: Math.min(100, pct), looseMode: 'slider', looseExact: null, totalBulk: total, checkedAt: stamp };
+          });
+          return { id: 'st_demo_' + i, date: fmtDate(d), time: '16:40', timestamp: d.getTime(), counts };
+        });
+
+        const suppliers = ['城南粮油调料总汇', '仇氏批发（常规补货）', '城南粮油调料总汇', '仇氏批发（批次0013079）'];
+        const deliveries = delDates.map((d, i) => ({
+          id: 'del_demo_' + i,
+          date: fmtDate(d),
+          time: '10:30',
+          timestamp: d.getTime(),
+          supplier: suppliers[i],
+          hasPhoto: false,
+          lines: delLinesByWeek[i]
+        }));
+
+        return { items, stocktakes, deliveries, isDemo: true, alertsEnabled: false, lastBackupAt: null };
+      }
+
+      // 默认装入 4 周测试样品供全面体验，回头有真盘库数据时一键清空重录
       let state = safeGet(STORAGE_KEY);
       if (!state || !Array.isArray(state.items)) {
-        state = buildEmptyState();
+        state = buildDemoState();
         safeSet(STORAGE_KEY, state);
       }
 
@@ -2098,7 +2353,9 @@
         catFilter: 'all',
         expandedSlips: Object.create(null),
         activePhotoItemId: null,
-        pendingBindCode: null
+        pendingBindCode: null,
+        reportScope: 'key',
+        reportCanvas: null
       };
 
       function saveState() { safeSet(STORAGE_KEY, state); }
@@ -2298,7 +2555,7 @@
         const alertsActive = allA.length > 0 && allA[0].alertsActive;
 
         // 顶部状态与预警开关
-        document.getElementById('modeBadgeBtn').textContent = '正式账本 ▾';
+        document.getElementById('modeBadgeBtn').textContent = state.isDemo ? '4周演示中 ▾' : '正式账本 ▾';
         const toggleBtn = document.getElementById('toggleAlertsBtn');
         if (hasTwoWeeks) {
           toggleBtn.style.display = 'inline-flex';
@@ -2554,8 +2811,21 @@
         });
       }
 
+      // 统一解析右侧工作台当前操作物资，彻底避免展示和点击对象不一致导致“点不动”
+      function getActiveWbItem() {
+        const cur = ui.selectedId ? getItem(ui.selectedId) : null;
+        if (cur) return cur;
+        const filtered = getFilteredStocktakeList();
+        const fallback = filtered[0] || state.items[0] || null;
+        if (fallback) ui.selectedId = fallback.id;
+        return fallback;
+      }
+
       function renderStocktake() {
         const keyItems = state.items.filter(i => i.isKey);
+        if (ui.stFilter === 'key' && keyItems.length === 0 && state.items.length > 0) {
+          ui.stFilter = 'all';
+        }
         const touchedKey = keyItems.filter(i => drafts.stocktakeDraft[i.id] && drafts.stocktakeDraft[i.id].touched).length;
         const pendingKey = keyItems.length - touchedKey;
 
@@ -2568,6 +2838,8 @@
         const list = getFilteredStocktakeList();
         if (list.length && !list.some(i => i.id === ui.selectedId)) {
           ui.selectedId = list[0].id;
+        } else if (!list.length && state.items.length && !getItem(ui.selectedId)) {
+          ui.selectedId = state.items[0].id;
         }
 
         document.getElementById('stGrid').innerHTML = list.length ? list.map(it => {
@@ -2608,12 +2880,12 @@
       }
 
       function renderWorkbench() {
-        const it = getItem(ui.selectedId) || state.items[0];
+        const it = getActiveWbItem();
         const wrap = document.getElementById('wbContent');
         if (!it) {
           wrap.innerHTML = `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink-muted);padding:24px 12px;gap:8px;">
             <div style="font-size:14px;font-weight:700;color:var(--ink-sec);">等待录入首份库存</div>
-            <div style="font-size:12px;line-height:1.6;">新增物资或导入盘点清单后，点选左侧卡片即可在此快速调数量、换实拍图与设规格。</div>
+            <div style="font-size:12px;line-height:1.6;">新增物资或导入盘点清单后，点选左侧卡片即可在此快速调数量、点击商品图换实拍图与设规格。</div>
           </div>`;
           return;
         }
@@ -2644,10 +2916,7 @@
                   <div class="wb-item-spec">${esc(specLabel(it))}</div>
                 </div>
               </div>
-              <div style="display:flex;gap:5px;flex-shrink:0;">
-                <button type="button" class="btn btn-white btn-sm" id="wbEditSpecBtn" style="padding:4px 9px;min-height:30px;font-size:12px;">设规格</button>
-                <button type="button" class="btn btn-white btn-sm" data-open-photo="${esc(it.id)}" style="padding:4px 9px;min-height:30px;font-size:12px;">换图</button>
-              </div>
+              <button type="button" class="btn btn-white btn-sm" id="wbEditSpecBtn" style="padding:4px 10px;min-height:30px;font-size:12px;flex-shrink:0;">设规格</button>
             </div>
 
             <div>
@@ -2952,9 +3221,10 @@
       }
 
       function openModeModal() {
-        openConfirm('数据清理与重置', '当前为<strong>纯净正式账本</strong>。你可以按需清理历史记录或彻底归零重来（自定义产品实拍图可在换图弹窗单独重置）。', [
-          { label: '仅清空盘点/进货(留物资)', cls: 'btn-white', onClick: () => { state.stocktakes = []; state.deliveries = []; state.alertsEnabled = false; drafts.stocktakeDraft = {}; saveState(); saveDrafts(); renderAll(); showToast('已清空盘点与进货记录，保留物资库'); } },
-          { label: '彻底清空全部数据', cls: 'btn-red-soft', onClick: () => { state = buildEmptyState(); drafts.stocktakeDraft = {}; drafts.deliveryDraft.lines = []; ui.selectedId = null; saveState(); saveDrafts(); renderAll(); showToast('已彻底清空全部数据'); } }
+        openConfirm('切换测试样品 / 清空重录', '当前测试阶段可随时载入 <strong>4 周测试样品</strong>；等你有真实盘库数据时，点「彻底清空重录」即可零数据起步（自定义产品实拍图不会被误删）。', [
+          { label: '加载 4 周测试样品', cls: 'btn-blue-soft', onClick: () => { state = buildDemoState(); drafts.stocktakeDraft = {}; ui.selectedId = (state.items[0] && state.items[0].id) || null; saveState(); saveDrafts(); renderAll(); showToast('已加载 4 周测试样品'); } },
+          { label: '载入 12-09 真实单', cls: 'btn-white', onClick: () => { state = buildRealState(); drafts.stocktakeDraft = {}; ui.selectedId = (state.items[0] && state.items[0].id) || null; saveState(); saveDrafts(); renderAll(); showToast('已载入 12-09 送货单'); } },
+          { label: '彻底清空重录(0数据)', cls: 'btn-red-soft', onClick: () => { state = buildEmptyState(); drafts.stocktakeDraft = {}; drafts.deliveryDraft.lines = []; ui.selectedId = null; saveState(); saveDrafts(); renderAll(); showToast('已彻底清空，可导入首份盘库清单'); } }
         ]);
       }
 
@@ -2984,6 +3254,8 @@
         document.getElementById('fName').value = it ? it.name : '';
         document.getElementById('fCat').value = it ? it.category : 'bulk';
         document.getElementById('fUnit').value = it ? it.bulkUnit : '';
+        document.getElementById('fInitQtyWrap').style.display = it ? 'none' : 'block';
+        document.getElementById('fInitQty').value = '';
         document.getElementById('fMin').value = it ? it.minThreshold : 1;
         document.getElementById('fPrice').value = it && it.lastPrice != null ? it.lastPrice : '';
         document.getElementById('fPack').value = it && it.packSize ? it.packSize : '';
@@ -3035,7 +3307,7 @@
       }
 
       /* ========================================================================
-         12. 页面切换、全量渲染与微信简报复制
+         12. 页面切换、全量渲染与极简报表导出（高清 PNG 长图 + 打印/存 PDF）
          ======================================================================== */
       function switchTab(tab) {
         ui.activeTab = tab;
@@ -3055,35 +3327,273 @@
         renderCatalog();
       }
 
-      function copyWechatReport() {
+      // 构建精简盘点单行数据（高度压缩、一目了然）
+      function buildReportData(scope) {
         const allA = state.items.map(analyzeItem);
+        const hasTwoWeeks = allA.length > 0 && allA[0].hasTwoWeeks;
         const alertsActive = allA.length > 0 && allA[0].alertsActive;
-        const lines = [`【铁路医院食堂 · 库房盘点简报】(${fmtDate(new Date())})`];
+        const keyList = allA.filter(a => a.item.isKey);
+        const rows = (scope === 'key' && keyList.length > 0) ? keyList : allA;
+
         if (alertsActive) {
-          const restocks = allA.filter(a => a.stockStatus === 'restock');
-          const anomalies = allA.filter(a => a.isAnomaly);
-          const oks = allA.filter(a => a.item.isKey && a.stockStatus === 'ok' && !a.isAnomaly);
-          lines.push(`🔴 建议补货 (${restocks.length}项)：${restocks.map(a => `${a.item.name}(余${fmtNum(a.currentStock)}${a.item.bulkUnit}，补${a.suggestQty})`).join('、') || '无'}`);
-          if (anomalies.length) lines.push(`🟡 用量偏高 (${anomalies.length}项)：${anomalies.map(a => `${a.item.name}(本周耗${fmtNum(a.latestUse)} vs 均${fmtNum(a.avgUse)})`).join('、')}`);
-          lines.push(`🔵 库存充足不订 (${oks.length}项重点)：${oks.slice(0, 8).map(a => a.item.name).join('、')}${oks.length > 8 ? '等' : ''}`);
+          const rank = a => (a.stockStatus === 'restock' && a.isAnomaly ? 0 : a.stockStatus === 'restock' ? 1 : a.isAnomaly ? 2 : 3);
+          rows.sort((a, b) => rank(a) - rank(b));
+        }
+
+        const counted = rows.filter(a => a.draftCheckedAt || a.lastCheckedAt).length;
+        const restockCnt = rows.filter(a => a.stockStatus === 'restock').length;
+        const anomalyCnt = rows.filter(a => a.isAnomaly).length;
+        return {
+          rows, hasTwoWeeks, alertsActive, counted, restockCnt, anomalyCnt,
+          dateStr: fmtDate(new Date()),
+          timeStr: nowTime(),
+          scopeLabel: (scope === 'key' && keyList.length > 0) ? '重点物资' : '全部物资'
+        };
+      }
+
+      // 用 2x Retina Canvas 绘制极简紧凑白底对账单长图（PNG）
+      function renderReportCanvas(scope) {
+        const data = buildReportData(scope);
+        const dpr = 2;
+        const W = 720;
+        const padX = 24;
+        const headH = 82;
+        const thH = 30;
+        const rowH = 32;
+        const footH = 38;
+        const H = headH + thH + Math.max(1, data.rows.length) * rowH + footH;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const fontSans = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+
+        // 纯白底纸
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        // 顶部紧凑标题栏
+        ctx.fillStyle = '#0F172A';
+        ctx.font = `800 20px ${fontSans}`;
+        ctx.fillText('铁路医院食堂 · 库房盘点简表', padX, 34);
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = `500 12px ${fontSans}`;
+        const summaryLine = data.alertsActive
+          ? `${data.scopeLabel} 共${data.rows.length}项 · 急补 ${data.restockCnt} 项 · 偏高 ${data.anomalyCnt} 项`
+          : `${data.scopeLabel} 共${data.rows.length}项 · 已盘 ${data.counted}/${data.rows.length} 项${data.hasTwoWeeks ? ' · 含近4周消耗参考' : ''}`;
+        ctx.fillText(summaryLine, padX, 56);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#334155';
+        ctx.font = `600 12px ${fontSans}`;
+        ctx.fillText(`${data.dateStr} ${data.timeStr}`, W - padX, 34);
+        ctx.fillStyle = '#2563EB';
+        ctx.font = `600 11.5px ${fontSans}`;
+        ctx.fillText(state.isDemo ? '测试样品预览' : '实时库房台账', W - padX, 56);
+        ctx.textAlign = 'left';
+
+        // 顶部分割粗线
+        ctx.fillStyle = '#0F172A';
+        ctx.fillRect(padX, 68, W - padX * 2, 2);
+
+        // 表头
+        const thY = headH;
+        ctx.fillStyle = '#F1F5F9';
+        ctx.fillRect(padX, thY, W - padX * 2, thH);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = `700 12px ${fontSans}`;
+        ctx.fillText('#', padX + 8, thY + 19);
+        ctx.fillText('物资名称', padX + 36, thY + 19);
+        ctx.fillText('规格', padX + 196, thY + 19);
+        ctx.textAlign = 'right';
+        ctx.fillText('当前余量', padX + 372, thY + 19);
+        ctx.fillText(data.hasTwoWeeks ? '本周耗 / 均耗' : '分类', padX + 518, thY + 19);
+        ctx.fillText(data.alertsActive ? '审单建议' : '盘点时间', W - padX - 8, thY + 19);
+        ctx.textAlign = 'left';
+
+        // 明细行（紧凑斑马纹）
+        if (!data.rows.length) {
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = `500 13px ${fontSans}`;
+          ctx.textAlign = 'center';
+          ctx.fillText('当前库房暂无物资记录', W / 2, thY + thH + 22);
+          ctx.textAlign = 'left';
         } else {
-          const keyA = allA.filter(a => a.item.isKey);
-          lines.push('当前重点物资余量：');
-          keyA.forEach(a => {
-            const stamp = a.draftCheckedAt || a.lastCheckedAt;
-            lines.push(`· ${a.item.name}：${fmtNum(a.currentStock)}${a.item.bulkUnit}${stamp ? `（${stamp}盘）` : ''}`);
+          data.rows.forEach((a, i) => {
+            const it = a.item;
+            const y = thY + thH + i * rowH;
+            if (i % 2 === 1) {
+              ctx.fillStyle = '#F8FAFC';
+              ctx.fillRect(padX, y, W - padX * 2, rowH);
+            }
+            ctx.fillStyle = '#E2E8F0';
+            ctx.fillRect(padX, y + rowH - 1, W - padX * 2, 1);
+
+            const cy = y + 20;
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = `600 11.5px ${fontSans}`;
+            ctx.fillText(String(i + 1), padX + 8, cy);
+
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `700 13px ${fontSans}`;
+            const nm = it.name.length > 9 ? it.name.slice(0, 9) + '…' : it.name;
+            ctx.fillText(nm, padX + 36, cy);
+
+            ctx.fillStyle = '#64748B';
+            ctx.font = `500 11.5px ${fontSans}`;
+            const sp = it.packSize && it.looseUnit ? `${it.packSize}${it.looseUnit}/${it.bulkUnit}` : `按${it.bulkUnit}`;
+            ctx.fillText(sp, padX + 196, cy);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `700 13px ${fontSans}`;
+            ctx.fillText(`${fmtNum(a.currentStock)} ${it.bulkUnit}`, padX + 372, cy);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = `500 12px ${fontSans}`;
+            const col4 = data.hasTwoWeeks
+              ? `${fmtNum(a.latestUse)} / 均${fmtNum(a.avgUse)}`
+              : (it.category === 'high_value' ? '干货香料' : '粮油调味');
+            ctx.fillText(col4, padX + 518, cy);
+
+            if (data.alertsActive) {
+              if (a.stockStatus === 'restock') {
+                ctx.fillStyle = '#DC2626';
+                ctx.font = `700 12px ${fontSans}`;
+                ctx.fillText(`急补 ${a.suggestQty}${it.bulkUnit}`, W - padX - 8, cy);
+              } else if (a.isAnomaly) {
+                ctx.fillStyle = '#D97706';
+                ctx.font = `700 12px ${fontSans}`;
+                ctx.fillText(`偏高 +${a.anomalyPct}%`, W - padX - 8, cy);
+              } else {
+                ctx.fillStyle = '#2563EB';
+                ctx.font = `600 12px ${fontSans}`;
+                ctx.fillText('充足不订', W - padX - 8, cy);
+              }
+            } else {
+              const stamp = a.draftCheckedAt || a.lastCheckedAt;
+              ctx.fillStyle = stamp ? '#2563EB' : '#94A3B8';
+              ctx.font = `${stamp ? '600' : '500'} 11.5px ${fontSans}`;
+              ctx.fillText(stamp ? `已盘 ${stamp}` : '待盘点', W - padX - 8, cy);
+            }
+            ctx.textAlign = 'left';
           });
         }
-        const text = lines.join('\n');
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); showToast('简报已复制，可直接粘贴到微信'); }
-        catch (e) { showToast('复制失败，请手动截图'); }
-        ta.remove();
+
+        // 页脚
+        const fY = H - 14;
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = `500 11px ${fontSans}`;
+        ctx.fillText('公式：本周消耗 = 期初实盘 + 期间进货 − 本次实盘', padX, fY);
+        ctx.textAlign = 'right';
+        ctx.fillText('食堂物资管家 · 自动生成', W - padX, fY);
+        ctx.textAlign = 'left';
+
+        ui.reportCanvas = canvas;
+        return canvas;
+      }
+
+      function refreshExportPreview() {
+        document.querySelectorAll('#reportScopeStrip .fpill').forEach(b => b.classList.toggle('active', b.dataset.rscope === ui.reportScope));
+        const canvas = renderReportCanvas(ui.reportScope);
+        document.getElementById('reportPreviewImg').src = canvas.toDataURL('image/png');
+      }
+
+      function openExportReportModal() {
+        const hasKey = state.items.some(i => i.isKey);
+        ui.reportScope = hasKey ? 'key' : 'all';
+        refreshExportPreview();
+        document.getElementById('exportReportModal').classList.add('open');
+      }
+
+      async function exportReportPng() {
+        const canvas = ui.reportCanvas || renderReportCanvas(ui.reportScope);
+        const filename = `铁路医院食堂盘点简表_${fmtDate(new Date())}.png`;
+        canvas.toBlob(async blob => {
+          if (!blob) { showToast('生成图片失败，请长按上方预览图保存'); return; }
+          let shared = false;
+          if (navigator.share && typeof File === 'function') {
+            try {
+              const file = new File([blob], filename, { type: 'image/png' });
+              if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                await navigator.share({ title: '铁路医院食堂盘点简表', files: [file] });
+                shared = true;
+              }
+            } catch (err) { if (err && err.name === 'AbortError') return; }
+          }
+          if (!shared) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }
+          showToast('精简报表图片已导出');
+        }, 'image/png');
+      }
+
+      function exportReportPdf() {
+        const data = buildReportData(ui.reportScope);
+        const rowsHtml = data.rows.map((a, i) => {
+          const it = a.item;
+          const sp = it.packSize && it.looseUnit ? `${it.packSize}${it.looseUnit}/${it.bulkUnit}` : `按${it.bulkUnit}`;
+          const col4 = data.hasTwoWeeks
+            ? `${fmtNum(a.latestUse)} / 均${fmtNum(a.avgUse)}`
+            : (it.category === 'high_value' ? '干货香料' : '粮油调味');
+          let col5 = '';
+          if (data.alertsActive) {
+            if (a.stockStatus === 'restock') col5 = `<strong style="color:#DC2626;">急补 ${a.suggestQty}${esc(it.bulkUnit)}</strong>`;
+            else if (a.isAnomaly) col5 = `<strong style="color:#D97706;">偏高 +${a.anomalyPct}%</strong>`;
+            else col5 = `<span style="color:#2563EB;">充足不订</span>`;
+          } else {
+            const stamp = a.draftCheckedAt || a.lastCheckedAt;
+            col5 = stamp ? `<span style="color:#2563EB;">已盘 ${esc(stamp)}</span>` : '<span style="color:#94A3B8;">待盘点</span>';
+          }
+          return `<tr>
+            <td>${i + 1}</td>
+            <td><strong>${esc(it.name)}</strong></td>
+            <td>${esc(sp)}</td>
+            <td class="ps-num"><strong>${fmtNum(a.currentStock)} ${esc(it.bulkUnit)}</strong></td>
+            <td class="ps-num">${esc(col4)}</td>
+            <td class="ps-num">${col5}</td>
+          </tr>`;
+        }).join('');
+
+        document.getElementById('printSheet').innerHTML = `
+          <div class="ps-header">
+            <div>
+              <div class="ps-title">铁路医院食堂 · 库房盘点简表</div>
+              <div style="font-size:10.5px;color:#64748B;margin-top:2px;">${esc(data.scopeLabel)} 共 ${data.rows.length} 项 · 已盘 ${data.counted}/${data.rows.length} 项${data.alertsActive ? ` · 急补 ${data.restockCnt} · 偏高 ${data.anomalyCnt}` : ''}</div>
+            </div>
+            <div class="ps-meta">日期：${esc(data.dateStr)} ${esc(data.timeStr)}</div>
+          </div>
+          <table class="ps-table">
+            <thead>
+              <tr>
+                <th style="width:28px;">#</th>
+                <th>物资名称</th>
+                <th>规格</th>
+                <th class="ps-num">当前余量</th>
+                <th class="ps-num">${data.hasTwoWeeks ? '本周耗 / 均耗' : '分类'}</th>
+                <th class="ps-num">${data.alertsActive ? '审单建议' : '盘点时间'}</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml || '<tr><td colspan="6" style="text-align:center;color:#94A3B8;padding:16px;">暂无物资记录</td></tr>'}</tbody>
+          </table>
+          <div class="ps-foot">
+            <span>公式：本周消耗 = 期初实盘 + 期间进货 − 本次实盘</span>
+            <span>食堂物资管家 · 自动生成</span>
+          </div>`;
+
+        document.getElementById('exportReportModal').classList.remove('open');
+        setTimeout(() => {
+          try { window.print(); }
+          catch (e) { showToast('当前环境不支持打印，请使用「保存图片 (PNG)」'); }
+        }, 120);
       }
 
       /* ========================================================================
@@ -3146,7 +3656,13 @@
       // 看板交互
       document.getElementById('modeBadgeBtn').addEventListener('click', openModeModal);
       document.getElementById('openModeModalBtn').addEventListener('click', openModeModal);
-      document.getElementById('copyWechatBtn').addEventListener('click', copyWechatReport);
+      document.getElementById('openExportReportBtn').addEventListener('click', openExportReportModal);
+      document.getElementById('reportScopeStrip').addEventListener('click', e => {
+        const b = e.target.closest('[data-rscope]');
+        if (b) { ui.reportScope = b.dataset.rscope; refreshExportPreview(); }
+      });
+      document.getElementById('exportPngBtn').addEventListener('click', exportReportPng);
+      document.getElementById('exportPdfBtn').addEventListener('click', exportReportPdf);
       document.getElementById('toggleAlertsBtn').addEventListener('click', () => {
         state.alertsEnabled = !state.alertsEnabled;
         saveState();
@@ -3237,7 +3753,7 @@
       document.getElementById('wbBackdrop').addEventListener('click', closeMobileWb);
 
       document.getElementById('wbContent').addEventListener('click', e => {
-        const it = getItem(ui.selectedId); if (!it) return;
+        const it = getActiveWbItem(); if (!it) return;
         const d = getDraft(it);
 
         const step = e.target.closest('[data-wb-step]');
@@ -3284,7 +3800,7 @@
       });
 
       document.getElementById('wbContent').addEventListener('input', e => {
-        const it = getItem(ui.selectedId); if (!it) return;
+        const it = getActiveWbItem(); if (!it) return;
         const d = getDraft(it);
         if (e.target.id === 'wbSlider') {
           const pct = Number(e.target.value);
@@ -3503,6 +4019,11 @@
         const name = document.getElementById('fName').value.trim();
         const unit = document.getElementById('fUnit').value.trim();
         if (!name || !unit) return;
+        if (/^\d+(\.\d+)?$/.test(unit)) {
+          showToast('「单位」请填写汉字（如：件、桶、瓶），数量填在右侧「初始余量」');
+          document.getElementById('fUnit').focus();
+          return;
+        }
         const payload = {
           name,
           category: document.getElementById('fCat').value,
@@ -3520,7 +4041,17 @@
           if (idx >= 0) state.items[idx] = { ...state.items[idx], ...payload };
           showToast(`已更新：${name}`);
         } else {
-          state.items.unshift({ id: 'it_' + Date.now(), ...payload });
+          const newId = 'it_' + Date.now();
+          state.items.unshift({ id: newId, ...payload });
+          ui.selectedId = newId;
+          const initQtyRaw = document.getElementById('fInitQty').value;
+          if (initQtyRaw !== '') {
+            const q = Math.max(0, Number(initQtyRaw) || 0);
+            const whole = Math.floor(q);
+            const pct = payload.wholeOnly ? 0 : Math.min(100, Math.round((q - whole) * 4) * 25);
+            drafts.stocktakeDraft[newId] = { whole, loosePct: pct, looseMode: 'slider', looseExact: payload.packSize ? Math.round((pct / 100) * payload.packSize) : null, touched: true, checkedAt: nowStamp() };
+            saveDrafts();
+          }
           showToast(`已新增：${name}`);
         }
         saveState();
@@ -3582,6 +4113,10 @@
 
             // 模式 A：首次盘库 / 批量盘点快照增量导入（同名更新、新名新建、绝不丢旧图）
             if (p.type === 'stocktake_patch' && p.stocktake) {
+              if (state.isDemo) {
+                state = buildEmptyState();
+                drafts.stocktakeDraft = {};
+              }
               let added = 0; const idMap = Object.create(null);
               (p.items || []).forEach(n => {
                 const ex = state.items.find(x => x.id === n.id || x.name === n.name);
@@ -3615,6 +4150,10 @@
 
             // 模式 B：每周送货单增量导入（同名累加、新名新建）
             if (p.type === 'delivery_patch' && p.delivery) {
+              if (state.isDemo) {
+                state = buildEmptyState();
+                drafts.stocktakeDraft = {};
+              }
               let added = 0; const idMap = Object.create(null);
               (p.items || []).forEach(n => {
                 const ex = state.items.find(x => x.id === n.id || x.name === n.name);
