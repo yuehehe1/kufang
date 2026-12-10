@@ -1778,7 +1778,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.7 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.8 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -1863,7 +1863,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.7 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.8 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -1934,7 +1934,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.7 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.8 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -1959,7 +1959,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.7 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.8 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -2361,8 +2361,8 @@
          1. 存储常量与 IndexedDB 图库（支持产品实拍图 + 送货单留底图）
          ======================================================================== */
       // 升级至 v7 存储键，自动加载 4 周测试样品方便全面体验（回头一键即可清空重录）
-      const STORAGE_KEY = 'canteen_butler_v7_state';
-      const DRAFT_KEY = 'canteen_butler_v7_draft';
+      const STORAGE_KEY = 'canteen_butler_v8_real_state';
+      const DRAFT_KEY = 'canteen_butler_v8_real_draft';
       const IDB_NAME = 'canteen_butler_media_v5';
       const STORE_ITEM = 'item_photos';
       const STORE_DEL = 'delivery_photos';
@@ -2467,45 +2467,116 @@
          2. 38 种测试样品物资 + 按品名智能匹配的棚拍风 SVG 包装插画
          ======================================================================== */
       const PRESET_ITEMS = [
-        { id: 'oil', name: '大桶食用油', category: 'bulk', bulkUnit: '桶', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 185, isKey: true, wholeOnly: false },
-        { id: 'rice_flour', name: '大米/面粉', category: 'bulk', bulkUnit: '袋', looseUnit: '', packSize: null, barcode: '', minThreshold: 2, lastPrice: 115, isKey: true, wholeOnly: true },
-        { id: 'hongjiujiu', name: '红九九', category: 'high_value', bulkUnit: '件', looseUnit: '袋', packSize: 40, barcode: '', minThreshold: 0.3, lastPrice: 440, isKey: true, wholeOnly: false },
-        { id: 'chicken_powder', name: '港顺鸡粉', category: 'high_value', bulkUnit: '件', looseUnit: '罐', packSize: 12, barcode: '', minThreshold: 0.4, lastPrice: 225, isKey: true, wholeOnly: false },
-        { id: 'gangshun_soy', name: '港顺蒸鱼豉油', category: 'bulk', bulkUnit: '件', looseUnit: '瓶', packSize: 12, barcode: '', minThreshold: 0.4, lastPrice: 145, isKey: true, wholeOnly: false },
-        { id: 'donggu', name: '东古一品鲜', category: 'bulk', bulkUnit: '件', looseUnit: '瓶', packSize: 12, barcode: '', minThreshold: 0.8, lastPrice: 113, isKey: true, wholeOnly: false },
-        { id: 'tomato', name: '凤球唛番茄酱', category: 'bulk', bulkUnit: '件', looseUnit: '桶', packSize: 6, barcode: '', minThreshold: 0.5, lastPrice: 120, isKey: true, wholeOnly: false },
-        { id: 'laoganma', name: '老干妈', category: 'high_value', bulkUnit: '瓶', looseUnit: '', packSize: null, barcode: '', minThreshold: 3, lastPrice: 9, isKey: true, wholeOnly: true },
-        { id: 'shisanxiang', name: '十三香', category: 'high_value', bulkUnit: '板', looseUnit: '盒', packSize: 10, barcode: '', minThreshold: 0.5, lastPrice: 27, isKey: true, wholeOnly: false },
-        { id: 'gouqi', name: '枸杞', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 28, isKey: true, wholeOnly: false },
-        { id: 'xiapi', name: '虾皮', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 12, isKey: true, wholeOnly: false },
-        { id: 'chili', name: '辣椒段', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 3, lastPrice: 10, isKey: true, wholeOnly: false },
-        { id: 'daliaomian', name: '大料面', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 25, isKey: true, wholeOnly: false },
-        { id: 'gan_jinzhen', name: '干金针', category: 'high_value', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.8, lastPrice: 33, isKey: true, wholeOnly: false },
-        { id: 'laochou', name: '伊利家老抽', category: 'bulk', bulkUnit: '件', looseUnit: '瓶', packSize: 12, barcode: '', minThreshold: 0.4, lastPrice: 50, isKey: true, wholeOnly: false },
-        { id: 'bufeng_weijing', name: '埠丰味精', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 100, isKey: true, wholeOnly: false },
-        { id: 'nanjiang_yumi', name: '南疆红玉米羹', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 35, isKey: false, wholeOnly: false },
-        { id: 'sanwenzhi', name: '三文治', category: 'high_value', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 85, isKey: false, wholeOnly: false },
-        { id: 'xinlong_sunsi', name: '鑫龙芝麻笋丝', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.8, lastPrice: 17, isKey: false, wholeOnly: false },
-        { id: 'lianhua_haoyou', name: '莲花蚝油', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 50, isKey: false, wholeOnly: false },
-        { id: 'jielansi', name: '芥兰丝', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 30, isKey: false, wholeOnly: false },
-        { id: 'guoba', name: '锅巴', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 48, isKey: false, wholeOnly: false },
-        { id: 'xianglacui', name: '香辣脆', category: 'high_value', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 110, isKey: false, wholeOnly: false },
-        { id: 'xiangsi_dousha', name: '相思豆沙', category: 'high_value', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 55, isKey: false, wholeOnly: false },
-        { id: 'kaoya_tianmian', name: '烤鸭甜面酱', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 50, isKey: false, wholeOnly: false },
-        { id: 'jinmeilai_huajiao', name: '晋美来花椒油', category: 'high_value', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 55, isKey: false, wholeOnly: false },
-        { id: 'haitian_haixian', name: '海天海鲜酱', category: 'bulk', bulkUnit: '件', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.4, lastPrice: 75, isKey: false, wholeOnly: false },
-        { id: 'hongpailou', name: '红牌楼川菜馆', category: 'bulk', bulkUnit: '桶', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.8, lastPrice: 24, isKey: false, wholeOnly: false },
-        { id: 'fuzhu', name: '腐竹', category: 'bulk', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 22, isKey: false, wholeOnly: false },
-        { id: 'xianglaying_douban', name: '香辣赢豆瓣酱', category: 'bulk', bulkUnit: '桶', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 33, isKey: false, wholeOnly: false },
-        { id: 'jinmailai_mifen', name: '金迈来米粉', category: 'bulk', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 33, isKey: false, wholeOnly: false },
-        { id: 'fqm_hujiao', name: '凤球唛胡椒粉', category: 'high_value', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 12, isKey: false, wholeOnly: false },
-        { id: 'baidakuan_fentiao', name: '白大宽粉条', category: 'bulk', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.5, lastPrice: 23, isKey: false, wholeOnly: false },
-        { id: 'dingfeng_nanru', name: '鼎丰南乳汁', category: 'bulk', bulkUnit: '瓶', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 8, isKey: false, wholeOnly: true },
-        { id: 'malaxian', name: '麻辣鲜', category: 'bulk', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 4, lastPrice: 4, isKey: false, wholeOnly: false },
-        { id: 'hongtang', name: '红糖', category: 'bulk', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 4, isKey: false, wholeOnly: false },
-        { id: 'longkou_fensi', name: '大包龙口粉丝', category: 'bulk', bulkUnit: '包', looseUnit: '', packSize: null, barcode: '', minThreshold: 1.5, lastPrice: 14, isKey: false, wholeOnly: false },
-        { id: 'shihuacai', name: '石花菜', category: 'bulk', bulkUnit: '斤', looseUnit: '', packSize: null, barcode: '', minThreshold: 0.8, lastPrice: 8, isKey: false, wholeOnly: false }
+        {"id": "fqm_tomato", "name": "凤球唛番茄酱", "category": "bulk", "bulkUnit": "箱", "looseUnit": "桶", "packSize": 6, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": true, "wholeOnly": false},
+        {"id": "gs_chicken", "name": "港顺鸡粉", "category": "high_value", "bulkUnit": "桶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": true, "wholeOnly": true},
+        {"id": "gs_soy", "name": "港顺蒸鱼豉油", "category": "bulk", "bulkUnit": "桶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": true, "wholeOnly": true},
+        {"id": "ylj_laochou", "name": "伊例家红烧酱卤(老抽)", "category": "bulk", "bulkUnit": "箱", "looseUnit": "桶", "packSize": 6, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": true, "wholeOnly": false},
+        {"id": "dg_ypx", "name": "东古一品鲜", "category": "bulk", "bulkUnit": "箱", "looseUnit": "桶", "packSize": 2, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": true, "wholeOnly": false},
+        {"id": "jb_shengchou", "name": "金标生抽", "category": "bulk", "bulkUnit": "桶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": true, "wholeOnly": true},
+        {"id": "huma_oil", "name": "胡麻油", "category": "bulk", "bulkUnit": "桶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": true, "wholeOnly": true},
+        {"id": "fqm_haoyou", "name": "凤球唛蚝油(6kg)", "category": "bulk", "bulkUnit": "桶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": true, "wholeOnly": true},
+        {"id": "nanruzhi", "name": "南乳汁", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "laomijiu", "name": "老米酒", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "chuancaiguan", "name": "川菜馆", "category": "bulk", "bulkUnit": "个", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "shisanxiang", "name": "十三香", "category": "high_value", "bulkUnit": "板", "looseUnit": "盒", "packSize": 10, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": true, "wholeOnly": false},
+        {"id": "nj_yumigeng", "name": "南疆玉米羹", "category": "bulk", "bulkUnit": "罐", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "shajiguo", "name": "沙棘果罐头", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "nj_yumili", "name": "南疆红玉米粒", "category": "bulk", "bulkUnit": "罐", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "rh_jiemo", "name": "润和芥末油", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "jxw_ganguo", "name": "家湘味干锅调味油", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "jml_huajiao", "name": "晋麦来花椒油", "category": "high_value", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": true, "wholeOnly": true},
+        {"id": "laoganma", "name": "老干妈", "category": "high_value", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": true, "wholeOnly": true},
+        {"id": "ht_haixian", "name": "海天海鲜酱", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "ht_huangdou", "name": "海天黄豆酱", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "ml_xiangla", "name": "美乐香辣酱", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "nj_lajiao", "name": "南疆红辣椒酱", "category": "bulk", "bulkUnit": "罐", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "ht_paigu", "name": "海天排骨酱", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "ht_zhuhou", "name": "海天柱侯酱", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "yss_jishifen", "name": "粤双狮吉士粉", "category": "high_value", "bulkUnit": "罐", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "lm_micu", "name": "龙门米醋", "category": "bulk", "bulkUnit": "罐", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "ht_suanrong", "name": "海天蒜蓉辣椒酱", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "sx_paodafen", "name": "双喜牌泡打粉", "category": "high_value", "bulkUnit": "罐", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "gs_jizhi", "name": "港松鸡汁", "category": "high_value", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "weijiaoyan", "name": "味椒盐", "category": "high_value", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "zhimasunsi", "name": "芝麻笋丝", "category": "bulk", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": false, "wholeOnly": false},
+        {"id": "ribenxuecai", "name": "日本雪菜", "category": "bulk", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": false, "wholeOnly": false},
+        {"id": "anqi_jiaomu", "name": "安琪干酵母", "category": "high_value", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": false, "wholeOnly": false},
+        {"id": "youtiao_psj", "name": "油条膨松剂", "category": "high_value", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": false, "wholeOnly": false},
+        {"id": "dousha", "name": "豆沙馅", "category": "high_value", "bulkUnit": "箱", "looseUnit": "袋", "packSize": 20, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": true, "wholeOnly": false},
+        {"id": "suanla_luobo", "name": "酸辣萝卜条", "category": "bulk", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": false, "wholeOnly": false},
+        {"id": "guoba", "name": "锅巴", "category": "bulk", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": false, "wholeOnly": false},
+        {"id": "xianglasu", "name": "香辣酥", "category": "high_value", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": true, "wholeOnly": false},
+        {"id": "jiesi", "name": "芥丝", "category": "bulk", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": false, "wholeOnly": false},
+        {"id": "suandoujiao", "name": "酸豆角", "category": "bulk", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": false, "wholeOnly": false},
+        {"id": "tianmianjiang", "name": "甜面酱", "category": "bulk", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": false, "wholeOnly": false},
+        {"id": "ganhuangjiang", "name": "干黄酱", "category": "bulk", "bulkUnit": "箱", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": false, "wholeOnly": false},
+        {"id": "zicai", "name": "紫菜", "category": "high_value", "bulkUnit": "包", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "longkou_fensi", "name": "龙口粉丝", "category": "high_value", "bulkUnit": "包", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "yiner", "name": "银耳", "category": "high_value", "bulkUnit": "包", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "fuzhu", "name": "腐竹", "category": "high_value", "bulkUnit": "包", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "lajiaoduan", "name": "辣椒段", "category": "high_value", "bulkUnit": "包", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": true, "wholeOnly": true},
+        {"id": "weijing", "name": "味精", "category": "bulk", "bulkUnit": "袋", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 1, "lastPrice": null, "isKey": true, "wholeOnly": false},
+        {"id": "maiyatang", "name": "麦芽糖", "category": "bulk", "bulkUnit": "瓶", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "hongjiujiu", "name": "红九九", "category": "high_value", "bulkUnit": "箱", "looseUnit": "袋", "packSize": 40, "barcode": "", "minThreshold": 0.5, "lastPrice": null, "isKey": true, "wholeOnly": false},
+        {"id": "malaxian", "name": "麻辣鲜", "category": "high_value", "bulkUnit": "包", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 3, "lastPrice": null, "isKey": false, "wholeOnly": true},
+        {"id": "hujiaofen", "name": "胡椒粉", "category": "high_value", "bulkUnit": "包", "looseUnit": "", "packSize": null, "barcode": "", "minThreshold": 2, "lastPrice": null, "isKey": true, "wholeOnly": true}
       ];
+
+      const INITIAL_REAL_COUNTS_53 = {
+          "fqm_tomato": {"whole": 1, "loosePct": 83, "looseMode": "exact", "looseExact": 5, "totalBulk": 1.83, "checkedAt": "12/09 实盘"},
+          "gs_chicken": {"whole": 10, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 10, "checkedAt": "12/09 实盘"},
+          "gs_soy": {"whole": 10, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 10, "checkedAt": "12/09 实盘"},
+          "ylj_laochou": {"whole": 2, "loosePct": 17, "looseMode": "exact", "looseExact": 1, "totalBulk": 2.17, "checkedAt": "12/09 实盘"},
+          "dg_ypx": {"whole": 3, "loosePct": 50, "looseMode": "exact", "looseExact": 1, "totalBulk": 3.5, "checkedAt": "12/09 实盘"},
+          "jb_shengchou": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "huma_oil": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "fqm_haoyou": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "nanruzhi": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/09 实盘"},
+          "laomijiu": {"whole": 7, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 7, "checkedAt": "12/09 实盘"},
+          "chuancaiguan": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/09 实盘"},
+          "shisanxiang": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "nj_yumigeng": {"whole": 16, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 16, "checkedAt": "12/09 实盘"},
+          "shajiguo": {"whole": 19, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 19, "checkedAt": "12/09 实盘"},
+          "nj_yumili": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/09 实盘"},
+          "rh_jiemo": {"whole": 15, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 15, "checkedAt": "12/09 实盘"},
+          "jxw_ganguo": {"whole": 10, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 10, "checkedAt": "12/09 实盘"},
+          "jml_huajiao": {"whole": 17, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 17, "checkedAt": "12/09 实盘"},
+          "laoganma": {"whole": 17, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 17, "checkedAt": "12/09 实盘"},
+          "ht_haixian": {"whole": 18, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 18, "checkedAt": "12/09 实盘"},
+          "ht_huangdou": {"whole": 4, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 4, "checkedAt": "12/09 实盘"},
+          "ml_xiangla": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/09 实盘"},
+          "nj_lajiao": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/09 实盘"},
+          "ht_paigu": {"whole": 14, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 14, "checkedAt": "12/09 实盘"},
+          "ht_zhuhou": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/09 实盘"},
+          "yss_jishifen": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "lm_micu": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "ht_suanrong": {"whole": 19, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 19, "checkedAt": "12/09 实盘"},
+          "sx_paodafen": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "gs_jizhi": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/09 实盘"},
+          "weijiaoyan": {"whole": 11, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 11, "checkedAt": "12/09 实盘"},
+          "zhimasunsi": {"whole": 4, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 4, "checkedAt": "12/09 实盘"},
+          "ribenxuecai": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
+          "anqi_jiaomu": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
+          "youtiao_psj": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
+          "dousha": {"whole": 1, "loosePct": 50, "looseMode": "exact", "looseExact": 10, "totalBulk": 1.5, "checkedAt": "12/09 实盘"},
+          "suanla_luobo": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
+          "guoba": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "xianglasu": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "jiesi": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "suandoujiao": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
+          "tianmianjiang": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
+          "ganhuangjiang": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
+          "zicai": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/09 实盘"},
+          "longkou_fensi": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/09 实盘"},
+          "yiner": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/09 实盘"},
+          "fuzhu": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/09 实盘"},
+          "lajiaoduan": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/09 实盘"},
+          "weijing": {"whole": 1, "loosePct": 50, "looseMode": "slider", "looseExact": null, "totalBulk": 1.5, "checkedAt": "12/09 实盘"},
+          "maiyatang": {"whole": 26, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 26, "checkedAt": "12/09 实盘"},
+          "hongjiujiu": {"whole": 1, "loosePct": 18, "looseMode": "exact", "looseExact": 7, "totalBulk": 1.18, "checkedAt": "12/09 实盘"},
+          "malaxian": {"whole": 15, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 15, "checkedAt": "12/09 实盘"},
+          "hujiaofen": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/09 实盘"}
+      };
 
       const REAL_DELIVERY_1209 = {
         id: 'del_0013079',
@@ -2617,10 +2688,17 @@
       }
 
       function buildRealState() {
+        const ts = new Date('2026-12-09T21:40:00').getTime();
         return {
           items: PRESET_ITEMS.map(x => ({ ...x })),
-          stocktakes: [],
-          deliveries: [JSON.parse(JSON.stringify(REAL_DELIVERY_1209))],
+          stocktakes: [{
+            id: 'st_real_init_1209',
+            date: '2026-12-09',
+            time: '21:40',
+            timestamp: ts,
+            counts: JSON.parse(JSON.stringify(INITIAL_REAL_COUNTS_53))
+          }],
+          deliveries: [],
           isDemo: false,
           alertsEnabled: false,
           lastBackupAt: null
@@ -2709,7 +2787,7 @@
       // 默认装入 4 周测试样品供全面体验，回头有真盘库数据时一键清空重录
       let state = safeGet(STORAGE_KEY);
       if (!state || !Array.isArray(state.items)) {
-        state = buildDemoState();
+        state = buildRealState();
         safeSet(STORAGE_KEY, state);
       }
 
@@ -2720,10 +2798,10 @@
 
       const ui = {
         activeTab: 'dashboard',
-        dashFilter: 'key',
+        dashFilter: 'all',
         dashShowTrace: false,
         dashOpenTraceIds: Object.create(null),
-        stFilter: 'key',
+        stFilter: 'all',
         stSearch: '',
         selectedId: (state.items[0] && state.items[0].id) || null,
         delSearch: '',
