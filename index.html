@@ -1778,7 +1778,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.9 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.10 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -1863,7 +1863,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.9 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.10 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -1934,7 +1934,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.9 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.10 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -1959,7 +1959,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.9 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.10 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -5091,6 +5091,12 @@
           renderAll();
         }
       });
+      // 注册离线缓存 Service Worker（联网打开一次后，断网/飞行模式也可秒开）
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        });
+      }
     })();
   </script>
 </body>
