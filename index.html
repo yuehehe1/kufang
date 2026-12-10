@@ -2688,17 +2688,22 @@
                 <div class="wb-item-spec">${esc(specLabel(it))}</div>
               </div>
             </div>
-            <button type="button" class="btn btn-white btn-sm" data-open-photo="${esc(it.id)}">换图</button>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn btn-white btn-sm" id="wbEditSpecBtn" style="padding:5px 10px;">设规格</button>
+              <button type="button" class="btn btn-white btn-sm" data-open-photo="${esc(it.id)}" style="padding:5px 10px;">换图</button>
+            </div>
           </div>
 
           <div>
             <div class="wb-sec-lbl">
               <span>未拆封整件</span>
-              <button type="button" id="wbToggleWholeBtn" style="border:none;background:none;color:var(--ink-muted);font-size:12px;cursor:pointer;">${it.wholeOnly ? '切换含散货' : '切换只记整数'}</button>
+              <button type="button" id="wbToggleWholeBtn" style="border:none;background:none;color:var(--blue);font-size:12px;font-weight:600;cursor:pointer;padding:0;">
+                ${it.wholeOnly ? '+ 开启散货估量' : '仅记整数'}
+              </button>
             </div>
             <div class="wb-stepper">
               <button type="button" class="wb-step-btn" data-wb-step="-1" aria-label="减1">−</button>
-              <div class="wb-step-val" id="wbWholeVal">${d.whole}<small>${esc(it.bulkUnit)}</small></div>
+              <div class="wb-step-val">${d.whole}<small>${esc(it.bulkUnit)}</small></div>
               <button type="button" class="wb-step-btn" data-wb-step="1" aria-label="加1">+</button>
             </div>
           </div>
@@ -3290,6 +3295,11 @@
           markDraftChecked(d); saveDrafts(); renderStocktake();
           return;
         }
+        if (e.target.id === 'wbEditSpecBtn') {
+          openItemModal(it.id);
+          setTimeout(() => { const p = document.getElementById('fPack'); if (p) p.focus(); }, 100);
+          return;
+        }
         if (e.target.id === 'wbToggleWholeBtn') {
           it.wholeOnly = !it.wholeOnly;
           if (it.wholeOnly) { d.loosePct = 0; d.looseExact = 0; }
@@ -3610,17 +3620,35 @@
             const p = JSON.parse(ev.target.result);
             if (!p || typeof p !== 'object') throw new Error();
             if (p.type === 'delivery_patch' && p.delivery) {
+              let clearedDemo = false;
+              if (state.isDemo) {
+                state.stocktakes = [];
+                state.deliveries = [];
+                state.isDemo = false;
+                state.alertsEnabled = false;
+                drafts.stocktakeDraft = {};
+                clearedDemo = true;
+              }
               let added = 0; const idMap = Object.create(null);
               (p.items || []).forEach(n => {
                 const ex = state.items.find(x => x.id === n.id || x.name === n.name);
                 if (ex) { idMap[n.id] = ex.id; if (n.lastPrice != null) ex.lastPrice = n.lastPrice; }
-                else { state.items.push({ isKey: false, wholeOnly: false, ...n }); idMap[n.id] = n.id; added++; }
+                else { state.items.push({ isKey: true, wholeOnly: false, minThreshold: 0.5, ...n }); idMap[n.id] = n.id; added++; }
               });
               const dup = state.deliveries.some(d => (d.batchId && d.batchId === p.delivery.batchId) || d.id === p.delivery.id);
               if (dup) { showToast('该送货单已存在，已自动跳过'); return; }
-              const clean = { ...p.delivery, lines: (p.delivery.lines || []).map(l => ({ ...l, itemId: idMap[l.itemId] || l.itemId })) };
-              state.deliveries.push(clean); state.isDemo = false; saveState(); clearUntouchedDrafts(); renderAll();
-              showToast(`已导入送货单：${clean.lines.length} 项${added ? `（新增 ${added} 品类）` : ''}`); return;
+              const dDate = p.delivery.date || fmtDate(new Date());
+              const dTime = p.delivery.time || '10:30';
+              const dTs = p.delivery.timestamp || new Date(`${dDate}T${dTime}:00`).getTime() || Date.now();
+              const clean = {
+                ...p.delivery,
+                date: dDate,
+                time: dTime,
+                timestamp: dTs,
+                lines: (p.delivery.lines || []).map(l => ({ ...l, itemId: idMap[l.itemId] || l.itemId }))
+              };
+              state.deliveries.push(clean); saveState(); saveDrafts(); clearUntouchedDrafts(); renderAll();
+              showToast(`${clearedDemo ? '已自动清空演示数据并' : '已'}入库：${clean.lines.length} 项${added ? `（新建 ${added} 品类）` : ''}`); return;
             }
             if (!Array.isArray(p.items)) throw new Error();
             const hasKeyFlag = p.items.some(x => typeof x.isKey === 'boolean');
