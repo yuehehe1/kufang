@@ -1778,7 +1778,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.8 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.9 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -1863,7 +1863,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.8 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.9 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -1934,7 +1934,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.8 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.9 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -1959,7 +1959,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.8 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="点击手动归位界面">v5.9 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -2361,8 +2361,8 @@
          1. 存储常量与 IndexedDB 图库（支持产品实拍图 + 送货单留底图）
          ======================================================================== */
       // 升级至 v7 存储键，自动加载 4 周测试样品方便全面体验（回头一键即可清空重录）
-      const STORAGE_KEY = 'canteen_butler_v8_real_state';
-      const DRAFT_KEY = 'canteen_butler_v8_real_draft';
+      const STORAGE_KEY = 'canteen_butler_v9_real_state';
+      const DRAFT_KEY = 'canteen_butler_v9_real_draft';
       const IDB_NAME = 'canteen_butler_media_v5';
       const STORE_ITEM = 'item_photos';
       const STORE_DEL = 'delivery_photos';
@@ -2523,59 +2523,59 @@
       ];
 
       const INITIAL_REAL_COUNTS_53 = {
-          "fqm_tomato": {"whole": 1, "loosePct": 83, "looseMode": "exact", "looseExact": 5, "totalBulk": 1.83, "checkedAt": "12/09 实盘"},
-          "gs_chicken": {"whole": 10, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 10, "checkedAt": "12/09 实盘"},
-          "gs_soy": {"whole": 10, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 10, "checkedAt": "12/09 实盘"},
-          "ylj_laochou": {"whole": 2, "loosePct": 17, "looseMode": "exact", "looseExact": 1, "totalBulk": 2.17, "checkedAt": "12/09 实盘"},
-          "dg_ypx": {"whole": 3, "loosePct": 50, "looseMode": "exact", "looseExact": 1, "totalBulk": 3.5, "checkedAt": "12/09 实盘"},
-          "jb_shengchou": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "huma_oil": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "fqm_haoyou": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "nanruzhi": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/09 实盘"},
-          "laomijiu": {"whole": 7, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 7, "checkedAt": "12/09 实盘"},
-          "chuancaiguan": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/09 实盘"},
-          "shisanxiang": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "nj_yumigeng": {"whole": 16, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 16, "checkedAt": "12/09 实盘"},
-          "shajiguo": {"whole": 19, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 19, "checkedAt": "12/09 实盘"},
-          "nj_yumili": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/09 实盘"},
-          "rh_jiemo": {"whole": 15, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 15, "checkedAt": "12/09 实盘"},
-          "jxw_ganguo": {"whole": 10, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 10, "checkedAt": "12/09 实盘"},
-          "jml_huajiao": {"whole": 17, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 17, "checkedAt": "12/09 实盘"},
-          "laoganma": {"whole": 17, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 17, "checkedAt": "12/09 实盘"},
-          "ht_haixian": {"whole": 18, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 18, "checkedAt": "12/09 实盘"},
-          "ht_huangdou": {"whole": 4, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 4, "checkedAt": "12/09 实盘"},
-          "ml_xiangla": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/09 实盘"},
-          "nj_lajiao": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/09 实盘"},
-          "ht_paigu": {"whole": 14, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 14, "checkedAt": "12/09 实盘"},
-          "ht_zhuhou": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/09 实盘"},
-          "yss_jishifen": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "lm_micu": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "ht_suanrong": {"whole": 19, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 19, "checkedAt": "12/09 实盘"},
-          "sx_paodafen": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "gs_jizhi": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/09 实盘"},
-          "weijiaoyan": {"whole": 11, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 11, "checkedAt": "12/09 实盘"},
-          "zhimasunsi": {"whole": 4, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 4, "checkedAt": "12/09 实盘"},
-          "ribenxuecai": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
-          "anqi_jiaomu": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
-          "youtiao_psj": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
-          "dousha": {"whole": 1, "loosePct": 50, "looseMode": "exact", "looseExact": 10, "totalBulk": 1.5, "checkedAt": "12/09 实盘"},
-          "suanla_luobo": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
-          "guoba": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "xianglasu": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "jiesi": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "suandoujiao": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
-          "tianmianjiang": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/09 实盘"},
-          "ganhuangjiang": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/09 实盘"},
-          "zicai": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/09 实盘"},
-          "longkou_fensi": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/09 实盘"},
-          "yiner": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/09 实盘"},
-          "fuzhu": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/09 实盘"},
-          "lajiaoduan": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/09 实盘"},
-          "weijing": {"whole": 1, "loosePct": 50, "looseMode": "slider", "looseExact": null, "totalBulk": 1.5, "checkedAt": "12/09 实盘"},
-          "maiyatang": {"whole": 26, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 26, "checkedAt": "12/09 实盘"},
-          "hongjiujiu": {"whole": 1, "loosePct": 18, "looseMode": "exact", "looseExact": 7, "totalBulk": 1.18, "checkedAt": "12/09 实盘"},
-          "malaxian": {"whole": 15, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 15, "checkedAt": "12/09 实盘"},
-          "hujiaofen": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/09 实盘"}
+          "fqm_tomato": {"whole": 1, "loosePct": 83, "looseMode": "exact", "looseExact": 5, "totalBulk": 1.83, "checkedAt": "12/10 13:45"},
+          "gs_chicken": {"whole": 10, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 10, "checkedAt": "12/10 13:45"},
+          "gs_soy": {"whole": 10, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 10, "checkedAt": "12/10 13:45"},
+          "ylj_laochou": {"whole": 2, "loosePct": 17, "looseMode": "exact", "looseExact": 1, "totalBulk": 2.17, "checkedAt": "12/10 13:45"},
+          "dg_ypx": {"whole": 3, "loosePct": 50, "looseMode": "exact", "looseExact": 1, "totalBulk": 3.5, "checkedAt": "12/10 13:45"},
+          "jb_shengchou": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "huma_oil": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "fqm_haoyou": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "nanruzhi": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/10 13:45"},
+          "laomijiu": {"whole": 7, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 7, "checkedAt": "12/10 13:45"},
+          "chuancaiguan": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/10 13:45"},
+          "shisanxiang": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "nj_yumigeng": {"whole": 16, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 16, "checkedAt": "12/10 13:45"},
+          "shajiguo": {"whole": 19, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 19, "checkedAt": "12/10 13:45"},
+          "nj_yumili": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/10 13:45"},
+          "rh_jiemo": {"whole": 15, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 15, "checkedAt": "12/10 13:45"},
+          "jxw_ganguo": {"whole": 10, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 10, "checkedAt": "12/10 13:45"},
+          "jml_huajiao": {"whole": 17, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 17, "checkedAt": "12/10 13:45"},
+          "laoganma": {"whole": 17, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 17, "checkedAt": "12/10 13:45"},
+          "ht_haixian": {"whole": 18, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 18, "checkedAt": "12/10 13:45"},
+          "ht_huangdou": {"whole": 4, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 4, "checkedAt": "12/10 13:45"},
+          "ml_xiangla": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/10 13:45"},
+          "nj_lajiao": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/10 13:45"},
+          "ht_paigu": {"whole": 14, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 14, "checkedAt": "12/10 13:45"},
+          "ht_zhuhou": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/10 13:45"},
+          "yss_jishifen": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "lm_micu": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "ht_suanrong": {"whole": 19, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 19, "checkedAt": "12/10 13:45"},
+          "sx_paodafen": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "gs_jizhi": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/10 13:45"},
+          "weijiaoyan": {"whole": 11, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 11, "checkedAt": "12/10 13:45"},
+          "zhimasunsi": {"whole": 4, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 4, "checkedAt": "12/10 13:45"},
+          "ribenxuecai": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/10 13:45"},
+          "anqi_jiaomu": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/10 13:45"},
+          "youtiao_psj": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/10 13:45"},
+          "dousha": {"whole": 1, "loosePct": 50, "looseMode": "exact", "looseExact": 10, "totalBulk": 1.5, "checkedAt": "12/10 13:45"},
+          "suanla_luobo": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/10 13:45"},
+          "guoba": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "xianglasu": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "jiesi": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "suandoujiao": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/10 13:45"},
+          "tianmianjiang": {"whole": 2, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 2, "checkedAt": "12/10 13:45"},
+          "ganhuangjiang": {"whole": 1, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 1, "checkedAt": "12/10 13:45"},
+          "zicai": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/10 13:45"},
+          "longkou_fensi": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/10 13:45"},
+          "yiner": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/10 13:45"},
+          "fuzhu": {"whole": 6, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 6, "checkedAt": "12/10 13:45"},
+          "lajiaoduan": {"whole": 3, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 3, "checkedAt": "12/10 13:45"},
+          "weijing": {"whole": 1, "loosePct": 50, "looseMode": "slider", "looseExact": null, "totalBulk": 1.5, "checkedAt": "12/10 13:45"},
+          "maiyatang": {"whole": 26, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 26, "checkedAt": "12/10 13:45"},
+          "hongjiujiu": {"whole": 1, "loosePct": 18, "looseMode": "exact", "looseExact": 7, "totalBulk": 1.18, "checkedAt": "12/10 13:45"},
+          "malaxian": {"whole": 15, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 15, "checkedAt": "12/10 13:45"},
+          "hujiaofen": {"whole": 5, "loosePct": 0, "looseMode": "slider", "looseExact": null, "totalBulk": 5, "checkedAt": "12/10 13:45"}
       };
 
       const REAL_DELIVERY_1209 = {
@@ -2662,6 +2662,67 @@
       function safeSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
       function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
       function fmtNum(n) { const v = round2(n); return Math.abs(v - Math.round(v)) < 0.01 ? String(Math.round(v)) : String(v); }
+      // 整散直写法：有箱/散换算显示「1箱 5桶」，半袋显示「1袋半」，彻底消除难懂的小数点
+      function fmtQtyText(totalBulk, it) {
+        const val = Math.max(0, Number(totalBulk) || 0);
+        const bu = (it && it.bulkUnit) || '件';
+        if (it && it.packSize && it.looseUnit) {
+          const totalLoose = Math.round(val * it.packSize);
+          const whole = Math.floor(totalLoose / it.packSize);
+          const rem = totalLoose % it.packSize;
+          if (whole > 0 && rem > 0) return `${whole}${bu} ${rem}${it.looseUnit}`;
+          if (whole > 0) return `${whole} ${bu}`;
+          if (rem > 0) return `${rem} ${it.looseUnit}`;
+          return `0 ${bu}`;
+        }
+        const v = round2(val);
+        const whole = Math.floor(v);
+        const frac = round2(v - whole);
+        if (frac < 0.02) return `${whole} ${bu}`;
+        if (Math.abs(frac - 0.5) < 0.03) return whole > 0 ? `${whole}${bu}半` : `半${bu}`;
+        return whole > 0 ? `${whole}${bu}+${Math.round(frac * 100)}%` : `${Math.round(frac * 100)}%${bu}`;
+      }
+      function fmtQtyHtml(totalBulk, it) {
+        const val = Math.max(0, Number(totalBulk) || 0);
+        const bu = esc((it && it.bulkUnit) || '件');
+        if (it && it.packSize && it.looseUnit) {
+          const lu = esc(it.looseUnit);
+          const totalLoose = Math.round(val * it.packSize);
+          const whole = Math.floor(totalLoose / it.packSize);
+          const rem = totalLoose % it.packSize;
+          if (whole > 0 && rem > 0) return `${whole}<small>${bu}</small> ${rem}<small>${lu}</small>`;
+          if (whole > 0) return `${whole}<small>${bu}</small>`;
+          if (rem > 0) return `${rem}<small>${lu}</small>`;
+          return `0<small>${bu}</small>`;
+        }
+        const v = round2(val);
+        const whole = Math.floor(v);
+        const frac = round2(v - whole);
+        if (frac < 0.02) return `${whole}<small>${bu}</small>`;
+        if (Math.abs(frac - 0.5) < 0.03) return whole > 0 ? `${whole}<small>${bu}半</small>` : `<small>半${bu}</small>`;
+        return whole > 0 ? `${whole}<small>${bu}+${Math.round(frac * 100)}%</small>` : `<small>${Math.round(frac * 100)}%${bu}</small>`;
+      }
+      // 同一天新增/补录物资自动并入当天盘点快照，保留每项精确到分钟的盘点时间；跨天则自动新建一期
+      function upsertStocktakeEntryForDate(itemId, entry, dateStr, timeStr) {
+        const dVal = dateStr || fmtDate(new Date());
+        const tVal = timeStr || nowTime();
+        const ts = new Date(`${dVal}T${tVal}:00`).getTime() || Date.now();
+        let existing = state.stocktakes.find(s => s.date === dVal);
+        if (existing) {
+          existing.counts = existing.counts || {};
+          existing.counts[itemId] = entry;
+          existing.time = tVal;
+          existing.timestamp = Math.max(existing.timestamp || 0, ts);
+        } else {
+          state.stocktakes.push({
+            id: 'st_' + Date.now(),
+            date: dVal,
+            time: tVal,
+            timestamp: ts,
+            counts: { [itemId]: entry }
+          });
+        }
+      }
       function fmtDate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
       function nowTime() { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
       function nowStamp() { const d = new Date(); return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${nowTime()}`; }
@@ -2688,13 +2749,13 @@
       }
 
       function buildRealState() {
-        const ts = new Date('2026-12-09T21:40:00').getTime();
+        const ts = new Date('2026-12-10T13:45:00+08:00').getTime();
         return {
           items: PRESET_ITEMS.map(x => ({ ...x })),
           stocktakes: [{
-            id: 'st_real_init_1209',
-            date: '2026-12-09',
-            time: '21:40',
+            id: 'st_real_init_1210',
+            date: '2026-12-10',
+            time: '13:45',
             timestamp: ts,
             counts: JSON.parse(JSON.stringify(INITIAL_REAL_COUNTS_53))
           }],
@@ -3174,7 +3235,7 @@
             </div>` : `<div style="font-size:11.5px;color:var(--ink-muted);white-space:nowrap;">满2周生成趋势</div>`;
 
           const usageHtml = a.hasTwoWeeks
-            ? `<div style="display:flex;flex-direction:column;gap:2px;line-height:1.35;"><span>本周耗 ${fmtNum(a.latestUse)}${esc(it.bulkUnit)}</span><span style="color:var(--ink-muted);">均耗 ${fmtNum(a.avgUse)}</span></div>`
+            ? `<div style="display:flex;flex-direction:column;gap:2px;line-height:1.35;"><span>本周耗 ${esc(fmtQtyText(a.latestUse, it))}</span><span style="color:var(--ink-muted);">均耗 ${esc(fmtQtyText(a.avgUse, it))}</span></div>`
             : `<span>${stamp ? '已有盘点底数' : '待首次盘点'}</span>`;
 
           const traceStripHtml = showTrace ? `
@@ -3200,7 +3261,7 @@
               <div class="tc-bottom">
                 <div style="min-width:0;">
                   <div class="tc-stock-line">
-                    <span class="tc-stock-num">${fmtNum(a.currentStock)} ${esc(it.bulkUnit)}</span>
+                    <span class="tc-stock-num">${esc(fmtQtyText(a.currentStock, it))}</span>
                     ${alertsActive && a.weeksLeft !== null ? `<span class="tc-weeks">可撑 ${fmtNum(a.weeksLeft)} 周</span>` : ''}
                   </div>
                   <div class="tc-usage">${usageHtml}</div>
@@ -3295,7 +3356,7 @@
         const total = calcDraftTotal(d, it);
         const barW = calcLiveBarPct(total, a);
         const qtyEl = card.querySelector('.stc-qty');
-        if (qtyEl) qtyEl.innerHTML = `${fmtNum(total)}<small>${esc(it.bulkUnit)}</small>`;
+        if (qtyEl) qtyEl.innerHTML = fmtQtyHtml(total, it);
         const looseSub = card.querySelector('.stc-loose-sub');
         if (looseSub && it.packSize && it.looseUnit) looseSub.textContent = `约 ${Math.round(total * it.packSize)}${it.looseUnit}`;
         const fill = card.querySelector('.stc-bar-fill');
@@ -3369,7 +3430,7 @@
               </div>
               <div class="stc-bottom">
                 <div class="stc-qty-row">
-                  <div class="stc-qty">${fmtNum(total)}<small>${esc(it.bulkUnit)}</small></div>
+                  <div class="stc-qty">${fmtQtyHtml(total, it)}</div>
                   ${hasPack ? `<span class="stc-loose-sub">约 ${Math.round(total * it.packSize)}${esc(it.looseUnit)}</span>` : (it.wholeOnly ? `<span class="stc-loose-sub">仅整数</span>` : '')}
                 </div>
                 <div class="stc-bar-bg"><div class="stc-bar-fill" style="width:${barW}%;"></div></div>
@@ -3410,7 +3471,7 @@
         const traceRows = a.countHistory.slice(0, 2).map(h => `
           <div class="wb-trace-row">
             <span>历史盘点 · ${esc(h.stamp)}</span>
-            <strong>${fmtNum(h.totalBulk)} ${esc(it.bulkUnit)}</strong>
+            <strong>${esc(fmtQtyText(h.totalBulk, it))}</strong>
           </div>`).join('');
 
         wrap.innerHTML = `
@@ -3475,7 +3536,7 @@
           <div class="wb-footer">
             <div class="wb-summary">
               <span>本次折合余量</span>
-              <strong id="wbSummaryTxt">${fmtNum(total)} ${esc(it.bulkUnit)}${it.packSize ? `（约 ${Math.round(total * it.packSize)} ${esc(it.looseUnit)}）` : ''}</strong>
+              <strong id="wbSummaryTxt">${esc(fmtQtyText(total, it))}${it.packSize ? `（共 ${Math.round(total * it.packSize)} ${esc(it.looseUnit)}）` : ''}</strong>
             </div>
             <div style="display:flex;gap:8px;">
               <button type="button" class="btn btn-white" id="wbPrevBtn" style="padding:0 14px;min-height:42px;" title="上一项">←</button>
@@ -4472,13 +4533,20 @@
             checkedAt: d.touched ? (d.checkedAt || `${dVal.slice(5).replace('-', '/')} ${tVal}`) : (a.lastCheckedAt || null)
           };
         });
-        state.stocktakes.push({ id: 'st_' + Date.now(), date: dVal, time: tVal, timestamp: ts, counts });
+        const sameDaySt = state.stocktakes.find(s => s.date === dVal);
+        if (sameDaySt) {
+          sameDaySt.counts = { ...(sameDaySt.counts || {}), ...counts };
+          sameDaySt.time = tVal;
+          sameDaySt.timestamp = Math.max(sameDaySt.timestamp || 0, ts);
+        } else {
+          state.stocktakes.push({ id: 'st_' + Date.now(), date: dVal, time: tVal, timestamp: ts, counts });
+        }
         drafts.stocktakeDraft = {};
         saveState(); saveDrafts();
         document.getElementById('submitStModal').classList.remove('open');
         renderAll();
         switchTab('dashboard');
-        showToast('盘点快照已保存，消耗趋势已更新');
+        showToast(sameDaySt ? `已合并更新 ${dVal} ${tVal} 盘点记录` : `已保存 ${dVal} ${tVal} 盘点快照`);
       });
 
       document.getElementById('openHistoryBtn').addEventListener('click', openHistoryModal);
@@ -4509,13 +4577,16 @@
           saveState();
         }
         const whole = Math.floor(qty);
-        const pct = Math.min(100, Math.round((qty - whole) * 4) * 25);
-        drafts.stocktakeDraft[it.id] = { whole, loosePct: pct, looseMode: 'slider', looseExact: null, touched: true, checkedAt: nowStamp() };
-        saveDrafts();
+        const pct = Math.min(100, Math.round(((qty - whole) * 100) / 5) * 5);
+        const stamp = nowStamp();
+        const entry = { whole, loosePct: pct, looseMode: 'slider', looseExact: null, totalBulk: round2(qty), checkedAt: stamp };
+        drafts.stocktakeDraft[it.id] = { ...entry, touched: true };
+        upsertStocktakeEntryForDate(it.id, entry, fmtDate(new Date()), nowTime());
+        saveState(); saveDrafts();
         ui.selectedId = it.id;
         document.getElementById('offListModal').classList.remove('open');
         renderAll();
-        showToast(`已记录单外物资：${name} ${fmtNum(qty)}${unit}`);
+        showToast(`已记录单外物资：${name} ${fmtQtyText(qty, it)}（${stamp}）`);
       });
 
       // 送货台账交互
@@ -4673,12 +4744,7 @@
             const entry = { whole, loosePct: pct, looseMode: 'slider', looseExact: payload.packSize ? Math.round((pct / 100) * payload.packSize) : null, totalBulk: round2(q), checkedAt: stamp };
             drafts.stocktakeDraft[newId] = { ...entry, touched: true };
             saveDrafts();
-            if (state.stocktakes.length > 0) {
-              const latestSt = [...state.stocktakes].sort((a, b) => b.timestamp - a.timestamp)[0];
-              latestSt.counts[newId] = entry;
-            } else {
-              state.stocktakes.push({ id: 'st_init_' + Date.now(), date: fmtDate(new Date()), time: nowTime(), timestamp: Date.now(), counts: { [newId]: entry } });
-            }
+            upsertStocktakeEntryForDate(newId, entry, fmtDate(new Date()), nowTime());
           }
           showToast(`已新增：${name}`);
         }
