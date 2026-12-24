@@ -1762,7 +1762,7 @@
       background: #FFFFFF;
     }
 
-    /* 左侧发料单（外屏底部抽屉，内屏左侧固定 316px~328px） */
+    /* 左侧发料单（外屏/窄分屏底部抽屉；内屏竖屏/分屏 258px；内屏横屏全屏 312px） */
     .iss-side {
       position: fixed;
       left: 0;
@@ -1771,7 +1771,7 @@
       max-height: 86vh;
       background: #FAFAFA;
       border-radius: 16px 16px 0 0;
-      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.14);
       z-index: 70;
       display: flex;
       flex-direction: column;
@@ -1780,11 +1780,11 @@
       overflow: hidden;
     }
     .iss-side.open { transform: translateY(0); }
-    @media (min-width: 640px) {
+    @media (min-width: 600px) {
       .iss-side {
         position: static;
         transform: none !important;
-        width: 300px;
+        width: 258px;
         flex-shrink: 0;
         max-height: none;
         height: 100%;
@@ -1794,7 +1794,7 @@
       }
     }
     @media (min-width: 820px) {
-      .iss-side { width: 320px; }
+      .iss-side { width: 312px; }
     }
     .iss-side-hd {
       flex-shrink: 0;
@@ -1802,23 +1802,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 14px 16px 12px;
-      border-bottom: 1px solid #E5E7EB;
-      background: #FAFAFA;
+      padding: 13px 16px 11px;
+      border-bottom: 1px solid #ECEEF2;
+      background: #FFFFFF;
     }
-    .iss-side-title { font-size: 15.5px; font-weight: 700; color: #111827; }
+    .iss-side-title { font-size: 15px; font-weight: 700; color: #111827; letter-spacing: -0.01em; }
     .iss-text-btn {
       appearance: none;
       border: none;
       background: transparent;
-      color: #6B7280;
-      font-size: 12.5px;
+      color: #9CA3AF;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       padding: 2px 6px;
       border-radius: 5px;
     }
-    .iss-text-btn:hover { color: #111827; background: #E5E7EB; }
+    .iss-text-btn:hover { color: #111827; background: #F3F4F6; }
 
     .iss-side-scroll {
       flex: 1;
@@ -1829,46 +1829,74 @@
       flex-direction: column;
     }
 
-    /* 班次 + 科室 + 领料人：极简直角方格选择器 */
+    /* 高级感领料头卡 + 无边框苹果哑光托盘科室选择器 + 极简排版人员栏 */
     .iss-meta-block {
-      padding: 12px 14px;
+      padding: 12px 14px 14px;
       background: #FFFFFF;
       border-bottom: 1px solid #E5E7EB;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 11px;
+    }
+    .iss-recip-hero {
+      background: #18181B;
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .iss-hero-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .iss-hero-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #A1A1AA;
+      letter-spacing: 0.06em;
+    }
+    .iss-hero-who {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
     }
     .iss-shift-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border: 1px solid #D1D5DB;
+      background: rgba(255, 255, 255, 0.09);
       border-radius: 7px;
-      overflow: hidden;
-      background: #F9FAFB;
+      padding: 2px;
+      gap: 2px;
     }
     .iss-shift-btn {
       appearance: none;
       border: none;
       background: transparent;
-      color: #4B5563;
-      font-size: 12px;
+      color: #A1A1AA;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 7px 4px;
+      padding: 5px 4px;
+      border-radius: 5px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.12s;
+      transition: all 0.14s ease;
     }
-    .iss-shift-btn + .iss-shift-btn { border-left: 1px solid #D1D5DB; }
-    .iss-shift-btn.active { background: #111827; color: #FFFFFF; font-weight: 700; }
+    .iss-shift-btn.active {
+      background: #FFFFFF;
+      color: #111827;
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
 
     .iss-field-sec {
       display: flex;
       flex-direction: column;
       gap: 6px;
-    }
-    .iss-field-sec + .iss-field-sec {
-      padding-top: 9px;
-      border-top: 1px solid #F1F5F9;
     }
     .iss-field-hd {
       display: flex;
@@ -1877,57 +1905,89 @@
       font-size: 11px;
       font-weight: 600;
       color: #9CA3AF;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
+      padding: 0 2px;
     }
-    .iss-field-val { font-size: 12.5px; font-weight: 700; color: #111827; letter-spacing: 0; }
 
-    /* 3×3 等宽齐整科室矩阵（9 项严丝合缝，零参差错落） */
+    /* 哑光一体托盘（彻底去除 9 个小方框的杂乱线条，仅选中项浮起纯白卡片） */
     .iss-dept-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5px;
+      gap: 2px;
+      background: #F4F4F5;
+      padding: 3px;
+      border-radius: 9px;
     }
-    /* 4 列等宽领料人矩阵（厨房/面房 8 项严丝合缝 2 整行，洗碗房 4 项 1 整行） */
-    .iss-staff-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 5px;
-    }
-    .iss-rect-grid { display: flex; flex-wrap: wrap; gap: 5px; }
-    .iss-rect-btn {
+    .iss-dept-grid .iss-rect-btn {
       appearance: none;
-      border: 1px solid #E5E7EB;
-      background: #FAFAFA;
-      color: #374151;
+      border: none;
+      background: transparent;
+      color: #52525B;
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 6px;
       cursor: pointer;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: all 0.12s ease;
+      transition: all 0.14s ease;
     }
-    .iss-rect-btn:hover { border-color: #9CA3AF; color: #111827; background: #FFFFFF; }
-    .iss-rect-btn.active {
+    .iss-dept-grid .iss-rect-btn:hover { color: #18181B; }
+    .iss-dept-grid .iss-rect-btn.active {
+      background: #FFFFFF;
+      color: #111827;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+    }
+
+    /* 领料人：无框极简排版网格，选中项下划线/柔灰底 + 小圆点，清爽高级 */
+    .iss-staff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .iss-staff-grid .iss-rect-btn.staff {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #71717A;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+      transition: all 0.13s ease;
+    }
+    .iss-staff-grid .iss-rect-btn.staff:hover { background: #F4F4F5; color: #18181B; }
+    .iss-staff-grid .iss-rect-btn.staff.active {
+      background: #18181B;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .iss-rect-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+    .iss-rect-grid .iss-rect-btn {
+      appearance: none;
+      border: 1px solid #E5E7EB;
+      background: #FAFAFA;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .iss-rect-grid .iss-rect-btn.active {
       background: #111827;
       border-color: #111827;
       color: #FFFFFF;
-      font-weight: 700;
-    }
-    .iss-rect-btn.staff {
-      background: #FFFFFF;
-      border-color: #E5E7EB;
-      color: #4B5563;
-      padding: 5px 2px;
-    }
-    .iss-rect-btn.staff.active {
-      background: #F3F4F6;
-      border: 1.5px solid #111827;
-      color: #111827;
-      font-weight: 700;
     }
 
     /* 发料明细清单 */
@@ -2129,19 +2189,34 @@
       -webkit-overflow-scrolling: touch;
       background: #FFFFFF;
     }
+    /* iPhone Duo 全形态自适应网格：
+       外屏/窄分屏(<600px)：单列宽敞；内屏竖屏/中分屏(600-819px)：单列绝不挤字；
+       内屏横屏全屏(>=820px)：双列大气；桌面超宽屏(>=1320px)：三列 */
     .iss-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       grid-auto-rows: max-content;
       align-content: start;
       align-items: stretch;
       border-bottom: 1px solid #E5E7EB;
     }
-    @media (max-width: 639px) {
-      .iss-grid { grid-template-columns: 1fr; }
+    @media (min-width: 820px) {
+      .iss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (min-width: 1320px) {
       .iss-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    /* 上下分屏 / 超矮视口（如上屏或横屏上下分屏 <= 520px 高）自动压缩顶栏间距 */
+    @media (max-height: 520px) {
+      .iss-topbar { padding: 8px 14px 7px; }
+      .iss-filterbar { min-height: 36px; padding: 0 14px; }
+      .iss-tab { padding: 7px 2px; font-size: 12.5px; }
+      .iss-row { padding: 9px 12px; gap: 6px; }
+      .iss-side-hd { padding: 8px 12px 7px; }
+      .iss-meta-block { padding: 8px 12px 9px; gap: 7px; }
+      .iss-recip-hero { padding: 7px 10px; gap: 5px; }
+      .iss-side-foot { padding: 7px 12px calc(7px + var(--safe-bottom)); gap: 6px; }
+      .iss-confirm-btn { min-height: 38px; }
     }
     .iss-row {
       display: flex;
@@ -2282,7 +2357,7 @@
     }
 
     .issue-basket-mobile-btn { display: inline-flex; }
-    @media (min-width: 640px) {
+    @media (min-width: 600px) {
       .issue-basket-mobile-btn { display: none !important; }
     }
 
@@ -2372,7 +2447,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.7 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.8 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -2462,21 +2537,22 @@
 
             <div class="iss-side-scroll">
               <div class="iss-meta-block">
-                <div class="iss-shift-bar" id="issueShiftSeg">
-                  <button type="button" class="iss-shift-btn" data-shift="noon">午间·今晚用</button>
-                  <button type="button" class="iss-shift-btn" data-shift="evening">晚间·明早午用</button>
+                <div class="iss-recip-hero">
+                  <div class="iss-hero-top">
+                    <span class="iss-hero-lbl">当前领料对象</span>
+                    <span class="iss-hero-who" id="issueRecipWho">厨房 · 小杨</span>
+                  </div>
+                  <div class="iss-shift-bar" id="issueShiftSeg">
+                    <button type="button" class="iss-shift-btn" data-shift="noon">午间 · 今晚用</button>
+                    <button type="button" class="iss-shift-btn" data-shift="evening">晚间 · 明早午用</button>
+                  </div>
                 </div>
                 <div class="iss-field-sec">
-                  <div class="iss-field-hd">
-                    <span>领料科室</span>
-                    <span class="iss-field-val" id="issueRecipWho">厨房 · 小杨</span>
-                  </div>
+                  <div class="iss-field-hd"><span>选择科室</span></div>
                   <div class="iss-dept-grid" id="issueDeptStrip"></div>
                 </div>
                 <div class="iss-field-sec">
-                  <div class="iss-field-hd">
-                    <span id="issueStaffLbl">领料人</span>
-                  </div>
+                  <div class="iss-field-hd"><span id="issueStaffLbl">领料人</span></div>
                   <div class="iss-staff-grid" id="issueStaffStrip"></div>
                 </div>
               </div>
@@ -2495,7 +2571,7 @@
             <header class="iss-topbar">
               <div class="iss-title-wrap">
                 <span class="iss-title">定时领料发料</span>
-                <button type="button" class="iss-ver-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.7 归位</button>
+                <button type="button" class="iss-ver-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.8 归位</button>
                 <span class="iss-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</span>
               </div>
               <div class="iss-top-actions">
@@ -2535,7 +2611,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.7 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.8 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -2606,7 +2682,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.7 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.8 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -2631,7 +2707,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.7 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.8 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -4755,7 +4831,7 @@
          11B. TAB 2：定时领料发料（v6.0 — 8 科室 27 员工 + 实时扣库存 + 台账作废退库）
          ======================================================================== */
       function openIssueMobileWb() {
-        if (window.innerWidth < 640) {
+        if (window.innerWidth < 600) {
           document.getElementById('issueWorkbench').classList.add('open');
           document.getElementById('issueWbBackdrop').classList.add('open');
         }
