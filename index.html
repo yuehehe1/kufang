@@ -1766,7 +1766,7 @@
     }
 
     /* ==========================================================================
-       v7.3 定时领料发料（TAB 2）— 对标《今日考勤》v5.0 暖宣纸编辑风
+       v7.4 定时领料发料（TAB 2）— 对标《今日考勤》v5.0 暖宣纸编辑风
        色调：暖宣纸 #F7F8FA · 纸白 #FFFFFF · 细线 #E2E6EE · 墨褐 #141923 · 焦糖铜 #1E40AF
        ========================================================================== */
     #view-issue { background: #F7F8FA; color: #141923; }
@@ -2463,7 +2463,7 @@
     }
 
     /* ==========================================================================
-       v7.3 全局统一编辑风设计系统（冷瓷白 #F7F8FA · 深墨 #141923 · 藏青蓝 #1E40AF · 零绿色）
+       v7.4 全局统一编辑风设计系统（冷瓷白 #F7F8FA · 深墨 #141923 · 藏青蓝 #1E40AF · 零绿色）
        借鉴《今日考勤》的秩序排版与呼吸感，但拥有《食堂物资管家》专属配色，全 5 页 100% 统一
        ========================================================================== */
 
@@ -2834,7 +2834,7 @@
 
 
     /* ==========================================================================
-       v7.3 全五页骨架彻底统一：完全一致的顶栏高度/位置 + 通栏细线分割 + 零割裂卡片
+       v7.4 全五页骨架彻底统一：完全一致的顶栏高度/位置 + 通栏细线分割 + 零割裂卡片
        ========================================================================== */
 
     /* 1. 五个页面顶栏 100% 对齐同一像素坐标（切 Tab 标题纹丝不动） */
@@ -3064,7 +3064,7 @@
     }
 
 
-    /* v7.3 细节清尾：彻底清零暖棕残留 + 搜索框避让右上悬浮时间胶囊 + 盘点工作台满高贴底 */
+    /* v7.4 细节清尾：彻底清零暖棕残留 + 搜索框避让右上悬浮时间胶囊 + 盘点工作台满高贴底 */
     @media (min-width: 640px) {
       .iss-filterbar {
         padding-right: 84px !important;
@@ -3082,6 +3082,90 @@
       .wb-head {
         padding: 0 0 10px 0 !important;
       }
+    }
+
+
+    /* v7.4 领料用时周期与无限制自由记账样式 */
+    .iss-last-tag {
+      font-size: 11px;
+      color: #4F5B6B;
+      line-height: 1.3;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .iss-last-tag strong {
+      color: #1E40AF;
+      font-weight: 700;
+    }
+    .iss-last-tag.none {
+      color: #9AA6B8;
+    }
+    .iss-gap-chip {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: #EEF2FA;
+      color: #1E40AF;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .iss-gap-chip.first {
+      background: #F2F4F8;
+      color: #64748B;
+      font-weight: 600;
+    }
+    .iss-cycle-card {
+      border: 1px solid #E2E6EE;
+      border-left: 3px solid #1E40AF;
+      border-radius: 5px;
+      background: #FFFFFF;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+    .iss-cycle-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #E6EAF0;
+      margin-bottom: 7px;
+    }
+    .iss-cycle-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #141923;
+    }
+    .iss-cycle-avg {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1E40AF;
+      background: #EEF2FA;
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .iss-cycle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 12px;
+      color: #252E3D;
+      border-bottom: 1px dashed #ECEFF5;
+    }
+    .iss-cycle-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .iss-cycle-time {
+      color: #4F5B6B;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
   </style>
@@ -3126,7 +3210,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.3 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.4 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -3207,7 +3291,7 @@
             <div>
               <div class="page-title">
                 <span>定时领料发料</span>
-                <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.3 归位</button>
+                <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.4 归位</button>
               </div>
               <div class="page-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</div>
             </div>
@@ -3290,7 +3374,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.3 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.4 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -3361,7 +3445,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.3 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.4 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -3386,7 +3470,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.3 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.4 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -3833,14 +3917,20 @@
       </div>
       <div class="modal-bd" style="max-height:72vh;overflow-y:auto;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <div class="filter-strip" id="issHistRangeStrip">
-            <button type="button" class="fpill active" data-hr="today">今日</button>
-            <button type="button" class="fpill" data-hr="7d">近7天</button>
-            <button type="button" class="fpill" data-hr="all">全部</button>
+          <div class="filter-strip" id="issHistModeStrip" style="gap:14px;">
+            <button type="button" class="fpill active" data-hm="log">领料流水</button>
+            <button type="button" class="fpill" data-hm="cycle">按物资看用时</button>
           </div>
-          <select id="issHistDeptSel" style="min-height:34px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:16px;color:var(--ink);">
-            <option value="all">全部科室</option>
-          </select>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="filter-strip" id="issHistRangeStrip" style="gap:12px;">
+              <button type="button" class="fpill active" data-hr="today">今日</button>
+              <button type="button" class="fpill" data-hr="7d">近7天</button>
+              <button type="button" class="fpill" data-hr="all">全部</button>
+            </div>
+            <select id="issHistDeptSel" style="min-height:32px;padding:3px 9px;border-radius:5px;border:1px solid var(--border-strong);background:var(--surface);font-size:16px;color:var(--ink);">
+              <option value="all">全部科室</option>
+            </select>
+          </div>
         </div>
         <div class="iss-hist-stats" id="issHistStats"></div>
         <div id="issHistList"></div>
@@ -4418,6 +4508,7 @@
         issueSearch: '',
         issueBasket: [],
         issHistRange: 'today',
+        issHistMode: 'log',
         issHistDept: 'all'
       };
 
@@ -5547,15 +5638,67 @@
         return round2(qty);
       }
 
-      function getMaxIssueQty(it) {
-        if (!it) return 0;
-        const a = analyzeItem(it);
-        if (a.currentStock <= 0.001) return 0;
-        if (it.packSize && it.packSize > 0 && it.looseUnit) {
-          return Math.max(0, Math.floor(a.currentStock * it.packSize + 0.001));
+      function fmtIssueGap(ms) {
+        if (ms == null || ms < 0) return '';
+        const mins = Math.floor(ms / 60000);
+        if (mins < 60) return mins <= 1 ? '刚领' : `${mins}分钟`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return `${hrs}小时`;
+        const days = Math.floor(hrs / 24);
+        const remH = hrs % 24;
+        return remH > 0 ? `${days}天${remH}小时` : `${days}天`;
+      }
+
+      function fmtShortMdHm(dateStr, timeStr, ts) {
+        if (dateStr) {
+          const md = dateStr.length >= 10 ? dateStr.slice(5) : dateStr;
+          return timeStr ? `${md} ${timeStr}` : md;
         }
-        if (a.currentStock < 1) return 1;
-        return Math.floor(a.currentStock + 0.001);
+        if (ts) {
+          const d = new Date(ts);
+          const pad = n => String(n).padStart(2, '0');
+          return `${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+        return '';
+      }
+
+      // 构建每项物资的按时间正序领料链，精准计算相邻两次领料的用时间隔
+      function buildItemIssueTimeline() {
+        const byItem = Object.create(null);
+        const gapLookup = Object.create(null); // key: `${issueId}_${itemId}` -> { gapMs, prevShort }
+        const valid = [...(state.issues || [])]
+          .filter(x => !x.voided)
+          .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+        valid.forEach(r => {
+          const ts = r.timestamp || (r.date ? new Date(`${r.date}T${r.time || '12:00'}:00`).getTime() : 0);
+          (r.lines || []).forEach(l => {
+            if (!byItem[l.itemId]) byItem[l.itemId] = [];
+            const arr = byItem[l.itemId];
+            const prev = arr.length ? arr[arr.length - 1] : null;
+            const gapMs = (prev && ts && prev.timestamp) ? Math.max(0, ts - prev.timestamp) : null;
+            const entry = {
+              issueId: r.id,
+              itemId: l.itemId,
+              itemName: l.itemName,
+              date: r.date,
+              time: r.time || '',
+              timestamp: ts,
+              shortTime: fmtShortMdHm(r.date, r.time, ts),
+              dept: r.dept,
+              staffName: r.staffName,
+              shift: r.shift,
+              qty: l.qty,
+              unit: l.unit,
+              gapMs
+            };
+            arr.push(entry);
+            gapLookup[`${r.id}_${l.itemId}`] = {
+              gapMs,
+              prevShort: prev ? prev.shortTime : ''
+            };
+          });
+        });
+        return { byItem, gapLookup };
       }
 
       function addToIssueBasket(itemId) {
@@ -5563,17 +5706,8 @@
         if (!it) return;
         const defaultMode = (it.packSize && it.looseUnit) ? 'loose' : 'bulk';
         const defaultUnit = defaultMode === 'loose' ? it.looseUnit : it.bulkUnit;
-        const maxQty = getMaxIssueQty(it);
-        if (maxQty <= 0) {
-          showToast(`「${it.name}」当前库存为 0，无法发料`);
-          return;
-        }
         const ex = ui.issueBasket.find(x => x.itemId === itemId);
         if (ex) {
-          if (ex.qty >= maxQty) {
-            showToast(`「${it.name}」当前最多可领 ${maxQty} ${defaultUnit}`);
-            return;
-          }
           ex.qty = round2(ex.qty + 1);
         } else {
           ui.issueBasket.push({ itemId, qty: 1, mode: defaultMode, unit: defaultUnit });
@@ -5655,6 +5789,8 @@
 
         const basketMap = Object.create(null);
         ui.issueBasket.forEach(b => { basketMap[b.itemId] = b; });
+        const { byItem: issueTimeline } = buildItemIssueTimeline();
+        const nowMs = Date.now();
 
         const grid = document.getElementById('issueGrid');
         if (grid) {
@@ -5673,30 +5809,34 @@
               const stockDisp = hasPack
                 ? `${Math.round(a.currentStock * it.packSize)} ${it.looseUnit}`
                 : fmtQtyText(a.currentStock, it);
-              const isLow = a.currentStock <= (Number(it.minThreshold) || 0);
               const needsPack = !hasPack && ['箱', '板', '件', '提'].includes(it.bulkUnit);
               const packBadge = hasPack
                 ? `<button type="button" class="iss-pack-btn" data-ipack="${esc(it.id)}" title="修改每箱换算">${it.packSize}${esc(it.looseUnit)}/${esc(it.bulkUnit)}</button>`
                 : (needsPack ? `<button type="button" class="iss-pack-btn need" data-ipack="${esc(it.id)}">设箱规拆散</button>` : '');
-              const maxQty = getMaxIssueQty(it);
+              const histArr = issueTimeline[it.id] || [];
+              const lastRec = histArr.length ? histArr[histArr.length - 1] : null;
+              const lastHtml = lastRec
+                ? `<div class="iss-last-tag">上次 ${esc(lastRec.shortTime)} · 已用 <strong>${esc(fmtIssueGap(Math.max(0, nowMs - lastRec.timestamp)))}</strong></div>`
+                : `<div class="iss-last-tag none">尚无领料记录</div>`;
               const actHtml = inB
                 ? `<div class="iss-inline-step" data-istep-box="1">
                      <button type="button" class="iss-step-b" data-igdec="${esc(it.id)}">−</button>
                      <span class="iss-step-v">${fmtNum(inB.qty)}${esc(inB.unit)}</span>
-                     <button type="button" class="iss-step-b" data-iginc="${esc(it.id)}"${inB.qty >= maxQty ? ' disabled' : ''}>+</button>
+                     <button type="button" class="iss-step-b" data-iginc="${esc(it.id)}">+</button>
                    </div>`
-                : (maxQty <= 0
-                    ? `<button type="button" class="iss-pick-btn" disabled>无库存</button>`
-                    : `<button type="button" class="iss-pick-btn" data-iadd-btn="${esc(it.id)}">+ 1${esc(issueUnit)}</button>`);
+                : `<button type="button" class="iss-pick-btn" data-iadd-btn="${esc(it.id)}">+ 1${esc(issueUnit)}</button>`;
               return `
                 <div class="iss-row${inB ? ' in-basket' : ''}" data-iadd="${esc(it.id)}">
                   <div class="iss-row-top">
                     <div class="iss-row-thumb"><img src="${esc(getItemImgSrc(it))}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${getDefaultProductImage(it)}';" /></div>
-                    <div class="iss-row-name">${esc(it.name)}</div>
+                    <div style="min-width:0;flex:1;">
+                      <div class="iss-row-name">${esc(it.name)}</div>
+                      ${lastHtml}
+                    </div>
                   </div>
                   <div class="iss-row-bot">
                     <div class="iss-row-meta">
-                      <span class="iss-row-stock${isLow ? ' low' : ''}">余 ${esc(stockDisp)}</span>
+                      <span class="iss-row-stock">账面余 ${esc(stockDisp)}</span>
                       ${packBadge}
                     </div>
                     <div class="iss-row-act">${actHtml}</div>
@@ -5725,22 +5865,22 @@
             bList.innerHTML = ui.issueBasket.map((line, idx) => {
               const it = getItem(line.itemId);
               if (!it) return '';
-              const a = analyzeItem(it);
-              const hasPack = !!(it.packSize && it.packSize > 0 && it.looseUnit);
-              const stockDisp = hasPack
-                ? `${Math.round(a.currentStock * it.packSize)} ${it.looseUnit}`
-                : fmtQtyText(a.currentStock, it);
+              const histArr = issueTimeline[it.id] || [];
+              const lastRec = histArr.length ? histArr[histArr.length - 1] : null;
+              const subTxt = lastRec
+                ? `上次 ${lastRec.shortTime} · 距今 ${fmtIssueGap(Math.max(0, nowMs - lastRec.timestamp))}`
+                : '首次登记领料时间';
               return `
                 <div class="iss-m-line">
                   <div class="iss-m-info">
                     <div class="iss-m-name">${esc(it.name)}</div>
-                    <div class="iss-m-sub">当前余 ${esc(stockDisp)}</div>
+                    <div class="iss-m-sub">${esc(subTxt)}</div>
                   </div>
                   <div class="iss-m-ctrl">
                     <div class="iss-inline-step">
                       <button type="button" class="iss-step-b" data-idec="${idx}">−</button>
                       <span class="iss-step-v">${fmtNum(line.qty)}${esc(line.unit)}</span>
-                      <button type="button" class="iss-step-b" data-iinc="${idx}"${line.qty >= getMaxIssueQty(it) ? ' disabled' : ''}>+</button>
+                      <button type="button" class="iss-step-b" data-iinc="${idx}">+</button>
                     </div>
                     <button type="button" class="iss-rm-x" data-irm="${idx}" title="移出">×</button>
                   </div>
@@ -5755,7 +5895,7 @@
           cBtn.disabled = ui.issueBasket.length === 0;
           cBtn.style.opacity = ui.issueBasket.length === 0 ? '0.55' : '1';
           cBtn.textContent = ui.issueBasket.length
-            ? `确认发料并扣库存（共 ${ui.issueBasket.length} 项）`
+            ? `确认发料并记录时间（共 ${ui.issueBasket.length} 项）`
             : '请在右侧点选领料物资';
         }
         updateIssueBasketBadge();
@@ -5772,17 +5912,23 @@
         }
         if (sel) sel.value = ui.issHistDept;
 
+        document.querySelectorAll('#issHistModeStrip [data-hm]').forEach(b => {
+          b.classList.toggle('active', b.dataset.hm === ui.issHistMode);
+        });
         document.querySelectorAll('#issHistRangeStrip [data-hr]').forEach(b => {
           b.classList.toggle('active', b.dataset.hr === ui.issHistRange);
         });
 
+        const { byItem, gapLookup } = buildItemIssueTimeline();
         const today = fmtDate(new Date());
         const cutoff7d = Date.now() - 7 * 86400000;
         const rows = [...(state.issues || [])]
           .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
           .filter(x => {
-            if (ui.issHistRange === 'today' && x.date !== today) return false;
-            if (ui.issHistRange === '7d' && (x.timestamp || 0) < cutoff7d) return false;
+            if (ui.issHistMode === 'log') {
+              if (ui.issHistRange === 'today' && x.date !== today) return false;
+              if (ui.issHistRange === '7d' && (x.timestamp || 0) < cutoff7d) return false;
+            }
             if (ui.issHistDept !== 'all' && x.dept !== ui.issHistDept) return false;
             return true;
           });
@@ -5800,38 +5946,89 @@
         }
 
         const listEl = document.getElementById('issHistList');
-        if (listEl) {
-          if (!rows.length) {
-            listEl.innerHTML = '<div style="text-align:center;color:var(--ink-muted);padding:28px 12px;font-size:13px;">当前筛选条件下暂无领料记录</div>';
-          } else {
-            listEl.innerHTML = rows.map(r => {
-              const shiftPill = r.shift === 'noon'
-                ? '<span class="pill-tag" style="background:var(--amber-soft);color:var(--amber-text);">午间·今晚用</span>'
-                : '<span class="pill-tag pill-blue">晚间·明早午用</span>';
-              const actionBtn = r.voided
-                ? `<button type="button" class="btn btn-white btn-sm" data-irestore="${esc(r.id)}" style="padding:3px 9px;font-size:11.5px;">恢复记录</button>`
-                : `<button type="button" class="btn btn-white btn-sm" data-ivoid="${esc(r.id)}" style="padding:3px 9px;font-size:11.5px;color:var(--red);">作废退库</button>`;
-              return `
-                <div class="iss-hist-card${r.voided ? ' voided' : ''}">
-                  <div class="iss-hist-hd">
-                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                      <span class="iss-hist-who">${esc(r.dept)} · ${esc(r.staffName)}</span>
-                      ${shiftPill}
-                      ${r.voided ? '<span class="pill-tag" style="background:#FEE2E2;color:#B91C1C;">已作废</span>' : ''}
-                    </div>
-                    <div style="display:flex;align-items:center;gap:8px;">
-                      <span style="font-size:11.5px;color:var(--ink-muted);">${esc(r.date)} ${esc(r.time || '')}</span>
-                      ${actionBtn}
-                    </div>
-                  </div>
-                  <div class="iss-hist-lines">
-                    ${(r.lines || []).map(l => `<span class="iss-hist-item">${esc(l.itemName)} × ${fmtNum(l.qty)}${esc(l.unit)}</span>`).join('')}
-                  </div>
-                  ${r.note ? `<div style="font-size:11.5px;color:var(--ink-muted);">备注：${esc(r.note)}</div>` : ''}
-                </div>
-              `;
-            }).join('');
+        if (!listEl) return;
+
+        if (ui.issHistMode === 'cycle') {
+          // 按物资看用时周期视图
+          const entries = Object.entries(byItem).map(([itemId, arr]) => {
+            const filtered = ui.issHistDept === 'all' ? arr : arr.filter(x => x.dept === ui.issHistDept);
+            return { itemId, arr: filtered };
+          }).filter(x => x.arr.length > 0);
+          entries.sort((a, b) => (b.arr[b.arr.length - 1].timestamp || 0) - (a.arr[a.arr.length - 1].timestamp || 0));
+
+          if (!entries.length) {
+            listEl.innerHTML = '<div style="text-align:center;color:var(--ink-muted);padding:28px 12px;font-size:13px;">暂无物资领料记录，发料后将自动统计每次领用时间与间隔</div>';
+            return;
           }
+          const nowMs = Date.now();
+          listEl.innerHTML = entries.map(({ itemId, arr }) => {
+            const name = (getItem(itemId) || {}).name || arr[arr.length - 1].itemName;
+            const gaps = arr.map(x => x.gapMs).filter(g => g != null && g > 0);
+            const avgText = gaps.length
+              ? `平均 ${((gaps.reduce((s, v) => s + v, 0) / gaps.length) / 86400000).toFixed(1)} 天/次`
+              : `已领 ${arr.length} 次 · 距今 ${fmtIssueGap(Math.max(0, nowMs - arr[arr.length - 1].timestamp))}`;
+            const rev = [...arr].reverse();
+            return `
+              <div class="iss-cycle-card">
+                <div class="iss-cycle-hd">
+                  <span class="iss-cycle-name">${esc(name)}</span>
+                  <span class="iss-cycle-avg">${esc(avgText)}</span>
+                </div>
+                ${rev.map(rec => {
+                  const gapTag = rec.gapMs != null
+                    ? `<span class="iss-gap-chip">距上次 ${esc(fmtIssueGap(rec.gapMs))}</span>`
+                    : `<span class="iss-gap-chip first">首次领用</span>`;
+                  return `
+                    <div class="iss-cycle-row">
+                      <span class="iss-cycle-time">${esc(rec.date)} ${esc(rec.time)} · ${esc(rec.dept)}·${esc(rec.staffName)}</span>
+                      <span><strong>${fmtNum(rec.qty)}${esc(rec.unit)}</strong>${gapTag}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }).join('');
+          return;
+        }
+
+        if (!rows.length) {
+          listEl.innerHTML = '<div style="text-align:center;color:var(--ink-muted);padding:28px 12px;font-size:13px;">当前筛选条件下暂无领料记录</div>';
+        } else {
+          listEl.innerHTML = rows.map(r => {
+            const shiftPill = r.shift === 'noon'
+              ? '<span class="pill-tag" style="background:var(--amber-soft);color:var(--amber-text);">午间·今晚用</span>'
+              : '<span class="pill-tag pill-blue">晚间·明早午用</span>';
+            const actionBtn = r.voided
+              ? `<button type="button" class="btn btn-white btn-sm" data-irestore="${esc(r.id)}" style="padding:3px 9px;font-size:11.5px;">恢复记录</button>`
+              : `<button type="button" class="btn btn-white btn-sm" data-ivoid="${esc(r.id)}" style="padding:3px 9px;font-size:11.5px;color:var(--coral-text);">作废</button>`;
+            return `
+              <div class="iss-hist-card${r.voided ? ' voided' : ''}">
+                <div class="iss-hist-hd">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="iss-hist-who">${esc(r.dept)} · ${esc(r.staffName)}</span>
+                    ${shiftPill}
+                    ${r.voided ? '<span class="pill-tag" style="background:#FEE2E2;color:#B91C1C;">已作废</span>' : ''}
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:11.5px;color:var(--ink-muted);font-variant-numeric:tabular-nums;">${esc(r.date)} ${esc(r.time || '')}</span>
+                    ${actionBtn}
+                  </div>
+                </div>
+                <div class="iss-hist-lines">
+                  ${(r.lines || []).map(l => {
+                    const g = gapLookup[`${r.id}_${l.itemId}`];
+                    const gBadge = (!r.voided && g)
+                      ? (g.gapMs != null
+                          ? `<span class="iss-gap-chip">距上次 ${esc(fmtIssueGap(g.gapMs))}</span>`
+                          : `<span class="iss-gap-chip first">首次领用</span>`)
+                      : '';
+                    return `<span class="iss-hist-item">${esc(l.itemName)} × ${fmtNum(l.qty)}${esc(l.unit)}${gBadge}</span>`;
+                  }).join('')}
+                </div>
+                ${r.note ? `<div style="font-size:11.5px;color:var(--ink-muted);">备注：${esc(r.note)}</div>` : ''}
+              </div>
+            `;
+          }).join('');
         }
       }
 
@@ -7064,12 +7261,6 @@
         if (inc) {
           const line = ui.issueBasket[Number(inc.dataset.iinc)];
           if (line) {
-            const it = getItem(line.itemId);
-            const maxQty = getMaxIssueQty(it);
-            if (line.qty >= maxQty) {
-              showToast(`「${it ? it.name : ''}」最多仅剩 ${maxQty} ${line.unit}`);
-              return;
-            }
             line.qty = round2(line.qty + 1);
             renderIssue();
           }
@@ -7157,12 +7348,18 @@
         saveState();
         closeIssueMobileWb();
         renderAll();
-        showToast(`已发料给「${ui.issueDept} · ${staff.name}」（${lines.length} 项，库存已扣减）`);
+        showToast(`已记录 ${nowTime()} 发料给「${ui.issueDept} · ${staff.name}」（共 ${lines.length} 项）`);
       });
 
       document.getElementById('openIssueHistBtn').addEventListener('click', () => {
         renderIssueHistory();
         document.getElementById('issueHistoryModal').classList.add('open');
+      });
+      document.getElementById('issHistModeStrip').addEventListener('click', e => {
+        const b = e.target.closest('[data-hm]');
+        if (!b) return;
+        ui.issHistMode = b.dataset.hm;
+        renderIssueHistory();
       });
       document.getElementById('issHistRangeStrip').addEventListener('click', e => {
         const b = e.target.closest('[data-hr]');
