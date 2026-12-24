@@ -1336,6 +1336,8 @@
         padding-right: 0;
       }
       .page-inner, .st-shell { max-width: none; }
+      /* 仅顶部标题栏右侧避让 iOS 27.3 悬浮时间/信号胶囊，下方内容区保持 100% 满屏贴边 */
+      .page-header { padding-right: 78px; }
       .bottom-nav { display: none; }
 
       .rail-col {
@@ -1408,7 +1410,7 @@
       .trend-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
       .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .st-workbench { width: 316px; }
+      .st-workbench { width: 332px; }
     }
 
     @media (min-width: 1180px) {
@@ -1748,425 +1750,585 @@
     }
 
     /* ==========================================================================
-       v6.0 定时领料发料（TAB 2）样式 — 严格遵循 iPhone Duo 苹果白卡体系
+       v6.6 定时领料发料（TAB 2）高档极简风 — 左发料单 · 右手选料 · 全散件最小单位
        ========================================================================== */
-    .issue-ctrl-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 10px 12px;
-      box-shadow: var(--shadow-xs);
-      margin-bottom: 10px;
+    #view-issue { background: #FFFFFF; }
+    .iss-shell {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    /* 左侧发料单（外屏底部抽屉，内屏左侧固定 316px~328px） */
+    .iss-side {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 86vh;
+      background: #FAFAFA;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
+      z-index: 70;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      flex-shrink: 0;
+      transform: translateY(105%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
     }
-    .issue-shift-row {
+    .iss-side.open { transform: translateY(0); }
+    @media (min-width: 640px) {
+      .iss-side {
+        position: static;
+        transform: none !important;
+        width: 300px;
+        flex-shrink: 0;
+        max-height: none;
+        height: 100%;
+        border-radius: 0;
+        box-shadow: none;
+        border-right: 1px solid #E5E7EB;
+      }
+    }
+    @media (min-width: 820px) {
+      .iss-side { width: 320px; }
+    }
+    .iss-side-hd {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid #E5E7EB;
+      background: #FAFAFA;
     }
-    .issue-seg {
-      display: inline-grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      flex: 1;
-      min-width: 220px;
-    }
-    .issue-seg-btn {
+    .iss-side-title { font-size: 15.5px; font-weight: 700; color: #111827; }
+    .iss-text-btn {
       appearance: none;
       border: none;
       background: transparent;
-      color: var(--ink-sec);
+      color: #6B7280;
       font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 9px;
+      font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.14s ease;
+      padding: 2px 6px;
+      border-radius: 5px;
     }
-    .issue-seg-btn.active {
-      background: var(--surface);
-      color: var(--blue);
-      box-shadow: var(--shadow-xs);
-    }
-    .issue-pill-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-    .issue-row-lbl {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      flex-shrink: 0;
-      width: 30px;
-    }
-    .issue-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
+    .iss-text-btn:hover { color: #111827; background: #E5E7EB; }
+
+    .iss-side-scroll {
       flex: 1;
-      min-width: 0;
-      padding: 1px 0;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
     }
-    .issue-pills::-webkit-scrollbar { display: none; }
-    .ipill {
+
+    /* 班次 + 科室 + 领料人：极简直角方格选择器 */
+    .iss-meta-block {
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #E5E7EB;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .iss-shift-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid #D1D5DB;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #F9FAFB;
+    }
+    .iss-shift-btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink-sec);
+      border: none;
+      background: transparent;
+      color: #4B5563;
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
+      padding: 7px 4px;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.14s ease;
+      transition: all 0.12s;
     }
-    .ipill:hover { border-color: var(--border-strong); color: var(--ink); }
-    .ipill.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
+    .iss-shift-btn + .iss-shift-btn { border-left: 1px solid #D1D5DB; }
+    .iss-shift-btn.active { background: #111827; color: #FFFFFF; font-weight: 700; }
+
+    .iss-field-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .iss-field-sec + .iss-field-sec {
+      padding-top: 9px;
+      border-top: 1px solid #F1F5F9;
+    }
+    .iss-field-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #9CA3AF;
+      letter-spacing: 0.03em;
+    }
+    .iss-field-val { font-size: 12.5px; font-weight: 700; color: #111827; letter-spacing: 0; }
+
+    /* 3×3 等宽齐整科室矩阵（9 项严丝合缝，零参差错落） */
+    .iss-dept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+    /* 4 列等宽领料人矩阵（厨房/面房 8 项严丝合缝 2 整行，洗碗房 4 项 1 整行） */
+    .iss-staff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .iss-rect-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+    .iss-rect-btn {
+      appearance: none;
+      border: 1px solid #E5E7EB;
+      background: #FAFAFA;
+      color: #374151;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.12s ease;
+    }
+    .iss-rect-btn:hover { border-color: #9CA3AF; color: #111827; background: #FFFFFF; }
+    .iss-rect-btn.active {
+      background: #111827;
+      border-color: #111827;
+      color: #FFFFFF;
       font-weight: 700;
     }
-    .ipill.staff.active {
-      background: var(--blue-soft);
-      border-color: var(--blue);
-      color: var(--blue);
+    .iss-rect-btn.staff {
+      background: #FFFFFF;
+      border-color: #E5E7EB;
+      color: #4B5563;
+      padding: 5px 2px;
     }
-    .issue-filter-row {
+    .iss-rect-btn.staff.active {
+      background: #F3F4F6;
+      border: 1.5px solid #111827;
+      color: #111827;
+      font-weight: 700;
+    }
+
+    /* 发料明细清单 */
+    .iss-manifest { padding: 8px 14px; display: flex; flex-direction: column; }
+    .iss-empty-note {
+      padding: 26px 8px;
+      text-align: center;
+      color: #9CA3AF;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    .iss-m-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      padding: 9px 0;
+      border-bottom: 1px solid #E5E7EB;
     }
-    .issue-filter-row .filter-strip {
-      flex-wrap: nowrap;
+    .iss-m-info { min-width: 0; flex: 1; }
+    .iss-m-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .iss-m-sub { font-size: 11px; color: #6B7280; margin-top: 2px; }
+    .iss-m-ctrl { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .iss-rm-x {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #9CA3AF;
+      font-size: 16px;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+    .iss-rm-x:hover { color: #DC2626; }
+
+    .iss-side-foot {
+      flex-shrink: 0;
+      padding: 11px 14px calc(11px + var(--safe-bottom));
+      border-top: 1px solid #E5E7EB;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .iss-note-in {
+      width: 100%;
+      border: 1px solid #D1D5DB;
+      background: #FAFAFA;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 16px;
+      color: #111827;
+      outline: none;
+    }
+    .iss-note-in:focus { border-color: #111827; background: #FFFFFF; }
+    .iss-confirm-btn {
+      appearance: none;
+      width: 100%;
+      min-height: 44px;
+      border: none;
+      border-radius: 8px;
+      background: #111827;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.14s, transform 0.1s;
+    }
+    .iss-confirm-btn:active:not(:disabled) { transform: scale(0.985); }
+    .iss-confirm-btn:disabled { background: #9CA3AF; cursor: not-allowed; }
+
+    /* 右侧主区域：右手顺手选料区 */
+    .iss-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .iss-topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 18px 11px;
+      border-bottom: 1px solid #E5E7EB;
+      background: #FFFFFF;
+    }
+    @media (min-width: 640px) {
+      .iss-topbar { padding-right: 78px; }
+    }
+    .iss-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .iss-title { font-size: 18.5px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+    .iss-ver-btn {
+      appearance: none;
+      border: 1px solid #E5E7EB;
+      background: #F9FAFB;
+      color: #6B7280;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .iss-ver-btn:active { background: #111827; color: #FFFFFF; border-color: #111827; }
+    .iss-sub { font-size: 12px; color: #6B7280; font-weight: 500; }
+    .iss-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .iss-flat-btn {
+      appearance: none;
+      border: 1px solid #D1D5DB;
+      background: #FFFFFF;
+      color: #111827;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .iss-flat-btn:hover { background: #F9FAFB; border-color: #9CA3AF; }
+    .iss-flat-btn.primary { background: #111827; border-color: #111827; color: #FFFFFF; }
+
+    /* 下划线式极简分类标签 + 搜索（4个标签全部一眼可见） */
+    .iss-filterbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+      border-bottom: 1px solid #E5E7EB;
+      background: #FAFAFA;
+      min-height: 44px;
+    }
+    .iss-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 18px;
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .issue-filter-row .filter-strip::-webkit-scrollbar { display: none; }
-    .issue-filter-row .st-search-box {
-      flex: 1 1 130px;
-      max-width: 210px;
-      min-width: 110px;
+    .iss-tabs::-webkit-scrollbar { display: none; }
+    .iss-tab {
+      appearance: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: #6B7280;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.14s, border-color 0.14s;
     }
+    .iss-tab:hover { color: #111827; }
+    .iss-tab.active { color: #111827; border-bottom-color: #111827; font-weight: 700; }
+    .iss-search { position: relative; width: 170px; flex-shrink: 0; }
+    .iss-search svg {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9CA3AF;
+      pointer-events: none;
+    }
+    .iss-search input {
+      width: 100%;
+      height: 32px;
+      padding: 4px 10px 4px 28px;
+      border: 1px solid #E5E7EB;
+      border-radius: 7px;
+      background: #FFFFFF;
+      color: #111827;
+      font-size: 16px;
+      outline: none;
+    }
+    .iss-search input:focus { border-color: #111827; }
 
-    .issue-grid {
+    /* 右侧双列极简细线选料格（品名完整不截断 + 全散件最小单位） */
+    .iss-grid-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #FFFFFF;
+    }
+    .iss-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: max-content;
       align-content: start;
-      align-items: start;
-      gap: 10px;
+      align-items: stretch;
+      border-bottom: 1px solid #E5E7EB;
     }
-    @media (min-width: 1280px) {
-      .issue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 639px) {
+      .iss-grid { grid-template-columns: 1fr; }
     }
-    .issue-card {
-      align-self: start;
-      height: auto;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--r-lg);
-      padding: 10px 11px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
+    @media (min-width: 1320px) {
+      .iss-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .iss-row {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #F1F5F9;
+      border-right: 1px solid #F1F5F9;
+      cursor: pointer;
       min-width: 0;
-      transition: all 0.14s ease;
+      position: relative;
+      transition: background 0.12s ease;
     }
-    .issue-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
-    .issue-card.in-basket {
-      border-color: var(--blue);
-      background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FF 100%);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.10), var(--shadow-sm);
+    .iss-row:hover { background: #FAFAFA; }
+    .iss-row.in-basket { background: #F8FAFC; }
+    .iss-row.in-basket::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #111827;
     }
-    .issue-card-top {
+    .iss-row-top {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
     }
-    .issue-card-info {
+    .iss-row-thumb {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #E5E7EB;
+      background: #F9FAFB;
+      flex-shrink: 0;
+    }
+    .iss-row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .iss-row-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #111827;
+      line-height: 1.3;
       min-width: 0;
       flex: 1;
-    }
-    .issue-card-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 1.25;
     }
-    .issue-card-spec {
-      font-size: 11px;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-    .issue-card-foot {
+    .iss-row-bot {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+    .iss-row-meta {
+      display: flex;
+      align-items: center;
       gap: 6px;
+      font-size: 12.5px;
+      color: #6B7280;
+      min-width: 0;
+      flex-wrap: wrap;
     }
-    .issue-stock-txt {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-sec);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .issue-stock-txt.low { color: var(--red); }
-    .issue-add-btn {
+    .iss-row-stock { color: #111827; font-weight: 700; font-size: 13.5px; }
+    .iss-row-stock.low { color: #DC2626; }
+    .iss-pack-btn {
       appearance: none;
-      border: 1px solid var(--blue-border);
-      background: var(--blue-soft);
-      color: var(--blue);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-      white-space: nowrap;
-      transition: all 0.12s ease;
-    }
-    .issue-add-btn:active { transform: scale(0.94); background: var(--blue); color: #fff; }
-    .issue-in-badge {
+      border: 1px solid #E5E7EB;
+      background: #F9FAFB;
+      color: #6B7280;
+      border-radius: 4px;
+      padding: 1px 6px;
       font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      background: var(--blue);
-      border-radius: 999px;
-      padding: 2px 7px;
-      flex-shrink: 0;
+      font-weight: 600;
+      cursor: pointer;
       white-space: nowrap;
+    }
+    .iss-pack-btn.need {
+      border-color: #D97706;
+      background: #FFFBEB;
+      color: #B45309;
     }
 
-    /* 右侧发料单工作台 */
-    .issue-recip-bar {
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-border);
-      border-radius: 12px;
-      padding: 8px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      flex-shrink: 0;
-    }
-    .issue-recip-shift {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--blue);
-    }
-    .issue-recip-who {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .issue-basket-empty {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--ink-muted);
+    .iss-row-act { flex-shrink: 0; display: flex; align-items: center; }
+    .iss-pick-btn {
+      appearance: none;
+      border: 1px solid #D1D5DB;
+      background: #FFFFFF;
+      color: #111827;
+      border-radius: 6px;
+      padding: 5px 12px;
       font-size: 12.5px;
-      padding: 24px 12px;
-      gap: 6px;
-    }
-    .issue-line {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .issue-line-hd {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .issue-line-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      transition: all 0.12s;
     }
-    .issue-line-rm {
+    .iss-pick-btn:active { background: #111827; color: #FFFFFF; border-color: #111827; }
+
+    .iss-inline-step {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #111827;
+      border-radius: 6px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .iss-step-b {
       appearance: none;
       border: none;
       background: transparent;
-      color: var(--ink-muted);
-      font-size: 16px;
-      line-height: 1;
-      padding: 2px 4px;
-      cursor: pointer;
-    }
-    .issue-line-rm:hover { color: var(--red); }
-    .issue-line-ctrl {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .issue-mini-step {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2px 4px;
-    }
-    .issue-mini-btn {
+      color: #111827;
       width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      border: none;
-      background: var(--surface-soft);
-      color: var(--ink);
+      height: 29px;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .issue-mini-btn:active { background: var(--blue-soft); color: var(--blue); }
-    .issue-mini-qty {
-      min-width: 28px;
+    .iss-step-b:active { background: #111827; color: #FFFFFF; }
+    .iss-step-v {
+      min-width: 38px;
       text-align: center;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .issue-unit-btn {
-      appearance: none;
-      border: 1px solid var(--blue-border);
-      background: var(--surface);
-      color: var(--blue);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      color: #111827;
+      padding: 0 4px;
+      border-left: 1px solid #E5E7EB;
+      border-right: 1px solid #E5E7EB;
+      line-height: 29px;
     }
-    .issue-unit-static {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-sec);
-      padding: 4px 6px;
-    }
-    .issue-note-in {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 16px;
-      color: var(--ink);
-      outline: none;
-    }
-    .issue-note-in:focus { border-color: var(--blue); background: var(--surface); }
 
     .issue-basket-mobile-btn { display: inline-flex; }
     @media (min-width: 640px) {
       .issue-basket-mobile-btn { display: none !important; }
     }
 
-    /* 领料台账弹窗 */
+    /* 领料台账弹窗 & 箱规速设弹窗 */
     .iss-hist-stats {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
       padding: 8px 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
       margin-bottom: 10px;
       font-size: 12px;
     }
     .iss-hist-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px 9px;
-      font-weight: 700;
-      color: var(--ink-sec);
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-weight: 600;
+      color: #374151;
     }
     .iss-hist-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 9px;
       padding: 10px 12px;
       margin-bottom: 8px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .iss-hist-card.voided {
-      opacity: 0.58;
-      background: var(--surface-soft);
-    }
-    .iss-hist-hd {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .iss-hist-who {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-    .iss-hist-lines {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .iss-hist-card.voided { opacity: 0.55; background: #F9FAFB; }
+    .iss-hist-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .iss-hist-who { font-size: 13.5px; font-weight: 700; color: #111827; }
+    .iss-hist-lines { display: flex; flex-wrap: wrap; gap: 5px; }
     .iss-hist-item {
       font-size: 12px;
       font-weight: 600;
-      color: var(--ink-sec);
-      background: var(--surface-soft);
-      border: 1px solid var(--hairline);
-      border-radius: 8px;
-      padding: 3px 8px;
+      color: #374151;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 5px;
+      padding: 2px 8px;
     }
   </style>
 </head>
@@ -2210,7 +2372,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.3 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.7 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -2284,85 +2446,80 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2：定时领料发料（v6.0） ==================== -->
+      <!-- ==================== TAB 2：定时领料发料（v6.6 左发料单 · 右手选料 · 全散件） ==================== -->
       <section class="view-panel" id="view-issue">
-        <div class="st-shell">
-          <header class="page-header" style="margin-bottom:10px;">
-            <div class="header-brand">
-              <div class="app-squircle" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+        <div class="iss-shell">
+          <!-- 左侧：发料单（班次 + 科室人名 + 已选清单 + 确认扣库存） -->
+          <div class="wb-backdrop" id="issueWbBackdrop"></div>
+          <aside class="iss-side" id="issueWorkbench" aria-label="本次发料单">
+            <div class="iss-side-hd">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="iss-side-title" id="issueWbTitle">发料单</span>
+                <button type="button" class="iss-text-btn" id="clearIssueBasketBtn">清空</button>
               </div>
-              <div>
-                <div class="page-title">
-                  <span>定时领料发料</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.3 归位</button>
-                </div>
-                <div class="page-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</div>
-              </div>
+              <button type="button" class="wb-close" id="closeIssueWbBtn">收起</button>
             </div>
-            <div class="header-actions">
-              <button type="button" class="btn btn-white btn-sm" id="openIssueHistBtn">领料台账</button>
-              <button type="button" class="btn btn-blue btn-sm issue-basket-mobile-btn" id="openIssueWbBtn">发料单 (0)</button>
-            </div>
-          </header>
 
-          <div class="st-body">
-            <!-- 左侧：班次/科室/员工快选 + 2列物资快加网格 -->
-            <div class="st-left">
-              <div class="issue-ctrl-card">
-                <div class="issue-shift-row">
-                  <div class="issue-seg" id="issueShiftSeg">
-                    <button type="button" class="issue-seg-btn" data-shift="noon">午间发料 · 今晚用</button>
-                    <button type="button" class="issue-seg-btn" data-shift="evening">晚间发料 · 明早午用</button>
-                  </div>
+            <div class="iss-side-scroll">
+              <div class="iss-meta-block">
+                <div class="iss-shift-bar" id="issueShiftSeg">
+                  <button type="button" class="iss-shift-btn" data-shift="noon">午间·今晚用</button>
+                  <button type="button" class="iss-shift-btn" data-shift="evening">晚间·明早午用</button>
                 </div>
-                <div class="issue-pill-row">
-                  <span class="issue-row-lbl">科室</span>
-                  <div class="issue-pills" id="issueDeptStrip"></div>
-                </div>
-                <div class="issue-pill-row">
-                  <span class="issue-row-lbl">领料</span>
-                  <div class="issue-pills" id="issueStaffStrip"></div>
-                </div>
-                <div class="issue-filter-row">
-                  <div class="filter-strip" id="issueFilterStrip">
-                    <button type="button" class="fpill active" data-if="all">全部</button>
-                    <button type="button" class="fpill" data-if="key">重点</button>
-                    <button type="button" class="fpill" data-if="bulk">粮油调味</button>
-                    <button type="button" class="fpill" data-if="high_value">干货香料</button>
+                <div class="iss-field-sec">
+                  <div class="iss-field-hd">
+                    <span>领料科室</span>
+                    <span class="iss-field-val" id="issueRecipWho">厨房 · 小杨</span>
                   </div>
-                  <div class="st-search-box">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="search" id="issueSearchInput" placeholder="搜品名..." />
+                  <div class="iss-dept-grid" id="issueDeptStrip"></div>
+                </div>
+                <div class="iss-field-sec">
+                  <div class="iss-field-hd">
+                    <span id="issueStaffLbl">领料人</span>
                   </div>
+                  <div class="iss-staff-grid" id="issueStaffStrip"></div>
                 </div>
               </div>
 
-              <div class="st-grid-scroll scroll-y">
-                <div class="issue-grid" id="issueGrid"></div>
+              <div class="iss-manifest" id="issueBasketList"></div>
+            </div>
+
+            <div class="iss-side-foot">
+              <input type="text" class="iss-note-in" id="issueNoteInput" placeholder="备注（选填，如：大锅菜 / 加餐）" />
+              <button type="button" class="iss-confirm-btn" id="confirmIssueBtn">确认发料并扣库存</button>
+            </div>
+          </aside>
+
+          <!-- 右侧：右手顺手选料区（全换算为最小散件单位） -->
+          <div class="iss-main">
+            <header class="iss-topbar">
+              <div class="iss-title-wrap">
+                <span class="iss-title">定时领料发料</span>
+                <button type="button" class="iss-ver-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.7 归位</button>
+                <span class="iss-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</span>
+              </div>
+              <div class="iss-top-actions">
+                <button type="button" class="iss-flat-btn" id="openIssueHistBtn">领料台账</button>
+                <button type="button" class="iss-flat-btn primary issue-basket-mobile-btn" id="openIssueWbBtn">发料单 (0)</button>
+              </div>
+            </header>
+
+            <div class="iss-filterbar">
+              <div class="iss-tabs" id="issueFilterStrip">
+                <button type="button" class="iss-tab active" data-if="all">全部</button>
+                <button type="button" class="iss-tab" data-if="key">重点</button>
+                <button type="button" class="iss-tab" data-if="bulk">粮油</button>
+                <button type="button" class="iss-tab" data-if="high_value">干货</button>
+              </div>
+              <div class="iss-search">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="issueSearchInput" placeholder="搜品名..." />
               </div>
             </div>
 
-            <!-- 右侧：本次发料单工作台（外屏底部抽屉） -->
-            <div class="wb-backdrop" id="issueWbBackdrop"></div>
-            <aside class="st-workbench" id="issueWorkbench" aria-label="本次发料单">
-              <div class="wb-head">
-                <span class="wb-title" id="issueWbTitle">本次发料单</span>
-                <div style="display:flex;align-items:center;gap:6px;">
-                  <button type="button" class="wb-close" id="clearIssueBasketBtn" style="display:inline-flex;">清空</button>
-                  <button type="button" class="wb-close" id="closeIssueWbBtn">收起</button>
-                </div>
-              </div>
-              <div class="issue-recip-bar" id="issueRecipBar">
-                <div class="issue-recip-shift" id="issueRecipShift">午间发料 · 今晚用</div>
-                <div class="issue-recip-who" id="issueRecipWho">厨房 · 小杨</div>
-              </div>
-              <div class="wb-body-scroll" id="issueBasketList"></div>
-              <div class="wb-footer">
-                <input type="text" class="issue-note-in" id="issueNoteInput" placeholder="备注（选填，如：大锅菜/加餐）" />
-                <button type="button" class="btn btn-blue" id="confirmIssueBtn" style="width:100%;justify-content:center;min-height:42px;font-size:14.5px;">确认发料并扣库存</button>
-              </div>
-            </aside>
+            <div class="iss-grid-scroll scroll-y">
+              <div class="iss-grid" id="issueGrid"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -2378,7 +2535,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.3 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.7 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -2449,7 +2606,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.3 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.7 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -2474,7 +2631,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.3 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.7 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -2870,6 +3027,47 @@
 
   <!-- 专属紧凑 A4 打印/PDF 容器（仅在打印或存 PDF 时显现） -->
   <div id="printSheet" aria-hidden="true"></div>
+
+  <!-- 弹窗：快速设置整箱拆散换算（v6.6） -->
+  <div class="modal-bg" id="packQuickModal">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="modal-hd">
+        <div class="modal-title" id="packQuickTitle">设置拆散换算</div>
+        <button type="button" class="modal-x" data-close="packQuickModal">✕</button>
+      </div>
+      <div class="modal-bd" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="font-size:12.5px;color:#4B5563;" id="packQuickSub">设置 1 箱装多少散件，保存后领料自动按最小单位扣减</div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:#6B7280;margin-bottom:6px;">每箱/每板装几件</div>
+          <div class="iss-rect-grid" id="packSizePresets" style="margin-bottom:8px;">
+            <button type="button" class="iss-rect-btn" data-ps="2">2</button>
+            <button type="button" class="iss-rect-btn" data-ps="4">4</button>
+            <button type="button" class="iss-rect-btn" data-ps="6">6</button>
+            <button type="button" class="iss-rect-btn" data-ps="10">10</button>
+            <button type="button" class="iss-rect-btn" data-ps="12">12</button>
+            <button type="button" class="iss-rect-btn" data-ps="20">20</button>
+            <button type="button" class="iss-rect-btn" data-ps="24">24</button>
+            <button type="button" class="iss-rect-btn" data-ps="30">30</button>
+            <button type="button" class="iss-rect-btn" data-ps="40">40</button>
+          </div>
+          <input type="number" id="packQuickNum" min="1" step="1" placeholder="或手动输入数字，如 12" style="width:100%;border:1px solid #D1D5DB;border-radius:7px;padding:8px 10px;font-size:16px;color:#111827;" />
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:#6B7280;margin-bottom:6px;">最小散件单位</div>
+          <div class="iss-rect-grid" id="packUnitPresets">
+            <button type="button" class="iss-rect-btn" data-pu="袋">袋</button>
+            <button type="button" class="iss-rect-btn" data-pu="瓶">瓶</button>
+            <button type="button" class="iss-rect-btn" data-pu="桶">桶</button>
+            <button type="button" class="iss-rect-btn" data-pu="盒">盒</button>
+            <button type="button" class="iss-rect-btn" data-pu="包">包</button>
+            <button type="button" class="iss-rect-btn" data-pu="罐">罐</button>
+            <button type="button" class="iss-rect-btn" data-pu="个">个</button>
+          </div>
+        </div>
+        <button type="button" class="iss-confirm-btn" id="savePackQuickBtn">保存换算并按散件领料</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 弹窗：领料台账与科室统计（v6.0） -->
   <div class="modal-bg" id="issueHistoryModal">
@@ -4634,22 +4832,24 @@
           b.classList.toggle('active', b.dataset.shift === ui.issueShift);
         });
 
-        // 科室条
+        // 科室方格选择器
         const deptEl = document.getElementById('issueDeptStrip');
         if (deptEl) {
           deptEl.innerHTML = STAFF_DEPTS.map(d =>
-            `<button type="button" class="ipill${d === ui.issueDept ? ' active' : ''}" data-idept="${esc(d)}">${esc(d)}</button>`
+            `<button type="button" class="iss-rect-btn${d === ui.issueDept ? ' active' : ''}" data-idept="${esc(d)}">${esc(d)}</button>`
           ).join('');
         }
 
-        // 员工条
+        // 员工方格选择器
         const staffList = getDeptStaff(ui.issueDept);
         const currStaff = getSelectedStaffObj();
+        const sLbl = document.getElementById('issueStaffLbl');
+        if (sLbl) sLbl.textContent = `领料人 · ${ui.issueDept}（${staffList.length}人）`;
         const staffEl = document.getElementById('issueStaffStrip');
         if (staffEl) {
           staffEl.innerHTML = staffList.map(s =>
-            `<button type="button" class="ipill staff${s.id === currStaff.id ? ' active' : ''}" data-istaff="${esc(s.id)}">${esc(s.name)}</button>`
-          ).join('') + `<button type="button" class="ipill staff${currStaff.id === 'dept_public' ? ' active' : ''}" data-istaff="dept_public">本科室公领</button>`;
+            `<button type="button" class="iss-rect-btn staff${s.id === currStaff.id ? ' active' : ''}" data-istaff="${esc(s.id)}">${esc(s.name)}</button>`
+          ).join('') + `<button type="button" class="iss-rect-btn staff${currStaff.id === 'dept_public' ? ' active' : ''}" data-istaff="dept_public">公领</button>`;
         }
 
         // 筛选高亮
@@ -4682,22 +4882,35 @@
             grid.innerHTML = list.map(it => {
               const a = analyzeItem(it);
               const inB = basketMap[it.id];
-              const defUnit = (it.packSize && it.looseUnit) ? it.looseUnit : it.bulkUnit;
-              const stockStr = fmtQtyText(it, a.currentStock);
+              const hasPack = !!(it.packSize && it.packSize > 0 && it.looseUnit);
+              const issueUnit = hasPack ? it.looseUnit : it.bulkUnit;
+              const stockDisp = hasPack
+                ? `${Math.round(a.currentStock * it.packSize)} ${it.looseUnit}`
+                : fmtQtyText(a.currentStock, it);
               const isLow = a.currentStock <= (Number(it.minThreshold) || 0);
+              const needsPack = !hasPack && ['箱', '板', '件', '提'].includes(it.bulkUnit);
+              const packBadge = hasPack
+                ? `<button type="button" class="iss-pack-btn" data-ipack="${esc(it.id)}" title="修改每箱换算">${it.packSize}${esc(it.looseUnit)}/${esc(it.bulkUnit)}</button>`
+                : (needsPack ? `<button type="button" class="iss-pack-btn need" data-ipack="${esc(it.id)}">设箱规拆散</button>` : '');
+              const actHtml = inB
+                ? `<div class="iss-inline-step" data-istep-box="1">
+                     <button type="button" class="iss-step-b" data-igdec="${esc(it.id)}">−</button>
+                     <span class="iss-step-v">${fmtNum(inB.qty)}${esc(inB.unit)}</span>
+                     <button type="button" class="iss-step-b" data-iginc="${esc(it.id)}">+</button>
+                   </div>`
+                : `<button type="button" class="iss-pick-btn" data-iadd-btn="${esc(it.id)}">+ 1${esc(issueUnit)}</button>`;
               return `
-                <div class="issue-card${inB ? ' in-basket' : ''}" data-iadd="${esc(it.id)}">
-                  <div class="issue-card-top">
-                    <div class="p-thumb s32"><img src="${esc(getItemImgSrc(it))}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${getDefaultProductImage(it)}';" /></div>
-                    <div class="issue-card-info">
-                      <div class="issue-card-name">${esc(it.name)}</div>
-                      <div class="issue-card-spec">${esc(specLabel(it))}</div>
-                    </div>
-                    ${inB ? `<span class="issue-in-badge">已选 ${fmtNum(inB.qty)}${esc(inB.unit)}</span>` : ''}
+                <div class="iss-row${inB ? ' in-basket' : ''}" data-iadd="${esc(it.id)}">
+                  <div class="iss-row-top">
+                    <div class="iss-row-thumb"><img src="${esc(getItemImgSrc(it))}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${getDefaultProductImage(it)}';" /></div>
+                    <div class="iss-row-name">${esc(it.name)}</div>
                   </div>
-                  <div class="issue-card-foot">
-                    <span class="issue-stock-txt${isLow ? ' low' : ''}">余 ${esc(stockStr)}</span>
-                    <button type="button" class="issue-add-btn" data-iadd-btn="${esc(it.id)}">+1${esc(defUnit)}</button>
+                  <div class="iss-row-bot">
+                    <div class="iss-row-meta">
+                      <span class="iss-row-stock${isLow ? ' low' : ''}">余 ${esc(stockDisp)}</span>
+                      ${packBadge}
+                    </div>
+                    <div class="iss-row-act">${actHtml}</div>
                   </div>
                 </div>
               `;
@@ -4713,37 +4926,34 @@
         if (rwEl) rwEl.textContent = `${ui.issueDept} · ${currStaff.name}`;
 
         const wbTitle = document.getElementById('issueWbTitle');
-        if (wbTitle) wbTitle.textContent = ui.issueBasket.length ? `本次发料单（${ui.issueBasket.length} 项）` : '本次发料单';
+        if (wbTitle) wbTitle.textContent = ui.issueBasket.length ? `发料单 · ${ui.issueBasket.length} 项` : '发料单';
 
         const bList = document.getElementById('issueBasketList');
         if (bList) {
           if (!ui.issueBasket.length) {
-            bList.innerHTML = '<div class="issue-basket-empty"><div>点击左侧物资「+1」加入发料单</div><div style="font-size:11.5px;opacity:0.8;">选好班次、科室和领料人后一键确认扣库存</div></div>';
+            bList.innerHTML = '<div class="iss-empty-note">在右侧直接点选物资加入发料单<br>整箱物资自动换算为最小散件扣减</div>';
           } else {
             bList.innerHTML = ui.issueBasket.map((line, idx) => {
               const it = getItem(line.itemId);
               if (!it) return '';
               const a = analyzeItem(it);
-              const hasPack = !!(it.packSize && it.looseUnit);
-              const unitCtrl = hasPack
-                ? `<button type="button" class="issue-unit-btn" data-itoggle-unit="${idx}" title="点击切换整散单位">${esc(line.unit)} ⇄</button>`
-                : `<span class="issue-unit-static">${esc(line.unit)}</span>`;
+              const hasPack = !!(it.packSize && it.packSize > 0 && it.looseUnit);
+              const stockDisp = hasPack
+                ? `${Math.round(a.currentStock * it.packSize)} ${it.looseUnit}`
+                : fmtQtyText(a.currentStock, it);
               return `
-                <div class="issue-line">
-                  <div class="issue-line-hd">
-                    <div class="issue-line-name">${esc(it.name)}</div>
-                    <button type="button" class="issue-line-rm" data-irm="${idx}" title="移出">×</button>
+                <div class="iss-m-line">
+                  <div class="iss-m-info">
+                    <div class="iss-m-name">${esc(it.name)}</div>
+                    <div class="iss-m-sub">当前余 ${esc(stockDisp)}</div>
                   </div>
-                  <div class="issue-line-ctrl">
-                    <span style="font-size:11px;color:var(--ink-muted);">余 ${esc(fmtQtyText(it, a.currentStock))}</span>
-                    <div style="display:flex;align-items:center;gap:6px;">
-                      <div class="issue-mini-step">
-                        <button type="button" class="issue-mini-btn" data-idec="${idx}">−</button>
-                        <span class="issue-mini-qty">${fmtNum(line.qty)}</span>
-                        <button type="button" class="issue-mini-btn" data-iinc="${idx}">+</button>
-                      </div>
-                      ${unitCtrl}
+                  <div class="iss-m-ctrl">
+                    <div class="iss-inline-step">
+                      <button type="button" class="iss-step-b" data-idec="${idx}">−</button>
+                      <span class="iss-step-v">${fmtNum(line.qty)}${esc(line.unit)}</span>
+                      <button type="button" class="iss-step-b" data-iinc="${idx}">+</button>
                     </div>
+                    <button type="button" class="iss-rm-x" data-irm="${idx}" title="移出">×</button>
                   </div>
                 </div>
               `;
@@ -4757,7 +4967,7 @@
           cBtn.style.opacity = ui.issueBasket.length === 0 ? '0.55' : '1';
           cBtn.textContent = ui.issueBasket.length
             ? `确认发料并扣库存（共 ${ui.issueBasket.length} 项）`
-            : '请先在左侧选择领料物资';
+            : '请在右侧点选领料物资';
         }
         updateIssueBasketBadge();
       }
@@ -5980,6 +6190,52 @@
         ui.issueSearch = e.target.value;
         renderIssue();
       });
+      let packEditItemId = null;
+      let packEditUnit = '袋';
+      function openPackQuickModal(itemId) {
+        const it = getItem(itemId);
+        if (!it) return;
+        packEditItemId = itemId;
+        packEditUnit = it.looseUnit || '袋';
+        document.getElementById('packQuickTitle').textContent = `设置「${it.name}」拆散换算`;
+        document.getElementById('packQuickSub').textContent = `每 1 ${it.bulkUnit} 装多少散件？保存后领料自动按最小单位扣减`;
+        document.getElementById('packQuickNum').value = it.packSize || '';
+        document.querySelectorAll('#packSizePresets [data-ps]').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.ps) === Number(it.packSize));
+        });
+        document.querySelectorAll('#packUnitPresets [data-pu]').forEach(b => {
+          b.classList.toggle('active', b.dataset.pu === packEditUnit);
+        });
+        document.getElementById('packQuickModal').classList.add('open');
+      }
+      document.getElementById('packSizePresets').addEventListener('click', e => {
+        const b = e.target.closest('[data-ps]');
+        if (!b) return;
+        document.getElementById('packQuickNum').value = b.dataset.ps;
+        document.querySelectorAll('#packSizePresets [data-ps]').forEach(x => x.classList.toggle('active', x === b));
+      });
+      document.getElementById('packUnitPresets').addEventListener('click', e => {
+        const b = e.target.closest('[data-pu]');
+        if (!b) return;
+        packEditUnit = b.dataset.pu;
+        document.querySelectorAll('#packUnitPresets [data-pu]').forEach(x => x.classList.toggle('active', x === b));
+      });
+      document.getElementById('savePackQuickBtn').addEventListener('click', () => {
+        const it = getItem(packEditItemId);
+        const num = Math.round(Number(document.getElementById('packQuickNum').value) || 0);
+        if (!it || num < 1) { showToast('请输入大于 0 的换算数量'); return; }
+        it.packSize = num;
+        it.looseUnit = packEditUnit;
+        // 同步更新已在发料单里的单位
+        ui.issueBasket.forEach(l => {
+          if (l.itemId === it.id) { l.mode = 'loose'; l.unit = packEditUnit; }
+        });
+        saveState();
+        document.getElementById('packQuickModal').classList.remove('open');
+        renderAll();
+        showToast(`已设置「${it.name}」为 ${num}${packEditUnit}/${it.bulkUnit}`);
+      });
+
       document.getElementById('issueGrid').addEventListener('click', e => {
         if (e.target.closest('#loadPresetFromIssueBtn')) {
           state = buildRealState();
@@ -5988,6 +6244,28 @@
           showToast('已载入 53 项库房物资');
           return;
         }
+        const pBtn = e.target.closest('[data-ipack]');
+        if (pBtn) {
+          openPackQuickModal(pBtn.dataset.ipack);
+          return;
+        }
+        const gDec = e.target.closest('[data-igdec]');
+        if (gDec) {
+          const id = gDec.dataset.igdec;
+          const idx = ui.issueBasket.findIndex(x => x.itemId === id);
+          if (idx >= 0) {
+            if (ui.issueBasket[idx].qty <= 1) ui.issueBasket.splice(idx, 1);
+            else ui.issueBasket[idx].qty = round2(ui.issueBasket[idx].qty - 1);
+            renderIssue();
+          }
+          return;
+        }
+        const gInc = e.target.closest('[data-iginc]');
+        if (gInc) {
+          addToIssueBasket(gInc.dataset.iginc);
+          return;
+        }
+        if (e.target.closest('[data-istep-box]')) return;
         const card = e.target.closest('[data-iadd]');
         if (!card) return;
         addToIssueBasket(card.dataset.iadd);
