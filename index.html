@@ -1821,9 +1821,9 @@
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--ink-sec);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -2204,7 +2204,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.1 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.2 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -2289,7 +2289,7 @@
               <div>
                 <div class="page-title">
                   <span>定时领料发料</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.1 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.2 归位</button>
                 </div>
                 <div class="page-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</div>
               </div>
@@ -2372,7 +2372,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.1 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.2 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -2443,7 +2443,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.1 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.2 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -2468,7 +2468,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.1 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.2 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -3387,7 +3387,11 @@
 
       // 默认装入 4 周测试样品供全面体验，回头有真盘库数据时一键清空重录
       let state = safeGet(STORAGE_KEY);
-      if (!state || !Array.isArray(state.items)) {
+      const isTotallyEmpty = state && Array.isArray(state.items) && state.items.length === 0
+        && (!state.stocktakes || state.stocktakes.length === 0)
+        && (!state.deliveries || state.deliveries.length === 0)
+        && (!state.issues || state.issues.length === 0);
+      if (!state || !Array.isArray(state.items) || isTotallyEmpty) {
         state = buildRealState();
         safeSet(STORAGE_KEY, state);
       }
@@ -4663,7 +4667,11 @@
         const grid = document.getElementById('issueGrid');
         if (grid) {
           if (!list.length) {
-            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:32px 12px;font-size:13px;">没有匹配的物资</div>';
+            if (!state.items.length) {
+              grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:32px 12px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div>当前物资库为空，可一键载入已整理好的 53 项库房物资</div><button type="button" class="btn btn-blue btn-sm" id="loadPresetFromIssueBtn">一键载入 53 项库房物资</button></div>';
+            } else {
+              grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:32px 12px;font-size:13px;">没有匹配的物资</div>';
+            }
           } else {
             grid.innerHTML = list.map(it => {
               const a = analyzeItem(it);
@@ -5967,6 +5975,13 @@
         renderIssue();
       });
       document.getElementById('issueGrid').addEventListener('click', e => {
+        if (e.target.closest('#loadPresetFromIssueBtn')) {
+          state = buildRealState();
+          saveState();
+          renderAll();
+          showToast('已载入 53 项库房物资');
+          return;
+        }
         const card = e.target.closest('[data-iadd]');
         if (!card) return;
         addToIssueBasket(card.dataset.iadd);
