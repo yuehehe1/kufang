@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="食堂物资管家" />
-  <meta name="theme-color" content="#F4F6FA" />
+  <meta name="theme-color" content="#F7F8FA" />
   <link rel="manifest" href="./manifest.json" />
   <title>食堂物资管家 · 铁路医院食堂</title>
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232563EB'/%3E%3Cpath d='M52 58h76a8 8 0 0 1 8 8v56a12 12 0 0 1-12 12H56a12 12 0 0 1-12-12V66a8 8 0 0 1 8-8z' fill='%23fff' opacity='.96'/%3E%3Crect x='74' y='84' width='32' height='10' rx='5' fill='%232563EB'/%3E%3C/svg%3E" />
@@ -16,22 +16,22 @@
        严格遵循 iPhone Duo（iOS PWA）防下沉与视口适配规范
        ========================================================================== */
     :root {
-      --bg: #F4F6FA;
+      --bg: #F7F8FA;
       --surface: #FFFFFF;
-      --surface-soft: #F8FAFC;
-      --surface-hover: #F1F5F9;
-      --ink: #0F172A;
-      --ink-sec: #475569;
-      --ink-muted: #94A3B8;
-      --border: rgba(15, 23, 42, 0.07);
-      --border-strong: rgba(15, 23, 42, 0.13);
-      --hairline: rgba(15, 23, 42, 0.08);
+      --surface-soft: #F2F4F8;
+      --surface-hover: #EAEFF6;
+      --ink: #141923;
+      --ink-sec: #4F5B6B;
+      --ink-muted: #8A94A6;
+      --border: #E2E6EE;
+      --border-strong: #CBD3E1;
+      --hairline: #E6EAF0;
 
-      --blue: #2563EB;
-      --blue-hover: #1D4ED8;
-      --blue-pale: #DBEAFE;
-      --blue-soft: rgba(37, 99, 235, 0.09);
-      --blue-border: rgba(37, 99, 235, 0.25);
+      --blue: #1E40AF;
+      --blue-hover: #1E3A8A;
+      --blue-pale: #C7D7F5;
+      --blue-soft: #EEF2FA;
+      --blue-border: rgba(30, 64, 175, 0.28);
 
       --coral: #EF4444;
       --coral-soft: #FEF2F2;
@@ -1348,8 +1348,8 @@
         justify-content: flex-start;
         width: 56px;
         flex-shrink: 0;
-        background: #F3EFE7;
-        border-right: 1px solid #E5DDD0;
+        background: #F0F2F6;
+        border-right: 1px solid #E2E6EE;
         padding: 18px 0 calc(14px + var(--safe-bottom));
         z-index: 40;
       }
@@ -1380,7 +1380,7 @@
         position: relative;
         transition: all 0.14s ease;
       }
-      .rail-btn:hover { background: #EAE3D7; color: #2C241E; }
+      .rail-btn:hover { background: #EAE3D7; color: #141923; }
       .rail-btn.active {
         background: #E9DFCF;
         color: #8F5E2F;
@@ -1393,7 +1393,7 @@
         bottom: 8px;
         width: 3px;
         border-radius: 0 3px 3px 0;
-        background: #A87643;
+        background: #1E40AF;
       }
       .rail-btn .nav-dot { top: 2px; right: 2px; }
 
@@ -1766,17 +1766,17 @@
     }
 
     /* ==========================================================================
-       v7.0 定时领料发料（TAB 2）— 对标《今日考勤》v5.0 暖宣纸编辑风
-       色调：暖宣纸 #FAF7F2 · 纸白 #FDFBF7 · 细线 #E5DDD0 · 墨褐 #2C241E · 焦糖铜 #A87643
+       v7.1 定时领料发料（TAB 2）— 对标《今日考勤》v5.0 暖宣纸编辑风
+       色调：暖宣纸 #F7F8FA · 纸白 #FFFFFF · 细线 #E2E6EE · 墨褐 #141923 · 焦糖铜 #1E40AF
        ========================================================================== */
-    #view-issue { background: #FAF7F2; color: #2C241E; }
+    #view-issue { background: #F7F8FA; color: #141923; }
     .iss-shell {
       flex: 1;
       min-height: 0;
       width: 100%;
       display: flex;
       overflow: hidden;
-      background: #FAF7F2;
+      background: #F7F8FA;
     }
 
     /* 左侧发料单与名册（暖纸一体分栏，无笨重黑框） */
@@ -1788,7 +1788,7 @@
       max-height: 88vh;
       background: #F6F2EA;
       border-radius: 16px 16px 0 0;
-      box-shadow: 0 -8px 28px rgba(44, 36, 30, 0.12);
+      box-shadow: 0 -8px 28px rgba(20, 25, 35, 0.12);
       z-index: 70;
       display: flex;
       flex-direction: column;
@@ -1807,7 +1807,7 @@
         height: 100%;
         border-radius: 0;
         box-shadow: none;
-        border-right: 1px solid #E5DDD0;
+        border-right: 1px solid #E2E6EE;
       }
     }
     @media (min-width: 820px) {
@@ -1820,14 +1820,14 @@
       justify-content: space-between;
       gap: 8px;
       padding: 13px 16px 11px;
-      border-bottom: 1px solid #E5DDD0;
+      border-bottom: 1px solid #E2E6EE;
       background: #F6F2EA;
     }
     .iss-diamond {
       display: inline-block;
       width: 6px;
       height: 6px;
-      background: #A87643;
+      background: #1E40AF;
       transform: rotate(45deg);
       flex-shrink: 0;
     }
@@ -1837,7 +1837,7 @@
       gap: 7px;
       font-size: 15px;
       font-weight: 700;
-      color: #2C241E;
+      color: #141923;
       letter-spacing: -0.01em;
     }
     .iss-text-btn {
@@ -1851,7 +1851,7 @@
       padding: 2px 6px;
       border-radius: 5px;
     }
-    .iss-text-btn:hover { color: #2C241E; background: #EAE3D7; }
+    .iss-text-btn:hover { color: #141923; background: #EAE3D7; }
 
     .iss-side-scroll {
       flex: 1;
@@ -1865,8 +1865,8 @@
     /* 班次与当前领料人精简轻盈顶条（取消大黑块，保持宣纸通透感） */
     .iss-meta-block {
       padding: 12px 14px 12px;
-      background: #FAF7F2;
-      border-bottom: 1px solid #E5DDD0;
+      background: #F7F8FA;
+      border-bottom: 1px solid #E2E6EE;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1885,7 +1885,7 @@
       gap: 6px;
       font-size: 14px;
       font-weight: 700;
-      color: #2C241E;
+      color: #141923;
       white-space: nowrap;
     }
     .iss-shift-bar {
@@ -1911,8 +1911,8 @@
       transition: all 0.14s ease;
     }
     .iss-shift-btn.active {
-      background: #2C241E;
-      color: #FAF7F2;
+      background: #141923;
+      color: #F7F8FA;
       font-weight: 700;
     }
 
@@ -1944,10 +1944,10 @@
       gap: 3px;
       transition: color 0.14s, border-color 0.14s;
     }
-    .iss-dept-tab:hover { color: #2C241E; }
+    .iss-dept-tab:hover { color: #141923; }
     .iss-dept-tab.active {
-      color: #2C241E;
-      border-bottom-color: #2C241E;
+      color: #141923;
+      border-bottom-color: #141923;
       font-weight: 700;
     }
     .iss-dept-cnt {
@@ -1955,7 +1955,7 @@
       color: #B0A394;
       font-weight: 500;
     }
-    .iss-dept-tab.active .iss-dept-cnt { color: #A87643; font-weight: 700; }
+    .iss-dept-tab.active .iss-dept-cnt { color: #1E40AF; font-weight: 700; }
 
     /* 对标《今日考勤》v5.0：焦糖铜左竖线 + 带姓氏印章头像的极简双列员工名册 */
     .iss-roster-hd {
@@ -1964,7 +1964,7 @@
       justify-content: space-between;
       font-size: 12px;
       font-weight: 700;
-      color: #2C241E;
+      color: #141923;
     }
     .iss-roster-hd-l {
       display: inline-flex;
@@ -1981,13 +1981,13 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px 8px;
       padding-left: 8px;
-      border-left: 2px solid #C89B6E;
+      border-left: 2px solid #3B63C4;
     }
     .iss-staff-tile {
       appearance: none;
       border: none;
       border-bottom: 1px solid #EAE3D7;
-      background: #FDFBF7;
+      background: #FFFFFF;
       padding: 6px 8px;
       border-radius: 5px;
       display: flex;
@@ -2002,8 +2002,8 @@
     .iss-staff-tile:hover { background: #F5EFE6; }
     .iss-staff-tile.active {
       background: #FFFFFF;
-      border-bottom-color: #A87643;
-      box-shadow: inset 2px 0 0 #A87643, 0 1px 3px rgba(44, 36, 30, 0.06);
+      border-bottom-color: #1E40AF;
+      box-shadow: inset 2px 0 0 #1E40AF, 0 1px 3px rgba(20, 25, 35, 0.06);
     }
     .iss-staff-l {
       display: flex;
@@ -2026,22 +2026,22 @@
       flex-shrink: 0;
     }
     .iss-staff-tile.active .iss-avatar {
-      background: #2C241E;
-      color: #FAF7F2;
+      background: #141923;
+      color: #F7F8FA;
     }
     .iss-staff-nm {
       font-size: 13px;
       font-weight: 600;
-      color: #3D332B;
+      color: #252E3D;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .iss-staff-tile.active .iss-staff-nm { color: #2C241E; font-weight: 700; }
+    .iss-staff-tile.active .iss-staff-nm { color: #141923; font-weight: 700; }
     .iss-staff-mark {
       font-size: 10px;
       font-weight: 700;
-      color: #A87643;
+      color: #1E40AF;
       flex-shrink: 0;
     }
 
@@ -2066,7 +2066,7 @@
     .iss-m-name {
       font-size: 13.5px;
       font-weight: 600;
-      color: #2C241E;
+      color: #141923;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -2087,8 +2087,8 @@
     .iss-side-foot {
       flex-shrink: 0;
       padding: 11px 14px calc(11px + var(--safe-bottom));
-      border-top: 1px solid #E5DDD0;
-      background: #FAF7F2;
+      border-top: 1px solid #E2E6EE;
+      background: #F7F8FA;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -2096,29 +2096,29 @@
     .iss-note-in {
       width: 100%;
       border: 1px solid #DDD4C6;
-      background: #FDFBF7;
+      background: #FFFFFF;
       border-radius: 7px;
       padding: 8px 10px;
       font-size: 16px;
-      color: #2C241E;
+      color: #141923;
       outline: none;
     }
-    .iss-note-in:focus { border-color: #A87643; background: #FFFFFF; }
+    .iss-note-in:focus { border-color: #1E40AF; background: #FFFFFF; }
     .iss-confirm-btn {
       appearance: none;
       width: 100%;
       min-height: 44px;
       border: none;
       border-radius: 8px;
-      background: #2C241E;
-      color: #FAF7F2;
+      background: #141923;
+      color: #F7F8FA;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       transition: opacity 0.14s, transform 0.1s;
     }
     .iss-confirm-btn:active:not(:disabled) { transform: scale(0.985); }
-    .iss-confirm-btn:disabled { background: #C4B9AC; color: #FAF7F2; cursor: not-allowed; }
+    .iss-confirm-btn:disabled { background: #CBD2DE; color: #F7F8FA; cursor: not-allowed; }
 
     /* 右侧主区域：暖纸极简右手选料区 */
     .iss-main {
@@ -2126,7 +2126,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      background: #FAF7F2;
+      background: #F7F8FA;
       overflow: hidden;
     }
     .iss-topbar {
@@ -2136,8 +2136,8 @@
       justify-content: space-between;
       gap: 10px;
       padding: 13px 18px 11px;
-      border-bottom: 1px solid #E5DDD0;
-      background: #FAF7F2;
+      border-bottom: 1px solid #E2E6EE;
+      background: #F7F8FA;
     }
     @media (min-width: 640px) {
       .iss-topbar { padding-right: 78px; }
@@ -2155,13 +2155,13 @@
       gap: 8px;
       font-size: 18.5px;
       font-weight: 700;
-      color: #2C241E;
+      color: #141923;
       letter-spacing: -0.02em;
     }
     .iss-ver-btn {
       appearance: none;
       border: 1px solid #DDD4C6;
-      background: #F3EFE7;
+      background: #F0F2F6;
       color: #7D6F61;
       border-radius: 5px;
       padding: 2px 7px;
@@ -2169,14 +2169,14 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .iss-ver-btn:active { background: #2C241E; color: #FAF7F2; border-color: #2C241E; }
+    .iss-ver-btn:active { background: #141923; color: #F7F8FA; border-color: #141923; }
     .iss-sub { font-size: 12px; color: #8C7E70; font-weight: 500; }
     .iss-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .iss-flat-btn {
       appearance: none;
       border: 1px solid #D8CEBF;
-      background: #FDFBF7;
-      color: #2C241E;
+      background: #FFFFFF;
+      color: #141923;
       border-radius: 7px;
       padding: 6px 12px;
       font-size: 12.5px;
@@ -2184,8 +2184,8 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .iss-flat-btn:hover { background: #F3EFE7; border-color: #B8A996; }
-    .iss-flat-btn.primary { background: #2C241E; border-color: #2C241E; color: #FAF7F2; }
+    .iss-flat-btn:hover { background: #F0F2F6; border-color: #9AA6B8; }
+    .iss-flat-btn.primary { background: #141923; border-color: #141923; color: #F7F8FA; }
 
     /* 下划线式极简分类标签 + 搜索 */
     .iss-filterbar {
@@ -2195,7 +2195,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 0 18px;
-      border-bottom: 1px solid #E5DDD0;
+      border-bottom: 1px solid #E2E6EE;
       background: #F6F2EA;
       min-height: 44px;
     }
@@ -2223,8 +2223,8 @@
       white-space: nowrap;
       transition: color 0.14s, border-color 0.14s;
     }
-    .iss-tab:hover { color: #2C241E; }
-    .iss-tab.active { color: #2C241E; border-bottom-color: #2C241E; font-weight: 700; }
+    .iss-tab:hover { color: #141923; }
+    .iss-tab.active { color: #141923; border-bottom-color: #141923; font-weight: 700; }
     .iss-search { position: relative; width: 170px; flex-shrink: 0; }
     .iss-search svg {
       position: absolute;
@@ -2240,12 +2240,12 @@
       padding: 4px 10px 4px 28px;
       border: 1px solid #DDD4C6;
       border-radius: 7px;
-      background: #FDFBF7;
-      color: #2C241E;
+      background: #FFFFFF;
+      color: #141923;
       font-size: 16px;
       outline: none;
     }
-    .iss-search input:focus { border-color: #A87643; background: #FFFFFF; }
+    .iss-search input:focus { border-color: #1E40AF; background: #FFFFFF; }
 
     /* 右侧细线选料格（暖纸白 + 焦糖铜选中竖条 + 严防超库存） */
     .iss-grid-scroll {
@@ -2253,7 +2253,7 @@
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      background: #FAF7F2;
+      background: #F7F8FA;
     }
     .iss-grid {
       display: grid;
@@ -2261,7 +2261,7 @@
       grid-auto-rows: max-content;
       align-content: start;
       align-items: stretch;
-      border-bottom: 1px solid #E5DDD0;
+      border-bottom: 1px solid #E2E6EE;
     }
     @media (min-width: 820px) {
       .iss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2286,7 +2286,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 13px 16px;
-      background: #FDFBF7;
+      background: #FFFFFF;
       border-bottom: 1px solid #EAE3D7;
       border-right: 1px solid #EAE3D7;
       cursor: pointer;
@@ -2303,7 +2303,7 @@
       top: 0;
       bottom: 0;
       width: 3px;
-      background: #A87643;
+      background: #1E40AF;
     }
     .iss-row-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .iss-row-thumb {
@@ -2311,7 +2311,7 @@
       height: 32px;
       border-radius: 6px;
       overflow: hidden;
-      border: 1px solid #E5DDD0;
+      border: 1px solid #E2E6EE;
       background: #F6F2EA;
       flex-shrink: 0;
     }
@@ -2319,7 +2319,7 @@
     .iss-row-name {
       font-size: 14.5px;
       font-weight: 600;
-      color: #2C241E;
+      color: #141923;
       line-height: 1.3;
       min-width: 0;
       flex: 1;
@@ -2329,7 +2329,7 @@
     }
     .iss-row-bot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .iss-row-meta { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #8C7E70; min-width: 0; flex-wrap: wrap; }
-    .iss-row-stock { color: #2C241E; font-weight: 700; font-size: 13.5px; }
+    .iss-row-stock { color: #141923; font-weight: 700; font-size: 13.5px; }
     .iss-row-stock.low { color: #B91C1C; }
     .iss-pack-btn {
       appearance: none;
@@ -2343,14 +2343,14 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .iss-pack-btn.need { border-color: #C89B6E; background: #FDF6EC; color: #9A6329; }
+    .iss-pack-btn.need { border-color: #3B63C4; background: #FDF6EC; color: #9A6329; }
 
     .iss-row-act { flex-shrink: 0; display: flex; align-items: center; }
     .iss-pick-btn {
       appearance: none;
       border: 1px solid #D8CEBF;
-      background: #FAF7F2;
-      color: #2C241E;
+      background: #F7F8FA;
+      color: #141923;
       border-radius: 6px;
       padding: 5px 12px;
       font-size: 12.5px;
@@ -2359,13 +2359,13 @@
       white-space: nowrap;
       transition: all 0.12s;
     }
-    .iss-pick-btn:active:not(:disabled) { background: #2C241E; color: #FAF7F2; border-color: #2C241E; }
+    .iss-pick-btn:active:not(:disabled) { background: #141923; color: #F7F8FA; border-color: #141923; }
     .iss-pick-btn:disabled { background: #F4F0E8; border-color: #E8E1D5; color: #B0A394; cursor: not-allowed; }
 
     .iss-inline-step {
       display: inline-flex;
       align-items: center;
-      border: 1px solid #2C241E;
+      border: 1px solid #141923;
       border-radius: 6px;
       background: #FFFFFF;
       overflow: hidden;
@@ -2374,7 +2374,7 @@
       appearance: none;
       border: none;
       background: transparent;
-      color: #2C241E;
+      color: #141923;
       width: 28px;
       height: 29px;
       font-size: 16px;
@@ -2384,14 +2384,14 @@
       align-items: center;
       justify-content: center;
     }
-    .iss-step-b:active:not(:disabled) { background: #2C241E; color: #FAF7F2; }
+    .iss-step-b:active:not(:disabled) { background: #141923; color: #F7F8FA; }
     .iss-step-b:disabled { color: #CFC5B7; cursor: not-allowed; }
     .iss-step-v {
       min-width: 38px;
       text-align: center;
       font-size: 12.5px;
       font-weight: 700;
-      color: #2C241E;
+      color: #141923;
       padding: 0 4px;
       border-left: 1px solid #EAE3D7;
       border-right: 1px solid #EAE3D7;
@@ -2402,15 +2402,15 @@
     .iss-rect-grid .iss-rect-btn {
       appearance: none;
       border: 1px solid #DDD4C6;
-      background: #FAF7F2;
-      color: #3D332B;
+      background: #F7F8FA;
+      color: #252E3D;
       font-size: 12px;
       font-weight: 600;
       padding: 5px 10px;
       border-radius: 6px;
       cursor: pointer;
     }
-    .iss-rect-grid .iss-rect-btn.active { background: #2C241E; border-color: #2C241E; color: #FAF7F2; }
+    .iss-rect-grid .iss-rect-btn.active { background: #141923; border-color: #141923; color: #F7F8FA; }
 
     .issue-basket-mobile-btn { display: inline-flex; }
     @media (min-width: 600px) {
@@ -2424,23 +2424,23 @@
       gap: 6px;
       flex-wrap: wrap;
       padding: 8px 10px;
-      background: #FAF7F2;
-      border: 1px solid #E5DDD0;
+      background: #F7F8FA;
+      border: 1px solid #E2E6EE;
       border-radius: 8px;
       margin-bottom: 10px;
       font-size: 12px;
     }
     .iss-hist-chip {
       background: #FFFFFF;
-      border: 1px solid #E5DDD0;
+      border: 1px solid #E2E6EE;
       border-radius: 5px;
       padding: 2px 8px;
       font-weight: 600;
-      color: #3D332B;
+      color: #252E3D;
     }
     .iss-hist-card {
-      background: #FDFBF7;
-      border: 1px solid #E5DDD0;
+      background: #FFFFFF;
+      border: 1px solid #E2E6EE;
       border-radius: 9px;
       padding: 10px 12px;
       margin-bottom: 8px;
@@ -2450,17 +2450,388 @@
     }
     .iss-hist-card.voided { opacity: 0.55; background: #F6F2EA; }
     .iss-hist-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .iss-hist-who { font-size: 13.5px; font-weight: 700; color: #2C241E; }
+    .iss-hist-who { font-size: 13.5px; font-weight: 700; color: #141923; }
     .iss-hist-lines { display: flex; flex-wrap: wrap; gap: 5px; }
     .iss-hist-item {
       font-size: 12px;
       font-weight: 600;
-      color: #3D332B;
+      color: #252E3D;
       background: #F6F2EA;
-      border: 1px solid #E5DDD0;
+      border: 1px solid #E2E6EE;
       border-radius: 5px;
       padding: 2px 8px;
     }
+
+    /* ==========================================================================
+       v7.1 全局统一编辑风设计系统（冷瓷白 #F7F8FA · 深墨 #141923 · 藏青蓝 #1E40AF · 零绿色）
+       借鉴《今日考勤》的秩序排版与呼吸感，但拥有《食堂物资管家》专属配色，全 5 页 100% 统一
+       ========================================================================== */
+
+    /* 1. 页头全面去圆角图标壳，改用克制的报刊菱形标 + 细线底栏 */
+    .page-header {
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .app-squircle {
+      display: none !important;
+    }
+    .page-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .page-title::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--blue);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .page-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      padding-left: 14px;
+    }
+
+    /* 2. 全面消灭胶囊按钮：所有按钮/版本号/状态标统一为 5px 利落建筑风矩形 */
+    .ver-reset-btn,
+    .iss-ver-btn {
+      border-radius: 4px !important;
+      background: #F0F2F6 !important;
+      border: 1px solid var(--border-strong) !important;
+      color: var(--ink-sec) !important;
+      font-size: 11px !important;
+      padding: 2px 7px !important;
+      font-weight: 600 !important;
+    }
+    .btn {
+      border-radius: 5px !important;
+      box-shadow: none !important;
+      font-weight: 600 !important;
+    }
+    .btn-white {
+      background: #FFFFFF !important;
+      border: 1px solid var(--border-strong) !important;
+      color: var(--ink) !important;
+    }
+    .btn-white:hover {
+      background: var(--surface-soft) !important;
+      border-color: #9AA6B8 !important;
+    }
+    .btn-blue {
+      background: var(--ink) !important;
+      border: 1px solid var(--ink) !important;
+      color: #FFFFFF !important;
+    }
+    .btn-blue:hover {
+      background: #252E3D !important;
+    }
+    .btn-blue-soft {
+      background: var(--blue-soft) !important;
+      border: 1px solid var(--blue-border) !important;
+      color: var(--blue) !important;
+    }
+    .pill-tag,
+    .st-badge,
+    .status-pill,
+    .t-badge {
+      border-radius: 4px !important;
+      font-weight: 600 !important;
+    }
+    .pill-blue {
+      background: var(--blue-soft) !important;
+      color: var(--blue) !important;
+      border: 1px solid var(--blue-border) !important;
+    }
+
+    /* 3. 所有筛选条（看板 / 盘点 / 物资库）全部升级为考勤同款「单行底线标签」 */
+    .filter-strip {
+      display: flex !important;
+      align-items: center !important;
+      gap: 18px !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0 !important;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .fpill {
+      appearance: none;
+      border: none !important;
+      border-bottom: 2px solid transparent !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--ink-sec) !important;
+      padding: 7px 2px 8px !important;
+      margin-bottom: -1px !important;
+      min-height: 34px !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      white-space: nowrap !important;
+      flex-shrink: 0;
+    }
+    .fpill:hover {
+      color: var(--ink) !important;
+    }
+    .fpill.active {
+      color: var(--ink) !important;
+      font-weight: 800 !important;
+      border-bottom-color: var(--blue) !important;
+      background: transparent !important;
+    }
+    .fpill.red-tint.active {
+      color: #C23B2B !important;
+      border-bottom-color: #C23B2B !important;
+    }
+    .fpill.amber-tint.active {
+      color: #B45309 !important;
+      border-bottom-color: #B45309 !important;
+    }
+    #dashTraceToggleBtn {
+      margin-left: auto;
+      font-size: 12px !important;
+      color: var(--ink-muted) !important;
+    }
+    #dashTraceToggleBtn.active {
+      color: var(--blue) !important;
+      border-bottom-color: var(--blue) !important;
+    }
+
+    /* 4. 全局去悬浮大圆角白卡与重阴影：统一为清晰细线建筑面板 */
+    .w-card,
+    .st-bar-card,
+    .slip-card,
+    .cat-card,
+    .t-card,
+    .st-card {
+      border-radius: 6px !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: none !important;
+      background: var(--surface) !important;
+    }
+
+    /* 5. TAB 1 看板：紧凑高档指标栏 + 细线趋势卡片 */
+    .dash-overview-row {
+      gap: 12px !important;
+      margin-bottom: 18px !important;
+    }
+    .dash-overview-row > .w-card {
+      padding: 14px 18px !important;
+    }
+    .kpi-triple {
+      gap: 0 !important;
+    }
+    .kpi-cell {
+      border-radius: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      border-right: 1px solid var(--hairline) !important;
+      padding: 8px 10px !important;
+    }
+    .kpi-cell:last-child {
+      border-right: none !important;
+    }
+    .kpi-cell:hover {
+      background: var(--surface-soft) !important;
+    }
+    .kpi-big {
+      font-size: 28px !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.03em;
+    }
+    .section-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px !important;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 14.5px !important;
+      font-weight: 800 !important;
+      color: var(--ink) !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding-bottom: 6px;
+    }
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      background: var(--blue);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+    .t-card {
+      border-left: 2.5px solid #CBD3E1 !important;
+      transition: border-color 0.14s ease, background 0.14s ease !important;
+    }
+    .t-card:hover {
+      border-color: var(--border-strong) !important;
+      border-left-color: var(--blue) !important;
+      background: #FCFDFE !important;
+    }
+    .t-card .mini-bar,
+    .macro-bar.cons {
+      border-radius: 2px 2px 0 0 !important;
+    }
+    .macro-bar.deliv {
+      border-radius: 2px 2px 0 0 !important;
+    }
+
+    /* 6. TAB 3 每周库存盘点：细线通透双栏 + 左侧强调选中线 */
+    .st-shell {
+      padding: 12px 16px 0 !important;
+    }
+    .st-bar-card {
+      padding: 12px 14px 0 !important;
+      margin-bottom: 12px !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+    .st-toolbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .st-toolbar .filter-strip {
+      border-bottom: none !important;
+    }
+    .st-toolbar-right {
+      padding-bottom: 6px;
+    }
+    .st-search-box {
+      border-radius: 5px !important;
+      border: 1px solid var(--border-strong) !important;
+      background: #FFFFFF !important;
+      box-shadow: none !important;
+    }
+    .st-card {
+      border-left: 2.5px solid transparent !important;
+      transition: border-color 0.12s, background 0.12s !important;
+    }
+    .st-card:hover {
+      border-color: var(--border-strong) !important;
+      border-left-color: #9AA6B8 !important;
+      box-shadow: none !important;
+    }
+    .st-card.selected {
+      border-color: var(--border-strong) !important;
+      border-left: 3px solid var(--blue) !important;
+      background: var(--blue-soft) !important;
+      box-shadow: none !important;
+    }
+    .st-workbench {
+      border-radius: 6px !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: none !important;
+      background: #FFFFFF !important;
+    }
+    .wb-stepper,
+    .wb-step-btn,
+    .wb-frac-btn,
+    .wb-submit-btn {
+      border-radius: 5px !important;
+      box-shadow: none !important;
+    }
+    .wb-submit-btn {
+      background: var(--ink) !important;
+    }
+    .wb-submit-btn:active {
+      background: var(--blue) !important;
+    }
+    .wb-frac-btn.active {
+      background: var(--ink) !important;
+      border-color: var(--ink) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* 7. TAB 4 送货台账留底：左侧藏青色竖线分组 + 干净细线明细格 */
+    .slip-card {
+      border-left: 3px solid var(--blue) !important;
+      padding: 14px 16px !important;
+      margin-bottom: 12px !important;
+    }
+    .slip-line {
+      border-radius: 4px !important;
+      border: 1px solid var(--hairline) !important;
+      background: #FAFBFD !important;
+      box-shadow: none !important;
+    }
+
+    /* 8. TAB 5 物资库与备份：细线统计条 + 干净目录列表 */
+    .cat-top-row {
+      gap: 12px !important;
+      margin-bottom: 14px !important;
+    }
+    .cat-stat-card {
+      padding: 12px 14px !important;
+    }
+    .cat-stat-cell {
+      border-radius: 0 !important;
+      border-right: 1px solid var(--hairline);
+    }
+    .cat-stat-cell:last-child {
+      border-right: none;
+    }
+    .cat-backup-card {
+      padding: 14px 16px !important;
+    }
+    .cat-filter-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px !important;
+      padding-bottom: 0 !important;
+    }
+    .cat-filter-bar .filter-strip {
+      border-bottom: none !important;
+    }
+    .cat-search-box {
+      margin-bottom: 6px;
+    }
+    .cat-card {
+      border-left: 2.5px solid #CBD3E1 !important;
+      padding: 10px 14px !important;
+    }
+    .cat-card:hover {
+      border-left-color: var(--blue) !important;
+      background: #FCFDFE !important;
+    }
+
+    /* 9. 底部导航（外屏）与模态框同步利落建筑风 */
+    .bottom-nav {
+      background: rgba(247, 248, 250, 0.96) !important;
+      border-top: 1px solid var(--border) !important;
+    }
+    .bnav-btn {
+      border-radius: 6px !important;
+    }
+    .modal-card,
+    .sheet-card {
+      border-radius: 8px !important;
+      border: 1px solid var(--border-strong) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -2503,7 +2874,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.0 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.1 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -2622,7 +2993,7 @@
             <header class="iss-topbar">
               <div class="iss-title-wrap">
                 <span class="iss-title"><i class="iss-diamond"></i><span>定时领料发料</span></span>
-                <button type="button" class="iss-ver-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.0 归位</button>
+                <button type="button" class="iss-ver-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.1 归位</button>
                 <span class="iss-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</span>
               </div>
               <div class="iss-top-actions">
@@ -2662,7 +3033,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.0 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.1 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -2733,7 +3104,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.0 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.1 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -2758,7 +3129,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.0 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.1 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
