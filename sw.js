@@ -1,9 +1,7 @@
-/* 食堂物资管家 · 离线缓存 Service Worker (v6.0)
- * 策略：Cache-First（本地缓存优先秒开）+ 后台静默拉新（Stale-While-Revalidate）
- * 效果：库房无信号、飞行模式、或 GitHub Pages 抽风时 0 延迟秒开绝不白屏；
- * 有网时后台静默更新缓存，并在新版激活后自动热更新。
+/* 食堂物资管家 · PWA 缓存优先秒开 + 后台自动热更新 (v6.1)
+ * 每次发版必须递增 CACHE_NAME 版本号，触发浏览器与 iOS 主屏幕应用自动更新。
  */
-const CACHE_NAME = 'canteen-butler-v6.0';
+const CACHE_NAME = 'canteen-butler-v6.1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,7 +11,12 @@ const CORE_ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS))
+      .then(cache => Promise.all(
+        CORE_ASSETS.map(url =>
+          fetch(new Request(url, { cache: 'reload' }))
+            .then(res => (res && res.ok ? cache.put(url, res) : null))
+        )
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -32,32 +35,20 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
 
   const isNav = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
 
   event.respondWith(
     caches.match(req).then(cached => {
-      const fetchPromise = fetch(req, { cache: 'no-cache' }).then(res => {
-        if (res && res.ok) {
+      if (cached) return cached;
+      return fetch(req).then(res => {
+        if (res && res.ok && res.type === 'basic') {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => {
-            c.put(req, copy.clone());
-            if (isNav) {
-              c.put('./index.html', copy.clone());
-              c.put('./', copy);
-            }
-          });
+          caches.open(CACHE_NAME).then(c => c.put(req, copy));
         }
         return res;
-      }).catch(() => null);
-
-      if (cached) {
-        event.waitUntil(fetchPromise);
-        return cached;
-      }
-
-      return fetchPromise.then(res => {
-        if (res) return res;
+      }).catch(() => {
         if (isNav) {
           return caches.match('./index.html').then(r => r || caches.match('./'));
         }
