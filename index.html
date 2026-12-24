@@ -1340,45 +1340,48 @@
       .page-header { padding-right: 78px; }
       .bottom-nav { display: none; }
 
+      /* 一体式无缝左侧导航栏：取消悬浮胶囊与割裂大白边，与主界面自然融为一体 */
       .rail-col {
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
-        width: 62px;
+        justify-content: flex-start;
+        width: 56px;
         flex-shrink: 0;
-        padding: 12px 0 calc(12px + var(--safe-bottom)) 8px;
+        background: #F7F7F8;
+        border-right: 1px solid #E5E7EB;
+        padding: 18px 0 calc(14px + var(--safe-bottom));
         z-index: 40;
       }
       .rail-pill {
-        width: 52px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 26px;
-        box-shadow: var(--shadow-md);
-        padding: 10px 5px;
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
       }
       .rail-btn {
         appearance: none;
         border: none;
         background: transparent;
-        color: var(--ink-muted);
+        color: #71717A;
         width: 40px;
         height: 40px;
-        border-radius: 13px;
+        border-radius: 9px;
         display: flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
         position: relative;
-        transition: all 0.15s ease;
+        transition: all 0.14s ease;
       }
-      .rail-btn:hover { background: var(--surface-soft); color: var(--ink); }
-      .rail-btn.active { background: var(--blue-soft); color: var(--blue); }
+      .rail-btn:hover { background: #ECEEF2; color: #111827; }
+      .rail-btn.active { background: #18181B; color: #FFFFFF; }
       .rail-btn .nav-dot { top: 2px; right: 2px; }
 
       .page-scroll { padding: 14px 12px calc(22px + var(--safe-bottom)) 14px; }
@@ -2136,6 +2139,9 @@
       background: #FAFAFA;
       min-height: 44px;
     }
+    @media (min-width: 640px) {
+      .iss-filterbar { padding-right: 78px; }
+    }
     .iss-tabs {
       display: flex;
       align-items: stretch;
@@ -2319,7 +2325,9 @@
       white-space: nowrap;
       transition: all 0.12s;
     }
-    .iss-pick-btn:active { background: #111827; color: #FFFFFF; border-color: #111827; }
+    .iss-pick-btn:active:not(:disabled) { background: #111827; color: #FFFFFF; border-color: #111827; }
+    .iss-pick-btn:disabled { background: #F9FAFB; border-color: #E5E7EB; color: #9CA3AF; cursor: not-allowed; }
+    .iss-step-b:disabled { color: #D1D5DB; cursor: not-allowed; }
 
     .iss-inline-step {
       display: inline-flex;
@@ -2447,7 +2455,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.8 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.9 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -2571,7 +2579,7 @@
             <header class="iss-topbar">
               <div class="iss-title-wrap">
                 <span class="iss-title">定时领料发料</span>
-                <button type="button" class="iss-ver-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.8 归位</button>
+                <button type="button" class="iss-ver-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.9 归位</button>
                 <span class="iss-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</span>
               </div>
               <div class="iss-top-actions">
@@ -2611,7 +2619,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.8 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.9 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -2682,7 +2690,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.8 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.9 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -2707,7 +2715,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.8 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.9 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -4868,13 +4876,33 @@
         return round2(qty);
       }
 
+      function getMaxIssueQty(it) {
+        if (!it) return 0;
+        const a = analyzeItem(it);
+        if (a.currentStock <= 0.001) return 0;
+        if (it.packSize && it.packSize > 0 && it.looseUnit) {
+          return Math.max(0, Math.floor(a.currentStock * it.packSize + 0.001));
+        }
+        if (a.currentStock < 1) return 1;
+        return Math.floor(a.currentStock + 0.001);
+      }
+
       function addToIssueBasket(itemId) {
         const it = getItem(itemId);
         if (!it) return;
         const defaultMode = (it.packSize && it.looseUnit) ? 'loose' : 'bulk';
         const defaultUnit = defaultMode === 'loose' ? it.looseUnit : it.bulkUnit;
+        const maxQty = getMaxIssueQty(it);
+        if (maxQty <= 0) {
+          showToast(`「${it.name}」当前库存为 0，无法发料`);
+          return;
+        }
         const ex = ui.issueBasket.find(x => x.itemId === itemId);
         if (ex) {
+          if (ex.qty >= maxQty) {
+            showToast(`「${it.name}」当前最多可领 ${maxQty} ${defaultUnit}`);
+            return;
+          }
           ex.qty = round2(ex.qty + 1);
         } else {
           ui.issueBasket.push({ itemId, qty: 1, mode: defaultMode, unit: defaultUnit });
@@ -4968,13 +4996,16 @@
               const packBadge = hasPack
                 ? `<button type="button" class="iss-pack-btn" data-ipack="${esc(it.id)}" title="修改每箱换算">${it.packSize}${esc(it.looseUnit)}/${esc(it.bulkUnit)}</button>`
                 : (needsPack ? `<button type="button" class="iss-pack-btn need" data-ipack="${esc(it.id)}">设箱规拆散</button>` : '');
+              const maxQty = getMaxIssueQty(it);
               const actHtml = inB
                 ? `<div class="iss-inline-step" data-istep-box="1">
                      <button type="button" class="iss-step-b" data-igdec="${esc(it.id)}">−</button>
                      <span class="iss-step-v">${fmtNum(inB.qty)}${esc(inB.unit)}</span>
-                     <button type="button" class="iss-step-b" data-iginc="${esc(it.id)}">+</button>
+                     <button type="button" class="iss-step-b" data-iginc="${esc(it.id)}"${inB.qty >= maxQty ? ' disabled' : ''}>+</button>
                    </div>`
-                : `<button type="button" class="iss-pick-btn" data-iadd-btn="${esc(it.id)}">+ 1${esc(issueUnit)}</button>`;
+                : (maxQty <= 0
+                    ? `<button type="button" class="iss-pick-btn" disabled>无库存</button>`
+                    : `<button type="button" class="iss-pick-btn" data-iadd-btn="${esc(it.id)}">+ 1${esc(issueUnit)}</button>`);
               return `
                 <div class="iss-row${inB ? ' in-basket' : ''}" data-iadd="${esc(it.id)}">
                   <div class="iss-row-top">
@@ -5027,7 +5058,7 @@
                     <div class="iss-inline-step">
                       <button type="button" class="iss-step-b" data-idec="${idx}">−</button>
                       <span class="iss-step-v">${fmtNum(line.qty)}${esc(line.unit)}</span>
-                      <button type="button" class="iss-step-b" data-iinc="${idx}">+</button>
+                      <button type="button" class="iss-step-b" data-iinc="${idx}"${line.qty >= getMaxIssueQty(it) ? ' disabled' : ''}>+</button>
                     </div>
                     <button type="button" class="iss-rm-x" data-irm="${idx}" title="移出">×</button>
                   </div>
@@ -6350,7 +6381,16 @@
         const inc = e.target.closest('[data-iinc]');
         if (inc) {
           const line = ui.issueBasket[Number(inc.dataset.iinc)];
-          if (line) { line.qty = round2(line.qty + 1); renderIssue(); }
+          if (line) {
+            const it = getItem(line.itemId);
+            const maxQty = getMaxIssueQty(it);
+            if (line.qty >= maxQty) {
+              showToast(`「${it ? it.name : ''}」最多仅剩 ${maxQty} ${line.unit}`);
+              return;
+            }
+            line.qty = round2(line.qty + 1);
+            renderIssue();
+          }
           return;
         }
         const dec = e.target.closest('[data-idec]');
