@@ -1,8 +1,9 @@
-/* 食堂物资管家 · 离线缓存 Service Worker (v5.10)
- * 策略：页面请求采用「联网优先 + 2秒超时自动回退本地缓存」，既保证有网时能拿到更新，
- * 又保证在库房无信号、飞行模式或 GitHub 抽风时 0 延迟离线秒开、绝不白屏。
+/* 食堂物资管家 · 离线缓存 Service Worker (v6.0)
+ * 策略：Cache-First（本地缓存优先秒开）+ 后台静默拉新（Stale-While-Revalidate）
+ * 效果：库房无信号、飞行模式、或 GitHub Pages 抽风时 0 延迟秒开绝不白屏；
+ * 有网时后台静默更新缓存，并在新版激活后自动热更新。
  */
-const CACHE_NAME = 'canteen-butler-v5.10';
+const CACHE_NAME = 'canteen-butler-v6.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -25,19 +26,6 @@ self.addEventListener('activate', event => {
   );
 });
 
-function fetchWithTimeout(req, ms) {
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('timeout')), ms);
-    fetch(req, { cache: 'no-cache' }).then(res => {
-      clearTimeout(timer);
-      resolve(res);
-    }, err => {
-      clearTimeout(timer);
-      reject(err);
-    });
-  });
-}
-
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -45,40 +33,36 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // 页面导航或 index.html：联网优先（2 秒超时回退本地缓存）
-  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
-    event.respondWith(
-      fetchWithTimeout(req, 2000)
-        .then(res => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => {
-              c.put('./index.html', copy.clone());
-              c.put('./', copy);
-            });
-          }
-          return res;
-        })
-        .catch(() =>
-          caches.match(req)
-            .then(r => r || caches.match('./index.html'))
-            .then(r => r || caches.match('./'))
-        )
-    );
-    return;
-  }
+  const isNav = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
 
-  // 同源静态资源（manifest.json 等）：优先读本地缓存并后台静默更新
   event.respondWith(
     caches.match(req).then(cached => {
-      const net = fetch(req).then(res => {
+      const fetchPromise = fetch(req, { cache: 'no-cache' }).then(res => {
         if (res && res.ok) {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy));
+          caches.open(CACHE_NAME).then(c => {
+            c.put(req, copy.clone());
+            if (isNav) {
+              c.put('./index.html', copy.clone());
+              c.put('./', copy);
+            }
+          });
         }
         return res;
-      }).catch(() => cached);
-      return cached || net;
+      }).catch(() => null);
+
+      if (cached) {
+        event.waitUntil(fetchPromise);
+        return cached;
+      }
+
+      return fetchPromise.then(res => {
+        if (res) return res;
+        if (isNav) {
+          return caches.match('./index.html').then(r => r || caches.match('./'));
+        }
+        return new Response('Offline', { status: 503, statusText: 'Offline' });
+      });
     })
   );
 });
