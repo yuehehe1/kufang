@@ -1329,7 +1329,13 @@
        iPhone Duo 内屏 / 宽屏自适应布局（内屏竖屏 669pt / 内屏横屏 951pt）
        ========================================================================== */
     @media (min-width: 640px) {
-      #app { flex-direction: row; }
+      /* iOS 27.3 满屏适配：横屏/内屏取消左右安全区强制留白，让内容贴边铺满 */
+      #app {
+        flex-direction: row;
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .page-inner, .st-shell { max-width: none; }
       .bottom-nav { display: none; }
 
       .rail-col {
@@ -1337,9 +1343,9 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        width: 68px;
+        width: 62px;
         flex-shrink: 0;
-        padding: 14px 0 calc(14px + var(--safe-bottom)) 12px;
+        padding: 12px 0 calc(12px + var(--safe-bottom)) 8px;
         z-index: 40;
       }
       .rail-pill {
@@ -1402,7 +1408,7 @@
       .trend-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
       .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .st-workbench { width: 296px; }
+      .st-workbench { width: 316px; }
     }
 
     @media (min-width: 1180px) {
@@ -2204,7 +2210,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.2 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.3 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -2289,7 +2295,7 @@
               <div>
                 <div class="page-title">
                   <span>定时领料发料</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.2 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.3 归位</button>
                 </div>
                 <div class="page-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</div>
               </div>
@@ -2372,7 +2378,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.2 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.3 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -2443,7 +2449,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.2 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.3 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -2468,7 +2474,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.2 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v6.3 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -4682,7 +4688,7 @@
               return `
                 <div class="issue-card${inB ? ' in-basket' : ''}" data-iadd="${esc(it.id)}">
                   <div class="issue-card-top">
-                    ${thumbHtml(it, 36)}
+                    <div class="p-thumb s32"><img src="${esc(getItemImgSrc(it))}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${getDefaultProductImage(it)}';" /></div>
                     <div class="issue-card-info">
                       <div class="issue-card-name">${esc(it.name)}</div>
                       <div class="issue-card-spec">${esc(specLabel(it))}</div>
