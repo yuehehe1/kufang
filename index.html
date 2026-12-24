@@ -1766,7 +1766,7 @@
     }
 
     /* ==========================================================================
-       v7.1 定时领料发料（TAB 2）— 对标《今日考勤》v5.0 暖宣纸编辑风
+       v7.2 定时领料发料（TAB 2）— 对标《今日考勤》v5.0 暖宣纸编辑风
        色调：暖宣纸 #F7F8FA · 纸白 #FFFFFF · 细线 #E2E6EE · 墨褐 #141923 · 焦糖铜 #1E40AF
        ========================================================================== */
     #view-issue { background: #F7F8FA; color: #141923; }
@@ -2463,7 +2463,7 @@
     }
 
     /* ==========================================================================
-       v7.1 全局统一编辑风设计系统（冷瓷白 #F7F8FA · 深墨 #141923 · 藏青蓝 #1E40AF · 零绿色）
+       v7.2 全局统一编辑风设计系统（冷瓷白 #F7F8FA · 深墨 #141923 · 藏青蓝 #1E40AF · 零绿色）
        借鉴《今日考勤》的秩序排版与呼吸感，但拥有《食堂物资管家》专属配色，全 5 页 100% 统一
        ========================================================================== */
 
@@ -2832,6 +2832,237 @@
       border: 1px solid var(--border-strong) !important;
     }
 
+
+    /* ==========================================================================
+       v7.2 全五页骨架彻底统一：完全一致的顶栏高度/位置 + 通栏细线分割 + 零割裂卡片
+       ========================================================================== */
+
+    /* 1. 五个页面顶栏 100% 对齐同一像素坐标（切 Tab 标题纹丝不动） */
+    .page-scroll {
+      padding: 0 0 calc(20px + var(--safe-bottom)) !important;
+      background: #FFFFFF !important;
+    }
+    .st-shell {
+      padding: 0 !important;
+      background: #FFFFFF !important;
+    }
+    .page-header {
+      background: #FFFFFF !important;
+      border-bottom: 1px solid #E2E6EE !important;
+      padding: 10px 18px !important;
+      margin: 0 !important;
+      min-height: 58px !important;
+      flex-shrink: 0 !important;
+      border-radius: 0 !important;
+    }
+    @media (min-width: 640px) {
+      .page-header {
+        padding: 10px 78px 10px 18px !important;
+      }
+      /* 定时领料发料顶栏已统一到全宽 page-header，右侧筛选条不再需要 78px 避让 */
+      .iss-filterbar {
+        padding-right: 16px !important;
+      }
+    }
+    .page-title {
+      font-size: 16px !important;
+      line-height: 1.25 !important;
+    }
+    .page-sub {
+      font-size: 11.5px !important;
+      margin-top: 2px !important;
+    }
+
+    /* 2. 定时领料发料（TAB 2）与每周库存盘点（TAB 3）：100% 相同的通栏细线双栏骨架 */
+    #view-issue {
+      background: #FFFFFF !important;
+    }
+    #view-issue .iss-shell {
+      flex: 1 !important;
+      min-height: 0 !important;
+    }
+    .iss-side {
+      background: #F7F8FA !important;
+      border-right: 1px solid #E2E6EE !important;
+    }
+    .iss-side-hd {
+      background: #F7F8FA !important;
+      padding: 10px 16px !important;
+    }
+    .iss-filterbar {
+      background: #FFFFFF !important;
+      border-bottom: 1px solid #E2E6EE !important;
+      min-height: 44px !important;
+      padding: 0 16px !important;
+    }
+
+    /* 每周库存盘点：去掉卡片外边距与悬浮阴影，与发料页完全同构 */
+    #view-stocktake {
+      background: #FFFFFF !important;
+    }
+    .st-body {
+      gap: 0 !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+    }
+    .st-left {
+      background: #FFFFFF !important;
+    }
+    .st-bar-card {
+      padding: 8px 16px 0 !important;
+      margin: 0 !important;
+      background: #FFFFFF !important;
+      border-bottom: 1px solid #E2E6EE !important;
+    }
+    .st-toolbar {
+      border-bottom: none !important;
+      margin-top: 4px !important;
+    }
+    .st-grid-scroll {
+      padding: 0 !important;
+    }
+    .st-grid {
+      display: grid !important;
+      gap: 0 !important;
+      padding: 0 !important;
+      background: #FFFFFF !important;
+    }
+    .st-card {
+      border-radius: 0 !important;
+      border: none !important;
+      border-right: 1px solid #E6EAF0 !important;
+      border-bottom: 1px solid #E6EAF0 !important;
+      padding: 13px 16px !important;
+      background: #FFFFFF !important;
+      position: relative;
+    }
+    .st-card:hover {
+      background: #F9FAFC !important;
+    }
+    .st-card.selected {
+      background: #EEF2FA !important;
+      border-left: none !important;
+      box-shadow: inset 3px 0 0 #1E40AF !important;
+    }
+    /* 去掉盘点卡片里的灰色胶囊角标（待盘/已盘），改为清爽文字状态 */
+    .stc-badge,
+    .st-card .pill-tag,
+    .st-card .status-pill {
+      border-radius: 3px !important;
+      padding: 1px 6px !important;
+      font-size: 11px !important;
+      background: #F2F4F8 !important;
+      color: #5C6778 !important;
+      border: 1px solid #E2E6EE !important;
+    }
+    @media (min-width: 720px) {
+      .st-workbench {
+        border-radius: 0 !important;
+        border: none !important;
+        border-left: 1px solid #E2E6EE !important;
+        background: #F7F8FA !important;
+        width: 340px !important;
+        flex-shrink: 0 !important;
+      }
+      .wb-head {
+        background: #F7F8FA !important;
+        border-bottom: 1px solid #E2E6EE !important;
+        padding: 11px 16px !important;
+      }
+    }
+
+    /* 3. 看板（TAB 1）：同样改为通栏细线分割骨架 */
+    .dash-overview-row {
+      gap: 0 !important;
+      margin-bottom: 0 !important;
+      border-bottom: 1px solid #E2E6EE !important;
+      background: #FFFFFF !important;
+    }
+    .dash-overview-row > .w-card {
+      border-radius: 0 !important;
+      border: none !important;
+      border-right: 1px solid #E2E6EE !important;
+      padding: 14px 18px !important;
+    }
+    .dash-overview-row > .w-card:last-child {
+      border-right: none !important;
+    }
+    #view-dashboard .section-bar {
+      padding: 10px 18px 0 !important;
+      margin: 0 !important;
+      background: #F7F8FA !important;
+      border-bottom: 1px solid #E2E6EE !important;
+    }
+    #view-dashboard .filter-strip {
+      border-bottom: none !important;
+    }
+    .trend-grid {
+      gap: 0 !important;
+      background: #FFFFFF !important;
+    }
+    .t-card {
+      border-radius: 0 !important;
+      border: none !important;
+      border-right: 1px solid #E6EAF0 !important;
+      border-bottom: 1px solid #E6EAF0 !important;
+      border-left: none !important;
+      padding: 14px 18px !important;
+    }
+    .t-card:hover {
+      background: #F9FAFC !important;
+      box-shadow: inset 3px 0 0 #1E40AF !important;
+    }
+
+    /* 4. 送货台账（TAB 4）与物资库（TAB 5）：同样通栏细线分割骨架 */
+    #deliveryList {
+      background: #FFFFFF !important;
+    }
+    .slip-card {
+      border-radius: 0 !important;
+      border: none !important;
+      border-bottom: 1px solid #E2E6EE !important;
+      border-left: 3px solid #1E40AF !important;
+      margin: 0 !important;
+      padding: 14px 18px !important;
+    }
+    .cat-top-row {
+      gap: 0 !important;
+      margin: 0 !important;
+      border-bottom: 1px solid #E2E6EE !important;
+    }
+    .cat-top-row > .w-card {
+      border-radius: 0 !important;
+      border: none !important;
+      border-right: 1px solid #E2E6EE !important;
+    }
+    .cat-top-row > .w-card:last-child {
+      border-right: none !important;
+    }
+    .cat-filter-bar {
+      padding: 6px 18px 0 !important;
+      margin: 0 !important;
+      background: #F7F8FA !important;
+      border-bottom: 1px solid #E2E6EE !important;
+    }
+    .cat-sections {
+      padding: 0 !important;
+    }
+    .cat-grid {
+      gap: 0 !important;
+    }
+    .cat-card {
+      border-radius: 0 !important;
+      border: none !important;
+      border-right: 1px solid #E6EAF0 !important;
+      border-bottom: 1px solid #E6EAF0 !important;
+      border-left: none !important;
+      padding: 12px 18px !important;
+    }
+    .cat-card:hover {
+      background: #F9FAFC !important;
+      box-shadow: inset 3px 0 0 #1E40AF !important;
+    }
+
   </style>
 </head>
 <body>
@@ -2874,7 +3105,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.1 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.2 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -2950,6 +3181,21 @@
 
       <!-- ==================== TAB 2：定时领料发料（v6.6 左发料单 · 右手选料 · 全散件） ==================== -->
       <section class="view-panel" id="view-issue">
+        <header class="page-header">
+          <div class="header-brand">
+            <div>
+              <div class="page-title">
+                <span>定时领料发料</span>
+                <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.2 归位</button>
+              </div>
+              <div class="page-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-white btn-sm" id="openIssueHistBtn">领料台账</button>
+            <button type="button" class="btn btn-blue btn-sm issue-basket-mobile-btn" id="openIssueWbBtn">发料单 (0)</button>
+          </div>
+        </header>
         <div class="iss-shell">
           <!-- 左侧：发料单（班次 + 科室人名 + 已选清单 + 确认扣库存） -->
           <div class="wb-backdrop" id="issueWbBackdrop"></div>
@@ -2990,17 +3236,7 @@
 
           <!-- 右侧：右手顺手选料区（全换算为最小散件单位） -->
           <div class="iss-main">
-            <header class="iss-topbar">
-              <div class="iss-title-wrap">
-                <span class="iss-title"><i class="iss-diamond"></i><span>定时领料发料</span></span>
-                <button type="button" class="iss-ver-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.1 归位</button>
-                <span class="iss-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</span>
-              </div>
-              <div class="iss-top-actions">
-                <button type="button" class="iss-flat-btn" id="openIssueHistBtn">领料台账</button>
-                <button type="button" class="iss-flat-btn primary issue-basket-mobile-btn" id="openIssueWbBtn">发料单 (0)</button>
-              </div>
-            </header>
+
 
             <div class="iss-filterbar">
               <div class="iss-tabs" id="issueFilterStrip">
@@ -3033,7 +3269,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.1 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.2 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -3104,7 +3340,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.1 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.2 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -3129,7 +3365,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.1 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.2 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
