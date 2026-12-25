@@ -1766,7 +1766,7 @@
     }
 
     /* ==========================================================================
-       v7.4 定时领料发料（TAB 2）— 对标《今日考勤》v5.0 暖宣纸编辑风
+       v7.6 定时领料发料（TAB 2）— 对标《今日考勤》v5.0 暖宣纸编辑风
        色调：暖宣纸 #F7F8FA · 纸白 #FFFFFF · 细线 #E2E6EE · 墨褐 #141923 · 焦糖铜 #1E40AF
        ========================================================================== */
     #view-issue { background: #F7F8FA; color: #141923; }
@@ -2463,7 +2463,7 @@
     }
 
     /* ==========================================================================
-       v7.4 全局统一编辑风设计系统（冷瓷白 #F7F8FA · 深墨 #141923 · 藏青蓝 #1E40AF · 零绿色）
+       v7.6 全局统一编辑风设计系统（冷瓷白 #F7F8FA · 深墨 #141923 · 藏青蓝 #1E40AF · 零绿色）
        借鉴《今日考勤》的秩序排版与呼吸感，但拥有《食堂物资管家》专属配色，全 5 页 100% 统一
        ========================================================================== */
 
@@ -2834,7 +2834,7 @@
 
 
     /* ==========================================================================
-       v7.4 全五页骨架彻底统一：完全一致的顶栏高度/位置 + 通栏细线分割 + 零割裂卡片
+       v7.6 全五页骨架彻底统一：完全一致的顶栏高度/位置 + 通栏细线分割 + 零割裂卡片
        ========================================================================== */
 
     /* 1. 五个页面顶栏 100% 对齐同一像素坐标（切 Tab 标题纹丝不动） */
@@ -3064,7 +3064,7 @@
     }
 
 
-    /* v7.4 细节清尾：彻底清零暖棕残留 + 搜索框避让右上悬浮时间胶囊 + 盘点工作台满高贴底 */
+    /* v7.6 细节清尾：彻底清零暖棕残留 + 搜索框避让右上悬浮时间胶囊 + 盘点工作台满高贴底 */
     @media (min-width: 640px) {
       .iss-filterbar {
         padding-right: 84px !important;
@@ -3085,7 +3085,7 @@
     }
 
 
-    /* v7.4 领料用时周期与无限制自由记账样式 */
+    /* v7.6 领料用时周期与无限制自由记账样式 */
     .iss-last-tag {
       font-size: 11px;
       color: #4F5B6B;
@@ -3168,6 +3168,164 @@
       white-space: nowrap;
     }
 
+
+    /* v7.6 多次大批量领用周期折算 + 易丢小件盯紧预警样式 */
+    .iss-cycle-btn {
+      appearance: none;
+      border: 1px solid #D2D9E5;
+      background: #F7F8FA;
+      color: #5C6778;
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.45;
+    }
+    .iss-cycle-btn:hover {
+      border-color: #9AA6B8;
+      color: #141923;
+    }
+    .iss-cycle-btn.watched {
+      background: #FFFBEB;
+      border-color: #F59E0B;
+      color: #B45309;
+      font-weight: 700;
+    }
+    .iss-cycle-btn.has-rule {
+      background: #EEF2FA;
+      border-color: rgba(30, 64, 175, 0.28);
+      color: #1E40AF;
+      font-weight: 700;
+    }
+    .iss-fast-warn {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: #FEF2F2;
+      border: 1px solid rgba(194, 59, 43, 0.28);
+      color: #C23B2B;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .iss-m-warn {
+      margin-top: 3px;
+      padding: 3px 6px;
+      border-radius: 3px;
+      background: #FEF2F2;
+      border-left: 2.5px solid #C23B2B;
+      color: #B91C1C;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .iss-m-expect {
+      margin-top: 2px;
+      font-size: 10.5px;
+      color: #1E40AF;
+      font-weight: 600;
+    }
+    .iss-gap-chip.fast {
+      background: #FEF2F2;
+      color: #C23B2B;
+      border: 1px solid rgba(194, 59, 43, 0.25);
+    }
+    .iss-watch-dot {
+      display: inline-block;
+      margin-right: 4px;
+      padding: 0 4px;
+      border-radius: 2px;
+      background: #FFFBEB;
+      border: 1px solid #F59E0B;
+      color: #B45309;
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .iss-watch-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid #D2D9E5;
+      border-radius: 6px;
+      background: #F7F8FA;
+      cursor: pointer;
+    }
+    .iss-watch-toggle.on {
+      background: #FFFBEB;
+      border-color: #F59E0B;
+    }
+
+
+    /* v7.6 高频物资置顶 + A-Z 拼音首字母快捷索引栏 */
+    .iss-alpha-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding: 6px 16px;
+      background: #F7F8FA;
+      border-bottom: 1px solid #E2E6EE;
+    }
+    .iss-alpha-btn {
+      appearance: none;
+      border: 1px solid #DCE2EC;
+      background: #FFFFFF;
+      color: #334155;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+    .iss-alpha-btn:hover {
+      border-color: #9AA6B8;
+      color: #141923;
+      background: #F0F2F6;
+    }
+    .iss-alpha-btn.active {
+      background: #1E40AF;
+      border-color: #1E40AF;
+      color: #FFFFFF;
+    }
+    .iss-alpha-btn.all-btn {
+      padding: 0 8px;
+      font-size: 11.5px;
+    }
+    .iss-freq-tag {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 0 5px;
+      border-radius: 3px;
+      background: #EEF2FA;
+      color: #1E40AF;
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    @media (max-height: 520px) {
+      .iss-alpha-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 4px 12px;
+      }
+      .iss-alpha-bar::-webkit-scrollbar { display: none; }
+      .iss-alpha-btn { flex-shrink: 0; height: 24px; min-width: 24px; }
+    }
+
   </style>
 </head>
 <body>
@@ -3210,7 +3368,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.4 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.6 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -3291,7 +3449,7 @@
             <div>
               <div class="page-title">
                 <span>定时领料发料</span>
-                <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.4 归位</button>
+                <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.6 归位</button>
               </div>
               <div class="page-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</div>
             </div>
@@ -3347,14 +3505,16 @@
               <div class="iss-tabs" id="issueFilterStrip">
                 <button type="button" class="iss-tab active" data-if="all">全部</button>
                 <button type="button" class="iss-tab" data-if="key">重点</button>
+                <button type="button" class="iss-tab" data-if="watch" id="issWatchTabBtn">易丢盯紧</button>
                 <button type="button" class="iss-tab" data-if="bulk">粮油</button>
                 <button type="button" class="iss-tab" data-if="high_value">干货</button>
               </div>
               <div class="iss-search">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="search" id="issueSearchInput" placeholder="搜品名..." />
+                <input type="search" id="issueSearchInput" placeholder="品名/任意首字母(如jf)..." />
               </div>
             </div>
+            <div class="iss-alpha-bar" id="issueAlphaBar" aria-label="拼音首字母快捷筛选"></div>
 
             <div class="iss-grid-scroll scroll-y">
               <div class="iss-grid" id="issueGrid"></div>
@@ -3374,7 +3534,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.4 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.6 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -3445,7 +3605,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.4 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.6 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -3470,7 +3630,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.4 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.6 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -3908,6 +4068,43 @@
     </div>
   </div>
 
+
+  <!-- 弹窗：设置易丢盯紧与单件正常耐用天数（v7.6） -->
+  <div class="modal-bg" id="cycleRuleModal">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-hd">
+        <div class="modal-title" id="cycleRuleTitle">领用周期与防丢盯紧</div>
+        <button type="button" class="modal-x" data-close="cycleRuleModal">✕</button>
+      </div>
+      <div class="modal-bd" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="iss-watch-toggle" id="cycleWatchToggle">
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:#141923;">标为「易丢盯紧」小件</div>
+            <div style="font-size:11.5px;color:#5C6778;margin-top:2px;">归入「易丢盯紧」专区，方便专门盯着不太费的小调料</div>
+          </div>
+          <input type="checkbox" id="cycleWatchChk" style="width:18px;height:18px;accent-color:#1E40AF;pointer-events:none;" />
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#4F5B6B;margin-bottom:6px;" id="cycleUnitPrompt">每 1 桶 正常大约能用几天（选填）</div>
+          <div class="iss-rect-grid" id="cycleDayPresets" style="margin-bottom:8px;">
+            <button type="button" class="iss-rect-btn" data-cd="0">不设</button>
+            <button type="button" class="iss-rect-btn" data-cd="1">1天</button>
+            <button type="button" class="iss-rect-btn" data-cd="2">2天</button>
+            <button type="button" class="iss-rect-btn" data-cd="3">3天</button>
+            <button type="button" class="iss-rect-btn" data-cd="5">5天</button>
+            <button type="button" class="iss-rect-btn" data-cd="7">7天</button>
+            <button type="button" class="iss-rect-btn" data-cd="10">10天</button>
+            <button type="button" class="iss-rect-btn" data-cd="15">15天</button>
+            <button type="button" class="iss-rect-btn" data-cd="30">30天</button>
+          </div>
+          <input type="number" id="cycleDaysInput" min="0" step="0.5" placeholder="留空或填 0 表示仅记录时间不设天数" style="width:100%;border:1px solid #CBD3E1;border-radius:5px;padding:8px 10px;font-size:16px;color:#141923;" />
+        </div>
+        <div id="cycleRulePreview" style="font-size:12px;color:#1E40AF;background:#EEF2FA;padding:8px 10px;border-radius:5px;line-height:1.45;"></div>
+        <button type="button" class="iss-confirm-btn" id="saveCycleRuleBtn">保存规则</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 弹窗：领料台账与科室统计（v6.0） -->
   <div class="modal-bg" id="issueHistoryModal">
     <div class="modal-card" style="max-width:600px;">
@@ -3927,6 +4124,7 @@
               <button type="button" class="fpill" data-hr="7d">近7天</button>
               <button type="button" class="fpill" data-hr="all">全部</button>
             </div>
+            <button type="button" class="btn btn-white btn-sm" id="issHistWatchOnlyBtn" style="min-height:32px;padding:3px 9px;font-size:12px;">仅看易丢</button>
             <select id="issHistDeptSel" style="min-height:32px;padding:3px 9px;border-radius:5px;border:1px solid var(--border-strong);background:var(--surface);font-size:16px;color:var(--ink);">
               <option value="all">全部科室</option>
             </select>
@@ -4506,9 +4704,11 @@
         issueStaffId: 'emp_01',
         issueFilter: 'all',
         issueSearch: '',
+        issueAlpha: '',
         issueBasket: [],
         issHistRange: 'today',
         issHistMode: 'log',
+        issHistWatchOnly: false,
         issHistDept: 'all'
       };
 
@@ -5662,10 +5862,10 @@
         return '';
       }
 
-      // 构建每项物资的按时间正序领料链，精准计算相邻两次领料的用时间隔
+      // 构建每项物资的按时间正序领料链：精准计算相邻两次领料的用时间隔、上次领用数量及折合单件用时
       function buildItemIssueTimeline() {
         const byItem = Object.create(null);
-        const gapLookup = Object.create(null); // key: `${issueId}_${itemId}` -> { gapMs, prevShort }
+        const gapLookup = Object.create(null);
         const valid = [...(state.issues || [])]
           .filter(x => !x.voided)
           .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
@@ -5676,6 +5876,14 @@
             const arr = byItem[l.itemId];
             const prev = arr.length ? arr[arr.length - 1] : null;
             const gapMs = (prev && ts && prev.timestamp) ? Math.max(0, ts - prev.timestamp) : null;
+            const prevQty = prev ? (Number(prev.qty) || 1) : null;
+            const prevUnit = prev ? prev.unit : '';
+            const gapDays = gapMs != null ? (gapMs / 86400000) : null;
+            const perUnitDays = (gapDays != null && prevQty > 0) ? (gapDays / prevQty) : null;
+            const itObj = getItem(l.itemId);
+            const expectedPerUnit = itObj && Number(itObj.daysPerUnit) > 0 ? Number(itObj.daysPerUnit) : 0;
+            const expectedTotalDays = (expectedPerUnit > 0 && prevQty > 0) ? round1(expectedPerUnit * prevQty) : 0;
+            const isFast = !!(expectedTotalDays > 0 && gapDays != null && gapDays < expectedTotalDays * 0.85);
             const entry = {
               issueId: r.id,
               itemId: l.itemId,
@@ -5689,17 +5897,88 @@
               shift: r.shift,
               qty: l.qty,
               unit: l.unit,
-              gapMs
+              gapMs,
+              prevQty,
+              prevUnit,
+              perUnitDays,
+              expectedTotalDays,
+              isFast
             };
             arr.push(entry);
             gapLookup[`${r.id}_${l.itemId}`] = {
               gapMs,
+              prevQty,
+              prevUnit,
+              perUnitDays,
+              expectedTotalDays,
+              isFast,
               prevShort: prev ? prev.shortTime : ''
             };
           });
         });
         return { byItem, gapLookup };
       }
+
+      function round1(n) { return Math.round((Number(n) || 0) * 10) / 10; }
+
+      // 128 个库房高频汉字精准拼音首字母映射（含多音字：豉c、调t、乐l、干g、卜b、芥j、唛m、蚝h等）+ 通用中文首字母兜底
+      const PY_EXACT = {
+        '一':'y','三':'s','东':'d','丝':'s','乐':'l','九':'j','乳':'r','伊':'y','例':'l','侯':'h',
+        '凤':'f','剂':'j','十':'s','南':'n','卜':'b','卤':'l','双':'s','口':'k','古':'g','吉':'j',
+        '味':'w','和':'h','品':'p','唛':'m','喜':'x','士':'s','天':'t','头':'t','妈':'m','安':'a',
+        '家':'j','川':'c','巴':'b','干':'g','打':'d','抽':'c','排':'p','日':'r','晋':'j','末':'m',
+        '本':'b','条':'t','来':'l','松':'s','果':'g','柱':'z','标':'b','棘':'j','椒':'j','段':'d',
+        '母':'m','汁':'z','沙':'s','油':'y','泡':'p','海':'h','润':'r','港':'g','湘':'x','烧':'s',
+        '牌':'p','狮':'s','玉':'y','球':'q','琪':'q','甜':'t','生':'s','番':'f','疆':'j','盐':'y',
+        '竹':'z','笋':'s','米':'m','粉':'f','粒':'l','粤':'y','精':'j','糖':'t','紫':'z','红':'h',
+        '罐':'g','美':'m','羹':'g','老':'l','耳':'e','胡':'h','腐':'f','膨':'p','芝':'z','芥':'j',
+        '花':'h','芽':'y','茄':'q','菜':'c','萝':'l','蒜':'s','蒸':'z','蓉':'r','蚝':'h','角':'j',
+        '调':'t','豆':'d','豉':'c','辣':'l','酒':'j','酥':'s','酱':'j','酵':'j','酸':'s','醋':'c',
+        '金':'j','银':'y','锅':'g','门':'m','雪':'x','面':'m','顺':'s','馅':'x','馆':'g','香':'x',
+        '骨':'g','鱼':'y','鲜':'x','鸡':'j','麦':'m','麻':'m','黄':'h','龙':'l'
+      };
+      const PY_BOUNDARIES = [
+        ['a','阿'],['b','芭'],['c','擦'],['d','搭'],['e','蛾'],['f','发'],['g','噶'],['h','哈'],
+        ['j','击'],['k','喀'],['l','垃'],['m','妈'],['n','拿'],['o','哦'],['p','啪'],['q','期'],
+        ['r','然'],['s','撒'],['t','塌'],['w','挖'],['x','昔'],['y','压'],['z','匝']
+      ];
+      function getCharInitial(ch) {
+        if (PY_EXACT[ch]) return PY_EXACT[ch];
+        if (/[a-zA-Z0-9]/.test(ch)) return ch.toLowerCase();
+        if (!/[\u4e00-\u9fff]/.test(ch)) return '';
+        let res = '';
+        for (let i = 0; i < PY_BOUNDARIES.length; i++) {
+          if (ch.localeCompare(PY_BOUNDARIES[i][1], 'zh-CN') >= 0) res = PY_BOUNDARIES[i][0];
+          else break;
+        }
+        return res;
+      }
+      function getPinyinInitials(str) {
+        let out = '';
+        for (const ch of String(str || '')) out += getCharInitial(ch);
+        return out;
+      }
+      function isSubseq(needle, hay) {
+        let j = 0;
+        for (let i = 0; i < hay.length && j < needle.length; i++) {
+          if (hay[i] === needle[j]) j++;
+        }
+        return j === needle.length;
+      }
+      function matchesPinyinQuery(it, rawKw) {
+        const kw = (rawKw || '').trim().toLowerCase();
+        if (!kw) return true;
+        const nameLow = (it.name || '').toLowerCase();
+        if (nameLow.includes(kw)) return true;
+        if ((it.barcode || '').toLowerCase().includes(kw)) return true;
+        if (/^[a-z0-9]+$/.test(kw)) {
+          const py = getPinyinInitials(it.name);
+          if (py.includes(kw)) return true;
+          if (kw.length >= 2 && isSubseq(kw, py)) return true;
+        }
+        return false;
+      }
+
 
       function addToIssueBasket(itemId) {
         const it = getItem(itemId);
@@ -5777,26 +6056,69 @@
           b.classList.toggle('active', b.dataset.if === ui.issueFilter);
         });
 
-        // 左侧物资网格
-        const kw = (ui.issueSearch || '').trim().toLowerCase();
-        const list = state.items.filter(it => {
-          if (ui.issueFilter === 'key' && !it.isKey) return false;
-          if (ui.issueFilter === 'bulk' && it.category !== 'bulk') return false;
-          if (ui.issueFilter === 'high_value' && it.category !== 'high_value') return false;
-          if (kw && !it.name.toLowerCase().includes(kw) && !(it.barcode || '').toLowerCase().includes(kw)) return false;
-          return true;
-        });
+        // 更新「易丢盯紧」标签人数/项数
+        const watchCnt = state.items.filter(x => x.watchSmall).length;
+        const wTab = document.getElementById('issWatchTabBtn');
+        if (wTab) wTab.textContent = watchCnt > 0 ? `易丢盯紧 ${watchCnt}` : '易丢盯紧';
 
         const basketMap = Object.create(null);
         ui.issueBasket.forEach(b => { basketMap[b.itemId] = b; });
         const { byItem: issueTimeline } = buildItemIssueTimeline();
         const nowMs = Date.now();
 
+        // 计算分类后的基础列表，用于生成 A-Z 有效字母索引条
+        const catItems = state.items.filter(it => {
+          if (ui.issueFilter === 'key' && !it.isKey) return false;
+          if (ui.issueFilter === 'watch' && !it.watchSmall) return false;
+          if (ui.issueFilter === 'bulk' && it.category !== 'bulk') return false;
+          if (ui.issueFilter === 'high_value' && it.category !== 'high_value') return false;
+          return true;
+        });
+        const availLetters = new Set();
+        catItems.forEach(it => {
+          for (const ch of getPinyinInitials(it.name)) {
+            if (ch >= 'a' && ch <= 'z') availLetters.add(ch.toUpperCase());
+          }
+        });
+        const alphaBar = document.getElementById('issueAlphaBar');
+        if (alphaBar) {
+          const letters = Array.from(availLetters).sort();
+          alphaBar.innerHTML =
+            `<button type="button" class="iss-alpha-btn all-btn${!ui.issueAlpha ? ' active' : ''}" data-ialpha="">全部</button>` +
+            letters.map(L => `<button type="button" class="iss-alpha-btn${ui.issueAlpha === L ? ' active' : ''}" data-ialpha="${L}">${L}</button>`).join('');
+        }
+
+        // 拼音任意字首字母筛选 + 高频物资自动置顶排序
+        const kw = (ui.issueSearch || '').trim().toLowerCase();
+        const list = catItems.filter(it => {
+          if (ui.issueAlpha) {
+            const py = getPinyinInitials(it.name);
+            if (!py.includes(ui.issueAlpha.toLowerCase())) return false;
+          }
+          if (kw && !matchesPinyinQuery(it, kw)) return false;
+          return true;
+        });
+        // 高频领用物资自动排在最前面（领料次数多 -> 最近领用 -> 重点 -> 原序）
+        const orderIdx = Object.create(null);
+        state.items.forEach((x, idx) => { orderIdx[x.id] = idx; });
+        list.sort((a, b) => {
+          const ha = issueTimeline[a.id] || [];
+          const hb = issueTimeline[b.id] || [];
+          if (hb.length !== ha.length) return hb.length - ha.length;
+          const ta = ha.length ? (ha[ha.length - 1].timestamp || 0) : 0;
+          const tb = hb.length ? (hb[hb.length - 1].timestamp || 0) : 0;
+          if (tb !== ta) return tb - ta;
+          if (!!b.isKey !== !!a.isKey) return b.isKey ? 1 : -1;
+          return (orderIdx[a.id] || 0) - (orderIdx[b.id] || 0);
+        });
+
         const grid = document.getElementById('issueGrid');
         if (grid) {
           if (!list.length) {
             if (!state.items.length) {
               grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:32px 12px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div>当前物资库为空，可一键载入已整理好的 53 项库房物资</div><button type="button" class="btn btn-blue btn-sm" id="loadPresetFromIssueBtn">一键载入 53 项库房物资</button></div>';
+            } else if (ui.issueFilter === 'watch') {
+              grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:36px 16px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:12px;"><div>还没有标记「易丢盯紧」的小件物资<br>可在任意物资上点「设周期」单独勾选，或一键标记全部干货小料</div><button type="button" class="btn btn-blue btn-sm" id="autoWatchSmallBtn">一键标记全部干货小件为易丢盯紧</button></div>';
             } else {
               grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:32px 12px;font-size:13px;">没有匹配的物资</div>';
             }
@@ -5812,12 +6134,29 @@
               const needsPack = !hasPack && ['箱', '板', '件', '提'].includes(it.bulkUnit);
               const packBadge = hasPack
                 ? `<button type="button" class="iss-pack-btn" data-ipack="${esc(it.id)}" title="修改每箱换算">${it.packSize}${esc(it.looseUnit)}/${esc(it.bulkUnit)}</button>`
-                : (needsPack ? `<button type="button" class="iss-pack-btn need" data-ipack="${esc(it.id)}">设箱规拆散</button>` : '');
+                : (needsPack ? `<button type="button" class="iss-pack-btn need" data-ipack="${esc(it.id)}">设箱规</button>` : '');
+
+              const dpu = Number(it.daysPerUnit) > 0 ? Number(it.daysPerUnit) : 0;
+              let cycleLabel = '设周期';
+              let cycleCls = '';
+              if (it.watchSmall && dpu > 0) { cycleLabel = `盯·${dpu}天/${issueUnit}`; cycleCls = ' watched'; }
+              else if (it.watchSmall) { cycleLabel = '易丢盯紧'; cycleCls = ' watched'; }
+              else if (dpu > 0) { cycleLabel = `${dpu}天/${issueUnit}`; cycleCls = ' has-rule'; }
+              const cycleBadge = `<button type="button" class="iss-cycle-btn${cycleCls}" data-icycle="${esc(it.id)}" title="设置防丢盯紧与单件正常耐用天数">${esc(cycleLabel)}</button>`;
+
               const histArr = issueTimeline[it.id] || [];
               const lastRec = histArr.length ? histArr[histArr.length - 1] : null;
-              const lastHtml = lastRec
-                ? `<div class="iss-last-tag">上次 ${esc(lastRec.shortTime)} · 已用 <strong>${esc(fmtIssueGap(Math.max(0, nowMs - lastRec.timestamp)))}</strong></div>`
-                : `<div class="iss-last-tag none">尚无领料记录</div>`;
+              let lastHtml = `<div class="iss-last-tag none">尚无领料记录</div>`;
+              if (lastRec) {
+                const elapsedMs = Math.max(0, nowMs - lastRec.timestamp);
+                const elapsedDays = elapsedMs / 86400000;
+                const expTotal = dpu > 0 ? round1(dpu * (Number(lastRec.qty) || 1)) : 0;
+                const earlyWarn = (expTotal > 0 && elapsedDays < expTotal * 0.85)
+                  ? `<div class="iss-fast-warn">偏快 · 上次领${fmtNum(lastRec.qty)}${esc(lastRec.unit)}应够${expTotal}天</div>`
+                  : '';
+                lastHtml = `<div class="iss-last-tag">上次 ${esc(lastRec.shortTime)} (${esc(lastRec.staffName)}) 领${fmtNum(lastRec.qty)}${esc(lastRec.unit)} · 已过 <strong>${esc(fmtIssueGap(elapsedMs))}</strong></div>${earlyWarn}`;
+              }
+
               const actHtml = inB
                 ? `<div class="iss-inline-step" data-istep-box="1">
                      <button type="button" class="iss-step-b" data-igdec="${esc(it.id)}">−</button>
@@ -5830,7 +6169,7 @@
                   <div class="iss-row-top">
                     <div class="iss-row-thumb"><img src="${esc(getItemImgSrc(it))}" alt="${esc(it.name)}" onerror="this.onerror=null;this.src='${getDefaultProductImage(it)}';" /></div>
                     <div style="min-width:0;flex:1;">
-                      <div class="iss-row-name">${esc(it.name)}</div>
+                      <div class="iss-row-name">${it.watchSmall ? '<span class="iss-watch-dot">盯</span>' : ''}${esc(it.name)}${histArr.length >= 2 ? `<span class="iss-freq-tag">高频 ${histArr.length}次</span>` : ''}</div>
                       ${lastHtml}
                     </div>
                   </div>
@@ -5838,6 +6177,7 @@
                     <div class="iss-row-meta">
                       <span class="iss-row-stock">账面余 ${esc(stockDisp)}</span>
                       ${packBadge}
+                      ${cycleBadge}
                     </div>
                     <div class="iss-row-act">${actHtml}</div>
                   </div>
@@ -5867,14 +6207,28 @@
               if (!it) return '';
               const histArr = issueTimeline[it.id] || [];
               const lastRec = histArr.length ? histArr[histArr.length - 1] : null;
+              const dpu = Number(it.daysPerUnit) > 0 ? Number(it.daysPerUnit) : 0;
               const subTxt = lastRec
-                ? `上次 ${lastRec.shortTime} · 距今 ${fmtIssueGap(Math.max(0, nowMs - lastRec.timestamp))}`
+                ? `上次 ${lastRec.shortTime} (${lastRec.staffName}) 领 ${fmtNum(lastRec.qty)}${lastRec.unit} · 距今 ${fmtIssueGap(Math.max(0, nowMs - lastRec.timestamp))}`
                 : '首次登记领料时间';
+              let warnHtml = '';
+              if (lastRec && dpu > 0) {
+                const elapsedDays = Math.max(0, nowMs - lastRec.timestamp) / 86400000;
+                const expPrev = round1(dpu * (Number(lastRec.qty) || 1));
+                if (elapsedDays < expPrev * 0.85) {
+                  warnHtml = `<div class="iss-m-warn">偏快提醒：上次领 ${fmtNum(lastRec.qty)}${esc(lastRec.unit)} 应够 ${expPrev} 天，才过 ${fmtIssueGap(Math.max(0, nowMs - lastRec.timestamp))}</div>`;
+                }
+              }
+              const expectHtml = dpu > 0
+                ? `<div class="iss-m-expect">本次领 ${fmtNum(line.qty)}${esc(line.unit)} · 预计可用 ${round1(dpu * line.qty)} 天</div>`
+                : '';
               return `
                 <div class="iss-m-line">
                   <div class="iss-m-info">
-                    <div class="iss-m-name">${esc(it.name)}</div>
+                    <div class="iss-m-name">${it.watchSmall ? '<span class="iss-watch-dot">盯</span>' : ''}${esc(it.name)}</div>
                     <div class="iss-m-sub">${esc(subTxt)}</div>
+                    ${warnHtml}
+                    ${expectHtml}
                   </div>
                   <div class="iss-m-ctrl">
                     <div class="iss-inline-step">
@@ -5948,36 +6302,50 @@
         const listEl = document.getElementById('issHistList');
         if (!listEl) return;
 
+        const wOnlyBtn = document.getElementById('issHistWatchOnlyBtn');
+        if (wOnlyBtn) {
+          wOnlyBtn.classList.toggle('btn-blue', !!ui.issHistWatchOnly);
+          wOnlyBtn.classList.toggle('btn-white', !ui.issHistWatchOnly);
+        }
+
         if (ui.issHistMode === 'cycle') {
-          // 按物资看用时周期视图
+          // 按物资看用时周期视图（含多次大批量折合单件用时 & 偏快标红）
           const entries = Object.entries(byItem).map(([itemId, arr]) => {
+            const itObj = getItem(itemId);
+            if (ui.issHistWatchOnly && !(itObj && itObj.watchSmall)) return { itemId, arr: [] };
             const filtered = ui.issHistDept === 'all' ? arr : arr.filter(x => x.dept === ui.issHistDept);
-            return { itemId, arr: filtered };
+            return { itemId, itObj, arr: filtered };
           }).filter(x => x.arr.length > 0);
           entries.sort((a, b) => (b.arr[b.arr.length - 1].timestamp || 0) - (a.arr[a.arr.length - 1].timestamp || 0));
 
           if (!entries.length) {
-            listEl.innerHTML = '<div style="text-align:center;color:var(--ink-muted);padding:28px 12px;font-size:13px;">暂无物资领料记录，发料后将自动统计每次领用时间与间隔</div>';
+            listEl.innerHTML = '<div style="text-align:center;color:var(--ink-muted);padding:28px 12px;font-size:13px;">当前筛选下暂无物资领料记录</div>';
             return;
           }
           const nowMs = Date.now();
-          listEl.innerHTML = entries.map(({ itemId, arr }) => {
-            const name = (getItem(itemId) || {}).name || arr[arr.length - 1].itemName;
-            const gaps = arr.map(x => x.gapMs).filter(g => g != null && g > 0);
-            const avgText = gaps.length
-              ? `平均 ${((gaps.reduce((s, v) => s + v, 0) / gaps.length) / 86400000).toFixed(1)} 天/次`
-              : `已领 ${arr.length} 次 · 距今 ${fmtIssueGap(Math.max(0, nowMs - arr[arr.length - 1].timestamp))}`;
+          listEl.innerHTML = entries.map(({ itemId, itObj, arr }) => {
+            const name = (itObj && itObj.name) || arr[arr.length - 1].itemName;
+            const unit = arr[arr.length - 1].unit || '';
+            const perUnitArr = arr.map(x => x.perUnitDays).filter(v => v != null && v > 0);
+            const avgText = perUnitArr.length
+              ? `实测 ${(perUnitArr.reduce((s, v) => s + v, 0) / perUnitArr.length).toFixed(1)} 天/${unit}`
+              : `上次领 ${fmtNum(arr[arr.length - 1].qty)}${unit} · 已过 ${fmtIssueGap(Math.max(0, nowMs - arr[arr.length - 1].timestamp))}`;
             const rev = [...arr].reverse();
             return `
               <div class="iss-cycle-card">
                 <div class="iss-cycle-hd">
-                  <span class="iss-cycle-name">${esc(name)}</span>
+                  <span class="iss-cycle-name">${itObj && itObj.watchSmall ? '<span class="iss-watch-dot">盯</span>' : ''}${esc(name)}</span>
                   <span class="iss-cycle-avg">${esc(avgText)}</span>
                 </div>
                 ${rev.map(rec => {
-                  const gapTag = rec.gapMs != null
-                    ? `<span class="iss-gap-chip">距上次 ${esc(fmtIssueGap(rec.gapMs))}</span>`
-                    : `<span class="iss-gap-chip first">首次领用</span>`;
+                  let gapTag = `<span class="iss-gap-chip first">首次领用</span>`;
+                  if (rec.gapMs != null) {
+                    const perTxt = (rec.prevQty > 1 && rec.perUnitDays != null)
+                      ? ` · 合${rec.perUnitDays.toFixed(1)}天/${rec.prevUnit}`
+                      : '';
+                    const fastPrefix = rec.isFast ? '偏快 ' : '';
+                    gapTag = `<span class="iss-gap-chip${rec.isFast ? ' fast' : ''}">${fastPrefix}距上次 ${esc(fmtIssueGap(rec.gapMs))}${esc(perTxt)}</span>`;
+                  }
                   return `
                     <div class="iss-cycle-row">
                       <span class="iss-cycle-time">${esc(rec.date)} ${esc(rec.time)} · ${esc(rec.dept)}·${esc(rec.staffName)}</span>
@@ -6017,12 +6385,18 @@
                 <div class="iss-hist-lines">
                   ${(r.lines || []).map(l => {
                     const g = gapLookup[`${r.id}_${l.itemId}`];
-                    const gBadge = (!r.voided && g)
-                      ? (g.gapMs != null
-                          ? `<span class="iss-gap-chip">距上次 ${esc(fmtIssueGap(g.gapMs))}</span>`
-                          : `<span class="iss-gap-chip first">首次领用</span>`)
-                      : '';
-                    return `<span class="iss-hist-item">${esc(l.itemName)} × ${fmtNum(l.qty)}${esc(l.unit)}${gBadge}</span>`;
+                    const itObj = getItem(l.itemId);
+                    if (ui.issHistWatchOnly && !(itObj && itObj.watchSmall)) return '';
+                    let gBadge = '';
+                    if (!r.voided && g) {
+                      if (g.gapMs != null) {
+                        const perTxt = (g.prevQty > 1 && g.perUnitDays != null) ? `·合${g.perUnitDays.toFixed(1)}天/${g.prevUnit}` : '';
+                        gBadge = `<span class="iss-gap-chip${g.isFast ? ' fast' : ''}">${g.isFast ? '偏快 ' : ''}距上次 ${esc(fmtIssueGap(g.gapMs))}${esc(perTxt)}</span>`;
+                      } else {
+                        gBadge = `<span class="iss-gap-chip first">首次领用</span>`;
+                      }
+                    }
+                    return `<span class="iss-hist-item">${itObj && itObj.watchSmall ? '<span class="iss-watch-dot">盯</span>' : ''}${esc(l.itemName)} × ${fmtNum(l.qty)}${esc(l.unit)}${gBadge}</span>`;
                   }).join('')}
                 </div>
                 ${r.note ? `<div style="font-size:11.5px;color:var(--ink-muted);">备注：${esc(r.note)}</div>` : ''}
@@ -7174,6 +7548,19 @@
       });
       document.getElementById('issueSearchInput').addEventListener('input', e => {
         ui.issueSearch = e.target.value;
+        if (ui.issueSearch.trim()) ui.issueAlpha = '';
+        renderIssue();
+      });
+      document.getElementById('issueAlphaBar').addEventListener('click', e => {
+        const b = e.target.closest('[data-ialpha]');
+        if (!b) return;
+        const val = b.dataset.ialpha || '';
+        ui.issueAlpha = (val && ui.issueAlpha === val) ? '' : val;
+        if (ui.issueAlpha) {
+          ui.issueSearch = '';
+          const inp = document.getElementById('issueSearchInput');
+          if (inp) inp.value = '';
+        }
         renderIssue();
       });
       let packEditItemId = null;
@@ -7222,12 +7609,96 @@
         showToast(`已设置「${it.name}」为 ${num}${packEditUnit}/${it.bulkUnit}`);
       });
 
+      let cycleEditItemId = null;
+      function updateCycleRulePreview() {
+        const it = getItem(cycleEditItemId);
+        const unit = it ? ((it.packSize && it.looseUnit) ? it.looseUnit : it.bulkUnit) : '件';
+        const d = Number(document.getElementById('cycleDaysInput').value) || 0;
+        const pEl = document.getElementById('cycleRulePreview');
+        if (!pEl) return;
+        if (d > 0) {
+          pEl.textContent = `生效后：一次领 1 ${unit} 预计用 ${d} 天，一次领 3 ${unit} 预计用 ${round1(d * 3)} 天；未满周期再来领将自动亮红提醒。`;
+        } else {
+          pEl.textContent = `未设固定天数：仅精准记录每次领料时间、数量与间隔天数，不触发偏快提醒。`;
+        }
+      }
+      function openCycleRuleModal(itemId) {
+        const it = getItem(itemId);
+        if (!it) return;
+        cycleEditItemId = itemId;
+        const unit = (it.packSize && it.looseUnit) ? it.looseUnit : it.bulkUnit;
+        document.getElementById('cycleRuleTitle').textContent = `「${it.name}」周期与防丢`;
+        document.getElementById('cycleUnitPrompt').textContent = `每 1 ${unit} 正常大约能用几天（选填）`;
+        const chk = document.getElementById('cycleWatchChk');
+        chk.checked = !!it.watchSmall;
+        document.getElementById('cycleWatchToggle').classList.toggle('on', chk.checked);
+        const dVal = Number(it.daysPerUnit) > 0 ? Number(it.daysPerUnit) : 0;
+        document.getElementById('cycleDaysInput').value = dVal > 0 ? dVal : '';
+        document.querySelectorAll('#cycleDayPresets [data-cd]').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.cd) === dVal);
+        });
+        updateCycleRulePreview();
+        document.getElementById('cycleRuleModal').classList.add('open');
+      }
+      document.getElementById('cycleWatchToggle').addEventListener('click', () => {
+        const chk = document.getElementById('cycleWatchChk');
+        chk.checked = !chk.checked;
+        document.getElementById('cycleWatchToggle').classList.toggle('on', chk.checked);
+      });
+      document.getElementById('cycleDayPresets').addEventListener('click', e => {
+        const b = e.target.closest('[data-cd]');
+        if (!b) return;
+        const v = Number(b.dataset.cd);
+        document.getElementById('cycleDaysInput').value = v > 0 ? v : '';
+        document.querySelectorAll('#cycleDayPresets [data-cd]').forEach(x => x.classList.toggle('active', x === b));
+        updateCycleRulePreview();
+      });
+      document.getElementById('cycleDaysInput').addEventListener('input', () => {
+        const v = Number(document.getElementById('cycleDaysInput').value) || 0;
+        document.querySelectorAll('#cycleDayPresets [data-cd]').forEach(x => x.classList.toggle('active', Number(x.dataset.cd) === v));
+        updateCycleRulePreview();
+      });
+      document.getElementById('saveCycleRuleBtn').addEventListener('click', () => {
+        const it = getItem(cycleEditItemId);
+        if (!it) return;
+        it.watchSmall = !!document.getElementById('cycleWatchChk').checked;
+        const d = Number(document.getElementById('cycleDaysInput').value) || 0;
+        it.daysPerUnit = d > 0 ? round1(d) : null;
+        saveState();
+        document.getElementById('cycleRuleModal').classList.remove('open');
+        renderIssue();
+        showToast(`已保存「${it.name}」领用规则`);
+      });
+      document.getElementById('issHistWatchOnlyBtn').addEventListener('click', () => {
+        ui.issHistWatchOnly = !ui.issHistWatchOnly;
+        renderIssueHistory();
+      });
+
+
       document.getElementById('issueGrid').addEventListener('click', e => {
         if (e.target.closest('#loadPresetFromIssueBtn')) {
           state = buildRealState();
           saveState();
           renderAll();
           showToast('已载入 53 项库房物资');
+          return;
+        }
+        if (e.target.closest('#autoWatchSmallBtn')) {
+          let cnt = 0;
+          state.items.forEach(it => {
+            if (it.category === 'high_value' || ['盒', '瓶', '罐', '袋', '包'].includes(it.looseUnit || it.bulkUnit)) {
+              it.watchSmall = true;
+              cnt++;
+            }
+          });
+          saveState();
+          renderIssue();
+          showToast(`已将 ${cnt} 项干货/小件标为「易丢盯紧」`);
+          return;
+        }
+        const cBtn = e.target.closest('[data-icycle]');
+        if (cBtn) {
+          openCycleRuleModal(cBtn.dataset.icycle);
           return;
         }
         const pBtn = e.target.closest('[data-ipack]');
