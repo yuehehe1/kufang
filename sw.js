@@ -1,7 +1,7 @@
-/* 食堂库房随手记 · PWA 缓存优先秒开 + 后台自动热更新 (v9.1)
+/* 食堂库房随手记 · PWA 缓存优先秒开 + 后台自动热更新 (v9.3)
  * 每次发版必须递增 CACHE_NAME 版本号，触发浏览器与 iOS 主屏幕应用自动更新。
  */
-const CACHE_NAME = 'canteen-butler-v9.1';
+const CACHE_NAME = 'canteen-butler-v9.3';
 const CORE_ASSETS = [
   './',
   './index.html',
