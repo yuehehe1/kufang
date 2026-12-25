@@ -1766,7 +1766,7 @@
     }
 
     /* ==========================================================================
-       v7.6 定时领料发料（TAB 2）— 对标《今日考勤》v5.0 暖宣纸编辑风
+       v8.0 定时领料发料（TAB 2）— 对标《今日考勤》v5.0 暖宣纸编辑风
        色调：暖宣纸 #F7F8FA · 纸白 #FFFFFF · 细线 #E2E6EE · 墨褐 #141923 · 焦糖铜 #1E40AF
        ========================================================================== */
     #view-issue { background: #F7F8FA; color: #141923; }
@@ -2463,7 +2463,7 @@
     }
 
     /* ==========================================================================
-       v7.6 全局统一编辑风设计系统（冷瓷白 #F7F8FA · 深墨 #141923 · 藏青蓝 #1E40AF · 零绿色）
+       v8.0 全局统一编辑风设计系统（冷瓷白 #F7F8FA · 深墨 #141923 · 藏青蓝 #1E40AF · 零绿色）
        借鉴《今日考勤》的秩序排版与呼吸感，但拥有《食堂物资管家》专属配色，全 5 页 100% 统一
        ========================================================================== */
 
@@ -2834,7 +2834,7 @@
 
 
     /* ==========================================================================
-       v7.6 全五页骨架彻底统一：完全一致的顶栏高度/位置 + 通栏细线分割 + 零割裂卡片
+       v8.0 全五页骨架彻底统一：完全一致的顶栏高度/位置 + 通栏细线分割 + 零割裂卡片
        ========================================================================== */
 
     /* 1. 五个页面顶栏 100% 对齐同一像素坐标（切 Tab 标题纹丝不动） */
@@ -3064,7 +3064,7 @@
     }
 
 
-    /* v7.6 细节清尾：彻底清零暖棕残留 + 搜索框避让右上悬浮时间胶囊 + 盘点工作台满高贴底 */
+    /* v8.0 细节清尾：彻底清零暖棕残留 + 搜索框避让右上悬浮时间胶囊 + 盘点工作台满高贴底 */
     @media (min-width: 640px) {
       .iss-filterbar {
         padding-right: 84px !important;
@@ -3085,7 +3085,7 @@
     }
 
 
-    /* v7.6 领料用时周期与无限制自由记账样式 */
+    /* v8.0 领料用时周期与无限制自由记账样式 */
     .iss-last-tag {
       font-size: 11px;
       color: #4F5B6B;
@@ -3169,7 +3169,7 @@
     }
 
 
-    /* v7.6 多次大批量领用周期折算 + 易丢小件盯紧预警样式 */
+    /* v8.0 多次大批量领用周期折算 + 易丢小件盯紧预警样式 */
     .iss-cycle-btn {
       appearance: none;
       border: 1px solid #D2D9E5;
@@ -3261,7 +3261,7 @@
     }
 
 
-    /* v7.6 高频物资置顶 + A-Z 拼音首字母快捷索引栏 */
+    /* v8.0 高频物资置顶 + A-Z 拼音首字母快捷索引栏 */
     .iss-alpha-bar {
       flex-shrink: 0;
       display: flex;
@@ -3326,6 +3326,96 @@
       .iss-alpha-btn { flex-shrink: 0; height: 24px; min-width: 24px; }
     }
 
+
+    /* v8.0 默认领料首页 · 突出领料时间与用时 · 汇总统计与高清导出图样式 */
+    #view-issue .iss-row-stock {
+      font-size: 11px !important;
+      font-weight: 500 !important;
+      color: #8A94A6 !important;
+    }
+    #view-issue .iss-last-tag {
+      font-size: 11.5px !important;
+      color: #252E3D !important;
+      font-weight: 600 !important;
+      margin-top: 3px !important;
+    }
+    #view-issue .iss-last-tag.none {
+      color: #9AA6B8 !important;
+      font-weight: 500 !important;
+    }
+    .iss-sum-box {
+      border: 1px solid #E2E6EE;
+      border-radius: 5px;
+      background: #FFFFFF;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .iss-sum-hd {
+      padding: 8px 12px;
+      background: #F7F8FA;
+      border-bottom: 1px solid #E2E6EE;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #141923;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .iss-sum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0;
+    }
+    .iss-sum-cell {
+      padding: 8px 12px;
+      border-right: 1px solid #E6EAF0;
+      border-bottom: 1px solid #E6EAF0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .iss-sum-qty {
+      font-weight: 800;
+      color: #1E40AF;
+      white-space: nowrap;
+    }
+    .iss-shift-sec-hd {
+      font-size: 12px;
+      font-weight: 800;
+      color: #141923;
+      padding: 6px 10px;
+      background: #F2F4F8;
+      border-left: 3px solid #1E40AF;
+      margin: 10px 0 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .iss-shift-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .iss-sf-btn {
+      appearance: none;
+      border: 1px solid #D2D9E5;
+      background: #FFFFFF;
+      color: #4F5B6B;
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .iss-sf-btn.active {
+      background: #141923;
+      border-color: #141923;
+      color: #FFFFFF;
+    }
+
   </style>
 </head>
 <body>
@@ -3333,11 +3423,11 @@
     <!-- ==================== 左侧悬浮图标导航栏（内屏） ==================== -->
     <aside class="rail-col" aria-label="主导航">
       <div class="rail-pill">
-        <button type="button" class="rail-btn active" data-tab="dashboard" title="消耗与审单看板">
+        <button type="button" class="rail-btn" data-tab="dashboard" title="消耗与审单看板">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
           <span class="nav-dot" id="railAlertDot">0</span>
         </button>
-        <button type="button" class="rail-btn" data-tab="issue" title="定时领料发料">
+        <button type="button" class="rail-btn active" data-tab="issue" title="定时领料发料">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
           <span class="nav-dot" id="railIssueDot">0</span>
         </button>
@@ -3356,7 +3446,7 @@
     <!-- ==================== 主内容区 ==================== -->
     <div class="workspace">
       <!-- ==================== TAB 1：消耗与审单看板 ==================== -->
-      <section class="view-panel active" id="view-dashboard">
+      <section class="view-panel" id="view-dashboard">
         <div class="page-scroll scroll-y">
           <div class="page-inner">
             <header class="page-header">
@@ -3368,7 +3458,7 @@
                   <div class="page-title">
                     <span>消耗与审单看板</span>
                     <button type="button" class="pill-tag pill-blue" id="modeBadgeBtn" style="border:none;cursor:pointer;" title="点击切换演示样品或清空重录">4周演示中 ▾</button>
-                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.6 归位</button>
+                    <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v8.0 归位</button>
                   </div>
                   <div class="page-sub" id="dashSubText">铁路医院食堂 · 满2周统计后可按需开启缺货预警</div>
                 </div>
@@ -3443,18 +3533,19 @@
       </section>
 
       <!-- ==================== TAB 2：定时领料发料（v6.6 左发料单 · 右手选料 · 全散件） ==================== -->
-      <section class="view-panel" id="view-issue">
+      <section class="view-panel active" id="view-issue">
         <header class="page-header">
           <div class="header-brand">
             <div>
               <div class="page-title">
                 <span>定时领料发料</span>
-                <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.6 归位</button>
+                <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v8.0 归位</button>
               </div>
               <div class="page-sub" id="issueSubText">今日已发 0 单 · 午间 0 / 晚间 0</div>
             </div>
           </div>
           <div class="header-actions">
+            <button type="button" class="btn btn-white btn-sm" id="quickExportIssueImgBtn">导出今日图</button>
             <button type="button" class="btn btn-white btn-sm" id="openIssueHistBtn">领料台账</button>
             <button type="button" class="btn btn-blue btn-sm issue-basket-mobile-btn" id="openIssueWbBtn">发料单 (0)</button>
           </div>
@@ -3534,7 +3625,7 @@
               <div>
                 <div class="page-title">
                   <span>每周库存盘点</span>
-                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.6 归位</button>
+                  <button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v8.0 归位</button>
                 </div>
                 <div class="page-sub" id="stSubText">已盘 0 / 0 重点物资</div>
               </div>
@@ -3605,7 +3696,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.6 归位</button></div>
+                  <div class="page-title"><span>送货台账留底</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v8.0 归位</button></div>
                   <div class="page-sub" id="delSubText">共 0 笔 · 累计 ¥0</div>
                 </div>
               </div>
@@ -3630,7 +3721,7 @@
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
                 </div>
                 <div>
-                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v7.6 归位</button></div>
+                  <div class="page-title"><span>物资库与备份</span><button type="button" class="ver-reset-btn" data-reset-viewport="1" title="单击归位 · 双击强制刷新缓存">v8.0 归位</button></div>
                   <div class="page-sub" id="catSubText">共 0 种物资 · 0 张自定义实拍图</div>
                 </div>
               </div>
@@ -3696,12 +3787,12 @@
 
     <!-- ==================== 底部导航栏（外屏） ==================== -->
     <nav class="bottom-nav" aria-label="底部导航">
-      <button type="button" class="bnav-btn active" data-tab="dashboard">
+      <button type="button" class="bnav-btn" data-tab="dashboard">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
         <span>看板</span>
         <span class="nav-dot" id="botAlertDot">0</span>
       </button>
-      <button type="button" class="bnav-btn" data-tab="issue">
+      <button type="button" class="bnav-btn active" data-tab="issue">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
         <span>发料</span>
         <span class="nav-dot" id="botIssueDot">0</span>
@@ -4069,7 +4160,7 @@
   </div>
 
 
-  <!-- 弹窗：设置易丢盯紧与单件正常耐用天数（v7.6） -->
+  <!-- 弹窗：设置易丢盯紧与单件正常耐用天数（v8.0） -->
   <div class="modal-bg" id="cycleRuleModal">
     <div class="modal-card" style="max-width:420px;">
       <div class="modal-hd">
@@ -4105,33 +4196,65 @@
     </div>
   </div>
 
-  <!-- 弹窗：领料台账与科室统计（v6.0） -->
+  <!-- 弹窗：领料时间流水、汇总统计与图片导出（v8.0） -->
   <div class="modal-bg" id="issueHistoryModal">
-    <div class="modal-card" style="max-width:600px;">
+    <div class="modal-card" style="max-width:660px;">
       <div class="modal-hd">
-        <div class="modal-title">领料流水与科室统计</div>
-        <button type="button" class="modal-x" data-close="issueHistoryModal">✕</button>
+        <div class="modal-title">领料台账 · 流水与汇总</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn btn-blue btn-sm" id="exportIssueReportImgBtn">导出领料单图片</button>
+          <button type="button" class="modal-x" data-close="issueHistoryModal">✕</button>
+        </div>
       </div>
-      <div class="modal-bd" style="max-height:72vh;overflow-y:auto;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <div class="modal-bd" style="max-height:74vh;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
           <div class="filter-strip" id="issHistModeStrip" style="gap:14px;">
             <button type="button" class="fpill active" data-hm="log">领料流水</button>
-            <button type="button" class="fpill" data-hm="cycle">按物资看用时</button>
+            <button type="button" class="fpill" data-hm="summary">汇总统计</button>
+            <button type="button" class="fpill" data-hm="cycle">按物资用时</button>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <div class="filter-strip" id="issHistRangeStrip" style="gap:12px;">
-              <button type="button" class="fpill active" data-hr="today">今日</button>
-              <button type="button" class="fpill" data-hr="7d">近7天</button>
-              <button type="button" class="fpill" data-hr="all">全部</button>
-            </div>
-            <button type="button" class="btn btn-white btn-sm" id="issHistWatchOnlyBtn" style="min-height:32px;padding:3px 9px;font-size:12px;">仅看易丢</button>
-            <select id="issHistDeptSel" style="min-height:32px;padding:3px 9px;border-radius:5px;border:1px solid var(--border-strong);background:var(--surface);font-size:16px;color:var(--ink);">
-              <option value="all">全部科室</option>
-            </select>
+          <div class="filter-strip" id="issHistRangeStrip" style="gap:12px;">
+            <button type="button" class="fpill active" data-hr="today">今日</button>
+            <button type="button" class="fpill" data-hr="yesterday">昨日</button>
+            <button type="button" class="fpill" data-hr="7d">近7天</button>
+            <button type="button" class="fpill" data-hr="all">全部</button>
           </div>
+        </div>
+        <div class="iss-shift-filter-bar">
+          <div id="issHistShiftStrip" style="display:flex;align-items:center;gap:5px;">
+            <button type="button" class="iss-sf-btn active" data-hs="all">全天</button>
+            <button type="button" class="iss-sf-btn" data-hs="noon">午间·今晚用</button>
+            <button type="button" class="iss-sf-btn" data-hs="evening">晚间·明早午用</button>
+          </div>
+          <button type="button" class="iss-sf-btn" id="issHistWatchOnlyBtn">仅看易丢</button>
+          <select id="issHistDeptSel" style="margin-left:auto;min-height:28px;padding:2px 8px;border-radius:4px;border:1px solid var(--border-strong);background:var(--surface);font-size:16px;color:var(--ink);">
+            <option value="all">全部科室</option>
+          </select>
         </div>
         <div class="iss-hist-stats" id="issHistStats"></div>
         <div id="issHistList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：高清领料日结单长图预览与保存（v8.0） -->
+  <div class="modal-bg" id="issueImgPreviewModal">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-hd">
+        <div class="modal-title" id="issueImgPreviewTitle">领料发料日结单（高清图）</div>
+        <button type="button" class="modal-x" data-close="issueImgPreviewModal">✕</button>
+      </div>
+      <div class="modal-bd" style="max-height:76vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
+        <div style="font-size:12px;color:#4F5B6B;background:#F7F8FA;border:1px solid #E2E6EE;border-radius:5px;padding:7px 10px;">
+          提示：在 iPhone 上直接<strong>长按下方图片</strong>即可「存储到照片」或转发微信；也可点下方按钮直接下载。
+        </div>
+        <div style="border:1px solid #D2D9E5;border-radius:5px;overflow:hidden;background:#FFFFFF;">
+          <img id="issueExportImgEl" alt="领料日结单" style="display:block;width:100%;height:auto;" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-white btn-sm" data-close="issueImgPreviewModal">关闭</button>
+          <button type="button" class="btn btn-blue btn-sm" id="downloadIssuePngBtn">下载 PNG 图片</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4684,7 +4807,7 @@
       ];
 
       const ui = {
-        activeTab: 'dashboard',
+        activeTab: 'issue',
         dashFilter: 'all',
         dashShowTrace: false,
         dashOpenTraceIds: Object.create(null),
@@ -4709,6 +4832,7 @@
         issHistRange: 'today',
         issHistMode: 'log',
         issHistWatchOnly: false,
+        issHistShift: 'all',
         issHistDept: 'all'
       };
 
@@ -6128,9 +6252,10 @@
               const inB = basketMap[it.id];
               const hasPack = !!(it.packSize && it.packSize > 0 && it.looseUnit);
               const issueUnit = hasPack ? it.looseUnit : it.bulkUnit;
-              const stockDisp = hasPack
-                ? `${Math.round(a.currentStock * it.packSize)} ${it.looseUnit}`
-                : fmtQtyText(a.currentStock, it);
+              const approxCnt = hasPack
+                ? Math.max(0, Math.round(a.currentStock * it.packSize))
+                : Math.max(0, Math.round(a.currentStock));
+              const stockDisp = `${approxCnt} ${issueUnit}`;
               const needsPack = !hasPack && ['箱', '板', '件', '提'].includes(it.bulkUnit);
               const packBadge = hasPack
                 ? `<button type="button" class="iss-pack-btn" data-ipack="${esc(it.id)}" title="修改每箱换算">${it.packSize}${esc(it.looseUnit)}/${esc(it.bulkUnit)}</button>`
@@ -6175,7 +6300,7 @@
                   </div>
                   <div class="iss-row-bot">
                     <div class="iss-row-meta">
-                      <span class="iss-row-stock">账面余 ${esc(stockDisp)}</span>
+                      <span class="iss-row-stock">参考约 ${esc(stockDisp)}</span>
                       ${packBadge}
                       ${cycleBadge}
                     </div>
@@ -6255,6 +6380,49 @@
         updateIssueBasketBadge();
       }
 
+      function getFilteredIssueRows() {
+        const now = new Date();
+        const today = fmtDate(now);
+        const yest = fmtDate(new Date(now.getTime() - 86400000));
+        const cutoff7d = Date.now() - 7 * 86400000;
+        return [...(state.issues || [])]
+          .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+          .filter(x => {
+            if (ui.issHistMode !== 'cycle') {
+              if (ui.issHistRange === 'today' && x.date !== today) return false;
+              if (ui.issHistRange === 'yesterday' && x.date !== yest) return false;
+              if (ui.issHistRange === '7d' && (x.timestamp || 0) < cutoff7d) return false;
+            }
+            if (ui.issHistShift !== 'all' && x.shift !== ui.issHistShift) return false;
+            if (ui.issHistDept !== 'all' && x.dept !== ui.issHistDept) return false;
+            return true;
+          });
+      }
+
+      function aggregateIssueTotals(validRows) {
+        const map = Object.create(null);
+        validRows.forEach(r => {
+          (r.lines || []).forEach(l => {
+            const itObj = getItem(l.itemId);
+            if (ui.issHistWatchOnly && !(itObj && itObj.watchSmall)) return;
+            const key = `${l.itemId}__${l.unit}`;
+            if (!map[key]) {
+              map[key] = {
+                itemId: l.itemId,
+                itemName: (itObj && itObj.name) || l.itemName,
+                unit: l.unit,
+                totalQty: 0,
+                times: 0,
+                watchSmall: !!(itObj && itObj.watchSmall)
+              };
+            }
+            map[key].totalQty = round2(map[key].totalQty + (Number(l.qty) || 0));
+            map[key].times += 1;
+          });
+        });
+        return Object.values(map).sort((a, b) => b.totalQty - a.totalQty || b.times - a.times);
+      }
+
       function renderIssueHistory() {
         const sel = document.getElementById('issHistDeptSel');
         if (sel && sel.options.length <= 1) {
@@ -6272,48 +6440,82 @@
         document.querySelectorAll('#issHistRangeStrip [data-hr]').forEach(b => {
           b.classList.toggle('active', b.dataset.hr === ui.issHistRange);
         });
+        document.querySelectorAll('#issHistShiftStrip [data-hs]').forEach(b => {
+          b.classList.toggle('active', b.dataset.hs === ui.issHistShift);
+        });
+        const wOnlyBtn = document.getElementById('issHistWatchOnlyBtn');
+        if (wOnlyBtn) wOnlyBtn.classList.toggle('active', !!ui.issHistWatchOnly);
 
         const { byItem, gapLookup } = buildItemIssueTimeline();
-        const today = fmtDate(new Date());
-        const cutoff7d = Date.now() - 7 * 86400000;
-        const rows = [...(state.issues || [])]
-          .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
-          .filter(x => {
-            if (ui.issHistMode === 'log') {
-              if (ui.issHistRange === 'today' && x.date !== today) return false;
-              if (ui.issHistRange === '7d' && (x.timestamp || 0) < cutoff7d) return false;
-            }
-            if (ui.issHistDept !== 'all' && x.dept !== ui.issHistDept) return false;
-            return true;
-          });
-
+        const rows = getFilteredIssueRows();
         const validRows = rows.filter(x => !x.voided);
+        const totals = aggregateIssueTotals(validRows);
+
         const deptCounts = Object.create(null);
         validRows.forEach(r => { deptCounts[r.dept] = (deptCounts[r.dept] || 0) + 1; });
         const topDepts = Object.entries(deptCounts).sort((a, b) => b[1] - a[1]);
 
         const statsEl = document.getElementById('issHistStats');
         if (statsEl) {
-          const totalLines = validRows.reduce((s, r) => s + (r.lines ? r.lines.length : 0), 0);
-          statsEl.innerHTML = `<span style="font-weight:700;color:var(--ink);">有效 ${validRows.length} 单 · ${totalLines} 项</span>` +
+          const totalKinds = totals.length;
+          statsEl.innerHTML = `<span style="font-weight:700;color:var(--ink);">有效 ${validRows.length} 单 · 共 ${totalKinds} 种物资</span>` +
             topDepts.map(([d, c]) => `<span class="iss-hist-chip">${esc(d)} ${c}单</span>`).join('');
         }
 
         const listEl = document.getElementById('issHistList');
         if (!listEl) return;
 
-        const wOnlyBtn = document.getElementById('issHistWatchOnlyBtn');
-        if (wOnlyBtn) {
-          wOnlyBtn.classList.toggle('btn-blue', !!ui.issHistWatchOnly);
-          wOnlyBtn.classList.toggle('btn-white', !ui.issHistWatchOnly);
+        // 视图 2：汇总统计（物资领用总计 + 分班次/分人明细）
+        if (ui.issHistMode === 'summary') {
+          if (!validRows.length || !totals.length) {
+            listEl.innerHTML = '<div style="text-align:center;color:var(--ink-muted);padding:28px 12px;font-size:13px;">当前筛选条件下暂无有效领料记录</div>';
+            return;
+          }
+          const noonRows = validRows.filter(r => r.shift === 'noon');
+          const eveRows = validRows.filter(r => r.shift !== 'noon');
+          const renderShiftSec = (title, sRows) => {
+            if (!sRows.length) return '';
+            return `
+              <div class="iss-shift-sec-hd"><span>${title}</span><span>${sRows.length} 单</span></div>
+              ${sRows.map(r => {
+                const lineStr = (r.lines || []).filter(l => {
+                  if (!ui.issHistWatchOnly) return true;
+                  const o = getItem(l.itemId);
+                  return !!(o && o.watchSmall);
+                }).map(l => `${esc(l.itemName)}×${fmtNum(l.qty)}${esc(l.unit)}`).join('、');
+                if (!lineStr) return '';
+                return `<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-bottom:1px solid #E6EAF0;font-size:12.5px;background:#FFFFFF;">
+                  <span style="color:#4F5B6B;white-space:nowrap;font-variant-numeric:tabular-nums;">${esc(r.date.slice(5))} ${esc(r.time || '')} · <strong style="color:#141923;">${esc(r.dept)}·${esc(r.staffName)}</strong></span>
+                  <span style="color:#252E3D;text-align:right;">${lineStr}</span>
+                </div>`;
+              }).join('')}
+            `;
+          };
+          listEl.innerHTML = `
+            <div class="iss-sum-box">
+              <div class="iss-sum-hd"><span>物资领用总计（合并累加）</span><span style="color:#1E40AF;">共 ${totals.length} 种</span></div>
+              <div class="iss-sum-grid">
+                ${totals.map(t => `
+                  <div class="iss-sum-cell">
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.watchSmall ? '<span class="iss-watch-dot">盯</span>' : ''}${esc(t.itemName)}</span>
+                    <span class="iss-sum-qty">${fmtNum(t.totalQty)}${esc(t.unit)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            ${renderShiftSec('午间发料 · 今晚用', noonRows)}
+            ${renderShiftSec('晚间发料 · 明早午用', eveRows)}
+          `;
+          return;
         }
 
+        // 视图 3：按物资看用时周期
         if (ui.issHistMode === 'cycle') {
-          // 按物资看用时周期视图（含多次大批量折合单件用时 & 偏快标红）
           const entries = Object.entries(byItem).map(([itemId, arr]) => {
             const itObj = getItem(itemId);
             if (ui.issHistWatchOnly && !(itObj && itObj.watchSmall)) return { itemId, arr: [] };
-            const filtered = ui.issHistDept === 'all' ? arr : arr.filter(x => x.dept === ui.issHistDept);
+            let filtered = ui.issHistDept === 'all' ? arr : arr.filter(x => x.dept === ui.issHistDept);
+            if (ui.issHistShift !== 'all') filtered = filtered.filter(x => x.shift === ui.issHistShift);
             return { itemId, itObj, arr: filtered };
           }).filter(x => x.arr.length > 0);
           entries.sort((a, b) => (b.arr[b.arr.length - 1].timestamp || 0) - (a.arr[a.arr.length - 1].timestamp || 0));
@@ -6359,10 +6561,27 @@
           return;
         }
 
+        // 视图 1：领料时间流水
         if (!rows.length) {
           listEl.innerHTML = '<div style="text-align:center;color:var(--ink-muted);padding:28px 12px;font-size:13px;">当前筛选条件下暂无领料记录</div>';
         } else {
           listEl.innerHTML = rows.map(r => {
+            const itemsHtml = (r.lines || []).map(l => {
+              const g = gapLookup[`${r.id}_${l.itemId}`];
+              const itObj = getItem(l.itemId);
+              if (ui.issHistWatchOnly && !(itObj && itObj.watchSmall)) return '';
+              let gBadge = '';
+              if (!r.voided && g) {
+                if (g.gapMs != null) {
+                  const perTxt = (g.prevQty > 1 && g.perUnitDays != null) ? `·合${g.perUnitDays.toFixed(1)}天/${g.prevUnit}` : '';
+                  gBadge = `<span class="iss-gap-chip${g.isFast ? ' fast' : ''}">${g.isFast ? '偏快 ' : ''}距上次 ${esc(fmtIssueGap(g.gapMs))}${esc(perTxt)}</span>`;
+                } else {
+                  gBadge = `<span class="iss-gap-chip first">首次领用</span>`;
+                }
+              }
+              return `<span class="iss-hist-item">${itObj && itObj.watchSmall ? '<span class="iss-watch-dot">盯</span>' : ''}${esc(l.itemName)} × ${fmtNum(l.qty)}${esc(l.unit)}${gBadge}</span>`;
+            }).join('');
+            if (!itemsHtml) return '';
             const shiftPill = r.shift === 'noon'
               ? '<span class="pill-tag" style="background:var(--amber-soft);color:var(--amber-text);">午间·今晚用</span>'
               : '<span class="pill-tag pill-blue">晚间·明早午用</span>';
@@ -6382,28 +6601,221 @@
                     ${actionBtn}
                   </div>
                 </div>
-                <div class="iss-hist-lines">
-                  ${(r.lines || []).map(l => {
-                    const g = gapLookup[`${r.id}_${l.itemId}`];
-                    const itObj = getItem(l.itemId);
-                    if (ui.issHistWatchOnly && !(itObj && itObj.watchSmall)) return '';
-                    let gBadge = '';
-                    if (!r.voided && g) {
-                      if (g.gapMs != null) {
-                        const perTxt = (g.prevQty > 1 && g.perUnitDays != null) ? `·合${g.perUnitDays.toFixed(1)}天/${g.prevUnit}` : '';
-                        gBadge = `<span class="iss-gap-chip${g.isFast ? ' fast' : ''}">${g.isFast ? '偏快 ' : ''}距上次 ${esc(fmtIssueGap(g.gapMs))}${esc(perTxt)}</span>`;
-                      } else {
-                        gBadge = `<span class="iss-gap-chip first">首次领用</span>`;
-                      }
-                    }
-                    return `<span class="iss-hist-item">${itObj && itObj.watchSmall ? '<span class="iss-watch-dot">盯</span>' : ''}${esc(l.itemName)} × ${fmtNum(l.qty)}${esc(l.unit)}${gBadge}</span>`;
-                  }).join('')}
-                </div>
+                <div class="iss-hist-lines">${itemsHtml}</div>
                 ${r.note ? `<div style="font-size:11.5px;color:var(--ink-muted);">备注：${esc(r.note)}</div>` : ''}
               </div>
             `;
-          }).join('');
+          }).join('') || '<div style="text-align:center;color:var(--ink-muted);padding:28px 12px;font-size:13px;">当前筛选条件下暂无领料记录</div>';
         }
+      }
+
+      // 绘制 2x 高清领料日结单 PNG 长图（含时间流水 + 物资总计汇总 + 参考约余）
+      let lastIssueExportDataUrl = '';
+      let lastIssueExportFilename = '领料日结单.png';
+      function renderIssueReportCanvas(forceTodayAll) {
+        const prevRange = ui.issHistRange;
+        const prevShift = ui.issHistShift;
+        const prevDept = ui.issHistDept;
+        const prevMode = ui.issHistMode;
+        if (forceTodayAll) {
+          ui.issHistRange = 'today';
+          ui.issHistShift = 'all';
+          ui.issHistDept = 'all';
+          ui.issHistMode = 'log';
+        }
+        const validRows = getFilteredIssueRows().filter(x => !x.voided);
+        const totals = aggregateIssueTotals(validRows);
+        const { gapLookup } = buildItemIssueTimeline();
+
+        const rangeLabelMap = { today: `今日 (${fmtDate(new Date())})`, yesterday: `昨日 (${fmtDate(new Date(Date.now() - 86400000))})`, '7d': '近7天', all: '全部记录' };
+        const shiftLabelMap = { all: '全天', noon: '午间·今晚用', evening: '晚间·明早午用' };
+        const scopeTitle = `${rangeLabelMap[ui.issHistRange] || ''} · ${shiftLabelMap[ui.issHistShift] || '全天'}${ui.issHistDept !== 'all' ? ' · ' + ui.issHistDept : ''}${ui.issHistWatchOnly ? ' · 仅易丢小件' : ''}`;
+
+        if (forceTodayAll) {
+          ui.issHistRange = prevRange;
+          ui.issHistShift = prevShift;
+          ui.issHistDept = prevDept;
+          ui.issHistMode = prevMode;
+        }
+
+        if (!validRows.length) {
+          showToast('当前筛选范围内暂无领料记录，无法导出图片');
+          return null;
+        }
+
+        // 预先展开时间流水行以便精准计算画布高度
+        const flowLines = [];
+        const sortedAsc = [...validRows].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+        sortedAsc.forEach(r => {
+          const shiftTag = r.shift === 'noon' ? '午间' : '晚间';
+          (r.lines || []).forEach(l => {
+            const itObj = getItem(l.itemId);
+            if (ui.issHistWatchOnly && !(itObj && itObj.watchSmall)) return;
+            const g = gapLookup[`${r.id}_${l.itemId}`];
+            let gapTxt = '首次领用';
+            let isFast = false;
+            if (g && g.gapMs != null) {
+              gapTxt = `距上次 ${fmtIssueGap(g.gapMs)}`;
+              if (g.prevQty > 1 && g.perUnitDays != null) gapTxt += `(合${g.perUnitDays.toFixed(1)}天/${g.prevUnit})`;
+              isFast = !!g.isFast;
+            }
+            flowLines.push({
+              time: `${r.date.slice(5)} ${r.time || ''}`,
+              shift: shiftTag,
+              who: `${r.dept}·${r.staffName}`,
+              item: `${l.itemName} × ${fmtNum(l.qty)}${l.unit}`,
+              gapTxt,
+              isFast
+            });
+          });
+        });
+
+        const dpr = 2;
+        const W = 760;
+        const padX = 28;
+        const headH = 92;
+        const sec1H = 38 + 30 + flowLines.length * 34 + 18;
+        const sec2H = 38 + 30 + totals.length * 34 + 18;
+        const footH = 44;
+        const H = headH + sec1H + sec2H + footH;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const font = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+
+        // 纯白纸底 + 顶部藏青细条
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#1E40AF';
+        ctx.fillRect(0, 0, W, 5);
+
+        // 标题栏
+        ctx.fillStyle = '#141923';
+        ctx.font = `800 22px ${font}`;
+        ctx.fillText('铁路医院食堂 · 领料发料日结单', padX, 42);
+
+        ctx.fillStyle = '#4F5B6B';
+        ctx.font = `600 13px ${font}`;
+        ctx.fillText(`${scopeTitle}   |   有效 ${validRows.length} 单 · 共 ${totals.length} 种物资`, padX, 68);
+
+        ctx.strokeStyle = '#E2E6EE';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padX, headH - 8); ctx.lineTo(W - padX, headH - 8); ctx.stroke();
+
+        // 板块一：领料时间流水
+        let y = headH + 16;
+        ctx.fillStyle = '#1E40AF';
+        ctx.fillRect(padX, y - 12, 4, 15);
+        ctx.fillStyle = '#141923';
+        ctx.font = `800 15px ${font}`;
+        ctx.fillText(`一、领料时间流水（共 ${flowLines.length} 条）`, padX + 12, y);
+
+        y += 14;
+        ctx.fillStyle = '#F7F8FA';
+        ctx.fillRect(padX, y, W - padX * 2, 28);
+        ctx.fillStyle = '#5C6778';
+        ctx.font = `700 12px ${font}`;
+        ctx.fillText('时间 / 班次', padX + 8, y + 18);
+        ctx.fillText('科室 · 领料人', padX + 150, y + 18);
+        ctx.fillText('领用物资与数量', padX + 295, y + 18);
+        ctx.fillText('距上次用时', padX + 545, y + 18);
+
+        y += 28;
+        flowLines.forEach((fl, idx) => {
+          if (idx % 2 === 1) {
+            ctx.fillStyle = '#FAFBFD';
+            ctx.fillRect(padX, y, W - padX * 2, 34);
+          }
+          ctx.fillStyle = '#4F5B6B';
+          ctx.font = `500 12.5px ${font}`;
+          ctx.fillText(`${fl.time} ${fl.shift}`, padX + 8, y + 21);
+
+          ctx.fillStyle = '#141923';
+          ctx.font = `700 12.5px ${font}`;
+          ctx.fillText(fl.who, padX + 150, y + 21);
+
+          ctx.fillStyle = '#141923';
+          ctx.font = `600 12.5px ${font}`;
+          ctx.fillText(fl.item.slice(0, 18), padX + 295, y + 21);
+
+          ctx.fillStyle = fl.isFast ? '#C23B2B' : '#1E40AF';
+          ctx.font = `${fl.isFast ? '700' : '600'} 12px ${font}`;
+          ctx.fillText((fl.isFast ? '偏快 ' : '') + fl.gapTxt, padX + 545, y + 21);
+
+          ctx.strokeStyle = '#ECEFF5';
+          ctx.beginPath(); ctx.moveTo(padX, y + 34); ctx.lineTo(W - padX, y + 34); ctx.stroke();
+          y += 34;
+        });
+
+        // 板块二：物资领用总计汇总
+        y += 26;
+        ctx.fillStyle = '#1E40AF';
+        ctx.fillRect(padX, y - 12, 4, 15);
+        ctx.fillStyle = '#141923';
+        ctx.font = `800 15px ${font}`;
+        ctx.fillText(`二、物资领用总计汇总（共 ${totals.length} 种）`, padX + 12, y);
+
+        y += 14;
+        ctx.fillStyle = '#F7F8FA';
+        ctx.fillRect(padX, y, W - padX * 2, 28);
+        ctx.fillStyle = '#5C6778';
+        ctx.font = `700 12px ${font}`;
+        ctx.fillText('物资名称', padX + 8, y + 18);
+        ctx.fillText('领用次数', padX + 340, y + 18);
+        ctx.fillText('合计领出', padX + 460, y + 18);
+        ctx.fillText('库房参考约余', padX + 590, y + 18);
+
+        y += 28;
+        totals.forEach((t, idx) => {
+          if (idx % 2 === 1) {
+            ctx.fillStyle = '#FAFBFD';
+            ctx.fillRect(padX, y, W - padX * 2, 34);
+          }
+          const itObj = getItem(t.itemId);
+          let approxStr = '—';
+          if (itObj) {
+            const a = analyzeItem(itObj);
+            const hasPack = !!(itObj.packSize && itObj.packSize > 0 && itObj.looseUnit);
+            const u = hasPack ? itObj.looseUnit : itObj.bulkUnit;
+            const n = hasPack ? Math.max(0, Math.round(a.currentStock * itObj.packSize)) : Math.max(0, Math.round(a.currentStock));
+            approxStr = `约 ${n} ${u}`;
+          }
+          ctx.fillStyle = '#141923';
+          ctx.font = `700 13px ${font}`;
+          ctx.fillText((t.watchSmall ? '[盯] ' : '') + t.itemName, padX + 8, y + 21);
+
+          ctx.fillStyle = '#4F5B6B';
+          ctx.font = `600 12.5px ${font}`;
+          ctx.fillText(`${t.times} 次`, padX + 340, y + 21);
+
+          ctx.fillStyle = '#1E40AF';
+          ctx.font = `800 13.5px ${font}`;
+          ctx.fillText(`${fmtNum(t.totalQty)} ${t.unit}`, padX + 460, y + 21);
+
+          ctx.fillStyle = '#8A94A6';
+          ctx.font = `500 12px ${font}`;
+          ctx.fillText(approxStr, padX + 590, y + 21);
+
+          ctx.strokeStyle = '#ECEFF5';
+          ctx.beginPath(); ctx.moveTo(padX, y + 34); ctx.lineTo(W - padX, y + 34); ctx.stroke();
+          y += 34;
+        });
+
+        // 底栏
+        ctx.fillStyle = '#8A94A6';
+        ctx.font = `500 11.5px ${font}`;
+        ctx.fillText(`生成时间：${fmtDate(new Date())} ${nowTime()} · 食堂物资管家 v8.0`, padX, H - 16);
+
+        lastIssueExportDataUrl = canvas.toDataURL('image/png');
+        lastIssueExportFilename = `领料日结单_${fmtDate(new Date())}.png`;
+        document.getElementById('issueImgPreviewTitle').textContent = `领料日结单 · ${scopeTitle}`;
+        document.getElementById('issueExportImgEl').src = lastIssueExportDataUrl;
+        document.getElementById('issueImgPreviewModal').classList.add('open');
+        return lastIssueExportDataUrl;
       }
 
       /* ========================================================================
@@ -7837,6 +8249,28 @@
         if (!b) return;
         ui.issHistRange = b.dataset.hr;
         renderIssueHistory();
+      });
+      document.getElementById('issHistShiftStrip').addEventListener('click', e => {
+        const b = e.target.closest('[data-hs]');
+        if (!b) return;
+        ui.issHistShift = b.dataset.hs;
+        renderIssueHistory();
+      });
+      document.getElementById('exportIssueReportImgBtn').addEventListener('click', () => {
+        renderIssueReportCanvas(false);
+      });
+      document.getElementById('quickExportIssueImgBtn').addEventListener('click', () => {
+        renderIssueReportCanvas(true);
+      });
+      document.getElementById('downloadIssuePngBtn').addEventListener('click', () => {
+        if (!lastIssueExportDataUrl) return;
+        const a = document.createElement('a');
+        a.href = lastIssueExportDataUrl;
+        a.download = lastIssueExportFilename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('已开始下载领料单高清图');
       });
       document.getElementById('issHistDeptSel').addEventListener('change', e => {
         ui.issHistDept = e.target.value;
