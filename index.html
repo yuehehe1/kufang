@@ -62,7 +62,7 @@
       background: var(--paper); border-bottom: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    @media (min-width: 640px) { .topbar { padding-right: 84px; } }
+    @media (min-width: 640px) { .topbar { padding-right: 88px; } }
     .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .diamond {
       width: 6px; height: 6px; background: var(--accent);
@@ -280,7 +280,7 @@
       background: var(--paper); border-bottom: 1px solid var(--line);
       display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
     }
-    @media (min-width: 640px) { .shelf-bar { padding-right: 84px; } }
+    @media (min-width: 640px) { .shelf-bar { padding-right: 88px; } }
     .shelf-tabs {
       display: flex; align-items: center; gap: 16px;
       overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -299,18 +299,19 @@
     @media (max-width: 520px) { .shelf-search { width: 132px; } }
 
     .alpha-bar {
-      flex-shrink: 0; padding: 6px 14px;
+      flex-shrink: 0; padding: 5px 14px;
       background: var(--bg); border-bottom: 1px solid var(--line);
-      display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+      display: flex; align-items: center; gap: 3px; flex-wrap: wrap;
     }
+    @media (min-width: 640px) { .alpha-bar { padding-right: 88px; } }
     @media (max-height: 520px), (max-width: 599px) {
       .alpha-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
       .alpha-bar::-webkit-scrollbar { display: none; }
     }
     .abtn {
       appearance: none; border: 1px solid #DCE2EC; background: var(--paper);
-      color: #334155; min-width: 26px; height: 26px; padding: 0 6px;
-      border-radius: 4px; font-size: 12px; font-weight: 700; cursor: pointer;
+      color: #334155; min-width: 24px; height: 24px; padding: 0 5px;
+      border-radius: 4px; font-size: 11.5px; font-weight: 700; cursor: pointer;
       flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
     }
     .abtn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
@@ -466,6 +467,60 @@
       max-width: 92vw;
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+
+    /* 顶栏 2 页主切换（发料 | 今日已发） */
+    .nav-seg {
+      display: inline-flex; align-items: center; background: var(--rail);
+      border: 1px solid var(--line-strong); border-radius: 6px; padding: 2px; gap: 2px;
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      appearance: none; border: none; background: transparent;
+      color: var(--ink-sec); border-radius: 4px; padding: 4px 11px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px; min-height: 28px;
+    }
+    .nav-btn.active {
+      background: var(--paper); color: var(--ink);
+      box-shadow: 0 1px 2px rgba(20, 25, 35, 0.08);
+    }
+    .nav-badge {
+      display: inline-block; padding: 0 5px; font-size: 10.5px; font-weight: 800;
+      line-height: 16px; border-radius: 4px; background: var(--accent); color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 第 2 页：今日已发整屏卡片墙 */
+    .today-view {
+      flex: 1; min-height: 0; display: none; flex-direction: column;
+      background: var(--bg); overflow: hidden;
+    }
+    .today-view.active { display: flex; }
+    .main.hidden { display: none; }
+    .today-bar {
+      flex-shrink: 0; padding: 8px 16px; background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    @media (min-width: 640px) { .today-bar { padding-right: 88px; } }
+    .today-bar-l { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .today-bar-r { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .today-scroll {
+      flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 14px 16px calc(20px + var(--safe-b));
+    }
+    .cards-wall {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px; align-items: start;
+    }
+    .sum-wall {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 8px;
+    }
+    .sum-card {
+      background: var(--paper); border: 1px solid var(--line-strong); border-radius: 6px;
+      padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -474,19 +529,22 @@
       <div class="brand">
         <i class="diamond"></i>
         <span class="brand-title">食堂库房</span>
-        <button type="button" class="ver-btn" id="verResetBtn" title="单击归位 · 双击强制刷新缓存">v9.3 归位</button>
+        <button type="button" class="ver-btn" id="verResetBtn" title="单击归位 · 双击强制刷新缓存">v9.4 归位</button>
+        <div class="nav-seg" id="mainNavSeg">
+          <button type="button" class="nav-btn active" data-view="issue">发料</button>
+          <button type="button" class="nav-btn" data-view="today" id="navTodayBtn">今日已发</button>
+        </div>
         <span class="brand-date" id="topDateText"></span>
       </div>
       <div class="top-acts">
-        <button type="button" class="btn btn-soft mobile-paper-btn" id="openPaperMobileBtn">今日 (0)</button>
+        <button type="button" class="btn btn-soft mobile-paper-btn" id="openPaperMobileBtn">待发 (0)</button>
         <button type="button" class="btn" id="openHistBtn">历史与周期</button>
-        <button type="button" class="btn" id="exportTodayImgBtn">导出今日图</button>
         <button type="button" class="btn" id="openManageBtn">上货/管理</button>
       </div>
     </header>
 
-    <div class="main">
-      <!-- 左侧：当前领料人锁定条 + 今日小白纸（行内直接 - / + 改数量！） -->
+    <!-- 页面 1：清爽发料页（左栏只放当前人的本次待发清单，确认后彻底清空！） -->
+    <div class="main" id="viewIssue">
       <div class="paper-backdrop" id="paperBackdrop"></div>
       <aside class="paper-col" id="paperCol">
         <div class="who-bar">
@@ -503,36 +561,14 @@
           <div class="who-recent" id="whoRecentBar"></div>
         </div>
 
-        <div class="paper-hd">
-          <div class="utabs" id="paperModeTabs">
-            <button type="button" class="utab active" data-pm="cards" id="tabCardsBtn">今日已发</button>
-            <button type="button" class="utab" data-pm="sum">今日总计</button>
-          </div>
-          <div class="shift-chips" id="paperShiftChips">
-            <button type="button" class="schip active" data-ps="all">全天</button>
-            <button type="button" class="schip" data-ps="noon">午间</button>
-            <button type="button" class="schip" data-ps="evening">晚间</button>
-          </div>
+        <div class="paper-hd" style="padding:8px 14px;">
+          <span style="font-size:12.5px;font-weight:800;color:var(--ink);" id="draftPaneTitle">本次待发清单</span>
+          <span style="font-size:11.5px;color:var(--ink-muted);font-weight:600;" id="draftPaneCount">0 项</span>
         </div>
-        <div class="paper-body" id="paperBody"></div>
-
-        <!-- 底部本次待发区：点右侧物资即加入，确认发料后立刻清空并贴入上方人员卡片 -->
-        <div class="draft-dock empty" id="draftDock">
-          <div class="draft-empty-bar" id="draftEmptyBar">
-            <span id="paperFootSummary">今日 0 人 · 点右侧物资开始发料</span>
-            <button type="button" class="btn btn-dark" id="paperExportBtn" style="min-height:28px;padding:3px 10px;font-size:12px;">存图</button>
-          </div>
-          <div id="draftActiveWrap" style="display:none;flex-direction:column;">
-            <div class="draft-hd">
-              <span id="draftHdTitle">本次待发</span>
-              <span style="font-size:11px;font-weight:600;opacity:0.85;">核对后点确认</span>
-            </div>
-            <div class="draft-list" id="draftListBody"></div>
-            <div class="paper-foot">
-              <button type="button" class="btn" id="clearDraftBtn" style="min-height:34px;padding:4px 12px;font-size:12.5px;">清空</button>
-              <button type="button" class="btn btn-dark" id="confirmIssueBtn" style="flex:1;min-height:36px;font-size:13.5px;font-weight:700;">确认发料</button>
-            </div>
-          </div>
+        <div class="paper-body" id="draftListBody"></div>
+        <div class="paper-foot">
+          <button type="button" class="btn" id="clearDraftBtn" style="min-height:36px;padding:4px 12px;font-size:12.5px;">清空</button>
+          <button type="button" class="btn btn-dark" id="confirmIssueBtn" style="flex:1;min-height:38px;font-size:13.5px;font-weight:700;">确认发料</button>
         </div>
       </aside>
 
@@ -556,6 +592,28 @@
           <div class="shelf-grid" id="shelfGrid"></div>
         </div>
       </section>
+    </div>
+
+    <!-- 页面 2：今日已发整屏人员卡片墙（宽屏多列并排，卡片内直接改数量或点 + 加料） -->
+    <div class="today-view" id="viewToday">
+      <div class="today-bar">
+        <div class="today-bar-l">
+          <div class="utabs" id="paperModeTabs">
+            <button type="button" class="utab active" data-pm="cards" id="tabCardsBtn">按人卡片</button>
+            <button type="button" class="utab" data-pm="sum">今日总计</button>
+          </div>
+          <div class="shift-chips" id="paperShiftChips" style="padding-bottom:0;">
+            <button type="button" class="schip active" data-ps="all">全天</button>
+            <button type="button" class="schip" data-ps="noon">午间</button>
+            <button type="button" class="schip" data-ps="evening">晚间</button>
+          </div>
+        </div>
+        <div class="today-bar-r">
+          <span id="paperFootSummary" style="font-size:12px;color:var(--ink-sec);font-weight:600;">今日 0 人</span>
+          <button type="button" class="btn btn-dark" id="paperExportBtn" style="min-height:30px;padding:3px 12px;font-size:12px;">存图发微信</button>
+        </div>
+      </div>
+      <div class="today-scroll" id="paperBody"></div>
     </div>
   </div>
 
@@ -887,6 +945,7 @@
         curStaffName: '小杨',
         swDept: '厨房',
         ruleItemId: null,
+        mainView: 'issue', // issue | today
         paperMode: 'cards',
         draft: [],
         paperShift: 'all',
@@ -1021,7 +1080,10 @@
           .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         const filtered = ui.paperShift === 'all' ? allToday : allToday.filter(x => x.shift === ui.paperShift);
 
-        // 按人员分组生成今日已发卡片（最近领过的人排最前面）
+        // 全天去重人数（用于顶栏角标）
+        const allPeopleSet = new Set(allToday.map(r => `${r.dept}__${r.staffName}`));
+
+        // 当前时段按人分组卡片
         const cardMap = Object.create(null);
         const cards = [];
         filtered.forEach(r => {
@@ -1034,7 +1096,6 @@
               staffName: r.staffName,
               latestTime: r.time || '',
               latestShift: r.shift,
-              latestTs: r.timestamp || 0,
               entries: []
             };
             cards.push(cardMap[key]);
@@ -1066,72 +1127,34 @@
         });
         const totals = Object.values(totMap).sort((a, b) => b.qty - a.qty);
 
-        document.getElementById('openPaperMobileBtn').textContent = ui.draft.length ? `待发 (${ui.draft.length})` : `今日 (${cards.length}人)`;
-        document.getElementById('tabCardsBtn').innerHTML = cards.length ? `今日已发<span class="utab-badge">${cards.length}人</span>` : '今日已发';
-        document.querySelectorAll('#paperModeTabs [data-pm]').forEach(b => b.classList.toggle('active', b.dataset.pm === ui.paperMode));
-        document.querySelectorAll('#paperShiftChips [data-ps]').forEach(b => b.classList.toggle('active', b.dataset.ps === ui.paperShift));
+        // 顶栏视图切换状态
+        const isTodayView = ui.mainView === 'today';
+        document.getElementById('viewIssue').classList.toggle('hidden', isTodayView);
+        document.getElementById('viewToday').classList.toggle('active', isTodayView);
+        document.querySelectorAll('#mainNavSeg [data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === ui.mainView));
+        document.getElementById('navTodayBtn').innerHTML = allPeopleSet.size
+          ? `今日已发<span class="nav-badge">${allPeopleSet.size}人</span>`
+          : '今日已发';
+        document.getElementById('openPaperMobileBtn').style.display = isTodayView ? 'none' : '';
+        document.getElementById('openPaperMobileBtn').textContent = `待发 (${ui.draft.length})`;
 
-        // 1) 渲染上方：今日已发按人卡片 / 今日总计
-        const body = document.getElementById('paperBody');
-        if (!filtered.length) {
-          body.innerHTML = '<div class="paper-empty">今天还没有已确认的发料<br>在右侧点物资加入待发，确认后<br>会按人生成卡片贴在这里</div>';
-        } else if (ui.paperMode === 'sum') {
-          body.innerHTML = totals.map(t => `
-            <div class="sum-row">
-              <span class="sum-name">${esc(t.itemName)}</span>
-              <span class="sum-qty">${fmtNum(t.qty)} ${esc(t.unit)}</span>
-            </div>
-          `).join('');
-        } else {
-          body.innerHTML = '<div class="cards-wrap">' + cards.map(c => {
-            const isCur = c.dept === ui.curDept && c.staffName === ui.curStaffName;
-            const rowsHtml = c.entries.map(en => `
-              <div class="pcard-row">
-                <div class="pcard-item">
-                  <div class="pcard-iname">${esc(en.itemName)}</div>
-                  <div class="pcard-itime">${esc(en.time)} ${en.shift === 'noon' ? '午间' : '晚间'}</div>
-                </div>
-                <div class="inline-step">
-                  <button type="button" class="istep-b" data-ldec="${esc(en.issueId)}" data-lidx="${en.lineIdx}">−</button>
-                  <span class="istep-v">${fmtNum(en.qty)}${esc(en.unit)}</span>
-                  <button type="button" class="istep-b" data-linc="${esc(en.issueId)}" data-lidx="${en.lineIdx}">+</button>
-                </div>
-              </div>
-            `).join('');
-            return `
-              <div class="pcard${isCur ? ' is-cur' : ''}">
-                <div class="pcard-hd">
-                  <div class="pcard-who">
-                    <span class="pcard-name">${esc(c.dept)} · ${esc(c.staffName)}</span>
-                    <span class="pcard-meta">${c.entries.length}项 · ${esc(c.latestTime)}</span>
-                  </div>
-                  <button type="button" class="pcard-add" data-cardadd-dept="${esc(c.dept)}" data-cardadd-id="${esc(c.staffId)}" data-cardadd-name="${esc(c.staffName)}">+ 加料</button>
-                </div>
-                <div>${rowsHtml}</div>
-              </div>
-            `;
-          }).join('') + '</div>';
-        }
+        // 1) 渲染「发料」页左栏：只放当前领料人的本次待发清单，确认后彻底清空
+        document.getElementById('draftPaneTitle').textContent = `${ui.curStaffName} · 本次待发`;
+        document.getElementById('draftPaneCount').textContent = `${ui.draft.length} 项`;
+        const confirmBtn = document.getElementById('confirmIssueBtn');
+        const clearBtn = document.getElementById('clearDraftBtn');
+        confirmBtn.disabled = !ui.draft.length;
+        confirmBtn.style.opacity = ui.draft.length ? '1' : '0.45';
+        confirmBtn.textContent = ui.draft.length ? `确认发料（${ui.curStaffName} · ${ui.draft.length}项）` : '确认发料';
+        clearBtn.disabled = !ui.draft.length;
+        clearBtn.style.opacity = ui.draft.length ? '1' : '0.45';
 
-        // 2) 渲染底部：本次待发区（确认发料后立刻清空收起）
-        const dock = document.getElementById('draftDock');
-        const emptyBar = document.getElementById('draftEmptyBar');
-        const activeWrap = document.getElementById('draftActiveWrap');
+        const draftEl = document.getElementById('draftListBody');
         if (!ui.draft.length) {
-          dock.classList.add('empty');
-          emptyBar.style.display = 'flex';
-          activeWrap.style.display = 'none';
-          document.getElementById('paperFootSummary').textContent = cards.length
-            ? `今日 ${cards.length} 人 · ${totals.length} 种物资`
-            : '点右侧物资开始发料';
+          draftEl.innerHTML = `<div class="paper-empty">当前待发清单已空<br>直接点右侧物资给 <strong>${esc(ui.curStaffName)}</strong> 添加<br>核对数量后点下方「确认发料」</div>`;
         } else {
-          dock.classList.remove('empty');
-          emptyBar.style.display = 'none';
-          activeWrap.style.display = 'flex';
-          document.getElementById('draftHdTitle').textContent = `本次待发 · ${ui.curDept} · ${ui.curStaffName}（${ui.draft.length}项）`;
-          document.getElementById('confirmIssueBtn').textContent = `确认发料（${ui.curStaffName} · ${ui.draft.length}项）`;
           const nowMs = Date.now();
-          document.getElementById('draftListBody').innerHTML = ui.draft.map((d, dIdx) => {
+          draftEl.innerHTML = ui.draft.map((d, dIdx) => {
             const arr = timeline.byItem[d.itemId] || [];
             const last = arr.length ? arr[arr.length - 1] : null;
             let lastLine = '<div class="log-gap first">首次领用</div>';
@@ -1140,9 +1163,9 @@
               lastLine = `<div class="log-gap">上次 ${esc(last.shortTime)} (${esc(last.staffName)}) 领${fmtNum(last.qty)}${esc(last.unit)} · ${esc(fmtGap(elapsed))}前</div>`;
             }
             return `
-              <div class="log-row" style="padding:8px 12px;">
+              <div class="log-row">
                 <div class="log-main">
-                  <div class="log-item" style="font-size:13.5px;">${esc(d.itemName)}</div>
+                  <div class="log-item">${esc(d.itemName)}</div>
                   ${lastLine}
                 </div>
                 <div class="inline-step">
@@ -1154,6 +1177,55 @@
             `;
           }).join('');
         }
+
+        // 2) 渲染「今日已发」页：整屏多列人员卡片墙 / 今日总计
+        document.getElementById('tabCardsBtn').textContent = cards.length ? `按人卡片 (${cards.length})` : '按人卡片';
+        document.querySelectorAll('#paperModeTabs [data-pm]').forEach(b => b.classList.toggle('active', b.dataset.pm === ui.paperMode));
+        document.querySelectorAll('#paperShiftChips [data-ps]').forEach(b => b.classList.toggle('active', b.dataset.ps === ui.paperShift));
+        document.getElementById('paperFootSummary').textContent = `共 ${cards.length} 人 · ${totals.length} 种物资`;
+
+        const body = document.getElementById('paperBody');
+        if (!filtered.length) {
+          body.innerHTML = '<div class="paper-empty" style="padding:56px 20px;">今天这个时段还没有已确认的发料记录<br>切回「发料」选人点货并点「确认发料」后，会按人生成卡片展示在这里</div>';
+          return;
+        }
+        if (ui.paperMode === 'sum') {
+          body.innerHTML = '<div class="sum-wall">' + totals.map(t => `
+            <div class="sum-card">
+              <span class="sum-name">${esc(t.itemName)}</span>
+              <span class="sum-qty">${fmtNum(t.qty)} ${esc(t.unit)}</span>
+            </div>
+          `).join('') + '</div>';
+          return;
+        }
+        body.innerHTML = '<div class="cards-wall">' + cards.map(c => {
+          const isCur = c.dept === ui.curDept && c.staffName === ui.curStaffName;
+          const rowsHtml = c.entries.map(en => `
+            <div class="pcard-row">
+              <div class="pcard-item">
+                <div class="pcard-iname">${esc(en.itemName)}</div>
+                <div class="pcard-itime">${esc(en.time)} ${en.shift === 'noon' ? '午间' : '晚间'}</div>
+              </div>
+              <div class="inline-step">
+                <button type="button" class="istep-b" data-ldec="${esc(en.issueId)}" data-lidx="${en.lineIdx}">−</button>
+                <span class="istep-v">${fmtNum(en.qty)}${esc(en.unit)}</span>
+                <button type="button" class="istep-b" data-linc="${esc(en.issueId)}" data-lidx="${en.lineIdx}">+</button>
+              </div>
+            </div>
+          `).join('');
+          return `
+            <div class="pcard${isCur ? ' is-cur' : ''}">
+              <div class="pcard-hd">
+                <div class="pcard-who">
+                  <span class="pcard-name">${esc(c.dept)} · ${esc(c.staffName)}</span>
+                  <span class="pcard-meta">${c.entries.length}项 · ${esc(c.latestTime)}</span>
+                </div>
+                <button type="button" class="pcard-add" data-cardadd-dept="${esc(c.dept)}" data-cardadd-id="${esc(c.staffId)}" data-cardadd-name="${esc(c.staffName)}">+ 加料</button>
+              </div>
+              <div>${rowsHtml}</div>
+            </div>
+          `;
+        }).join('') + '</div>';
       }
 
       function renderShelf(timeline) {
@@ -1321,7 +1393,7 @@
         ui.paperMode = 'cards';
         saveState();
         renderAll();
-        showToast(`已确认发料：${ui.curDept} · ${ui.curStaffName}（${cnt} 项）`);
+        showToast(`已发给 ${ui.curDept} · ${ui.curStaffName}（${cnt} 项），已存入今日已发`);
       }
 
       // 左侧小白纸行内直接 - / + 改数量（减到 0 自动移出）
@@ -1556,7 +1628,7 @@
         });
 
         ctx.fillStyle = '#8A94A6'; ctx.font = `500 11.5px ${fnt}`;
-        ctx.fillText(`生成于 ${fmtDate(new Date())} ${fmtTime(new Date())} · 食堂库房随手记 v9.3`, pad, H - 15);
+        ctx.fillText(`生成于 ${fmtDate(new Date())} ${fmtTime(new Date())} · 食堂库房随手记 v9.4`, pad, H - 15);
 
         ui.lastExportUrl = c.toDataURL('image/png');
         ui.lastExportName = `领料日结单_${fmtDate(new Date())}.png`;
@@ -1629,8 +1701,9 @@
           ui.curStaffId = cardAdd.dataset.cardaddId || '';
           ui.curStaffName = cardAdd.dataset.cardaddName;
           ui.swDept = ui.curDept;
+          ui.mainView = 'issue';
           renderAll();
-          showToast(`已切到 ${ui.curDept} · ${ui.curStaffName}，点右侧物资直接加料`);
+          showToast(`已切回发料 · ${ui.curDept} · ${ui.curStaffName}`);
           return;
         }
         const decBtn = e.target.closest('[data-ldec]');
@@ -1790,7 +1863,7 @@
       document.getElementById('histDeptSel').addEventListener('change', e => {
         ui.histDept = e.target.value; renderHistModal();
       });
-      document.getElementById('exportTodayImgBtn').addEventListener('click', () => exportIssuePng(true));
+      document.getElementById('mainNavSeg').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; ui.mainView = b.dataset.view; renderPaper(buildTimeline()); });
       document.getElementById('paperExportBtn').addEventListener('click', () => exportIssuePng(true));
       document.getElementById('histExportImgBtn').addEventListener('click', () => exportIssuePng(false));
       document.getElementById('downloadPngBtn').addEventListener('click', () => {
